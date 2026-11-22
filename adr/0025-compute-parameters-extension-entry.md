@@ -61,7 +61,7 @@ Rules:
 - `loomora_editor_set_extension` refuses a name that does not start with `x-`.
 - A numeric value out of its range is refused with `LOOMORA_ERR_INVALID_ITEM`, and the error names the field.
 - Setting the entry removes no result.
-- Practical maxima: the numbers below have no maximum in a spec; they are the generator's maxima, frozen as written: `min_distance_mm` 1000, `nail_diameter_mm` 100, `string_diameter_mm` 100, `blur` 100, `gamma` 10, `nail_count` 100000, `line_count` 10000000.
+- Practical maxima: the numbers below have no maximum in a spec; they are the generator's maxima, frozen as written: `min_distance_mm` 1000, `nail_diameter_mm` 100, `string_diameter_mm` 100, `blur` 10, `gamma` 3, `nail_count` 100000, `line_count` 100000.
 
 ## Closed token lists and content rules
 
@@ -97,6 +97,7 @@ The token is written in lower case, the words joined by `_` (it matches `^[a-z0-
 
 | Token | UI label | Source |
 | --- | --- | --- |
+| `none` | (no fill pattern; the value for a `photograph` picture) | Decision 3 below |
 | `hatching` | Hatching | `PATH` 273; `REQ` 351 |
 | `triangulation` | Triangulation | `PATH` 282; `REQ` 352 |
 | `polygonal_patterns` | Polygonal patterns | `PATH` 291; `REQ` 353 |
@@ -109,6 +110,23 @@ The token is written in lower case, the words joined by `_` (it matches `^[a-z0-
 | `standard` | 1 px per string | `PATH` 488; `REQ` 378 (standard recommendation); `GEN` 1038 |
 | `high_quality` | 2 px, high quality | `PATH` 489; `REQ` 381 |
 | `low_memory` | 0.5 px, low memory | `PATH` 490; `REQ` 382 |
+
+### `adjustments.mode` (colour mode)
+
+| Token | Meaning | Source |
+| --- | --- | --- |
+| `gray` | Gray levels | `GEN` 1030; decision 1 below |
+| `color` | Colour | `GEN` 1030; decision 1 below |
+
+It is the colour mode, not the computation mode.
+
+### `compute_path.mode` (algorithm)
+
+| Token | UI label | Source |
+| --- | --- | --- |
+| `greedy` | Greedy | `GEN` 1036; `PATH` 330-377; `REQ` 5.2 |
+| `least_squares` | Least squares (LSQR / NNLS) | `PATH` 330-377; `REQ` 5.2 |
+| `metaheuristic` | Metaheuristic | `PATH` 330-377; `REQ` 5.2 |
 
 ### Fields that were already closed (for the record)
 
@@ -133,18 +151,18 @@ Each is an object with exactly the members below; an unknown member, a missing m
 | `mesh` | `method` | token | `adaptive_grid`, `delaunay_triangulation` | `NAILS` 137-142; `REQ` 201 |
 | `mesh` | `grid_spacing_mm` | number, 1 to 100 mm | | `NAILS` 144-147 |
 
-### To confirm by the owner
+### Decisions of the owner (2026-11-22)
 
-Nothing below is invented; each item has no source in the documents, or the sources disagree.
+Rule applied: security and stability first, so the smaller closed set and the lower bound.
 
-1. `adjustments.mode`: no document defines it. `REQ` 332 says the type detection suggests "the suitable computation mode (§5)", and `tasks.md` T060 saves "type and mode"; `GEN` 1030 uses `gray` and `color` (a colour mode). Candidates: the colour mode (`gray`, `color`), or the computation mode of §5 (vector, photographic). List not closed.
-2. `compute_path.mode`: `GEN` 1036 uses `greedy`; the UI "Algorithm" list (`PATH` 330-377) and `REQ` 5.2 name Greedy, Least squares (LSQR / NNLS) and Metaheuristic (genetic algorithm, simulated annealing); `REQ` 349-356 also names vector mode and photographic mode. Which of the two sets is `mode`, and its tokens, are not decided. List not closed.
-3. `compute_path.fill_pattern` for a `photograph` picture: the field is required but no fill pattern applies; `GEN` uses `none`. Whether `none` is a member of the list, or the field is optional for a photograph, is not decided.
-4. Token spelling: the words-joined-by-`_` rule, and the individual tokens derived from a UI label (`outline`, `solid_shapes`, `photograph` against the matrix `photo`, `high_quality`, `low_memory`, `eulerian_path`), are not written in any document.
-5. Member names of `edge`, `density`, `mesh` (`detector`, `low_threshold`, `high_threshold`, `method`, `percent`, `grid_spacing_mm`): `GEN` uses other placeholders (`edge.count`, `density.levels`, `mesh.subdivisions`) that no document sources and that are replaced.
-6. Which members of `edge`, `density`, `mesh` are required, and whether an object is required when its `placement` selects it (and refused or ignored otherwise): not stated. Whether `high_threshold` must be at least `low_threshold`: not stated.
-7. `compute_nails` has no member for the nail count (UI: 5 to 100000, `NAILS` 168-176), the target zones (outer edge, inner edges, interior, `NAILS` 151-158) or the computed layout name (`NAILS` 180), and `compute_path` has none for the hatching angle and step, the polygon shape and cell size, the algorithm parameters (lambda, NNLS, variant, iterations, seed), the maximum string length or the error threshold (`PATH` 305-318, 379-402, 413-425), although the pages show them. The schema is frozen: they are not persisted, or the schema is extended by a new decision.
-8. Ranges of the prototype controls differ from the frozen ranges (`gamma` up to 3 in `ImageEditorWindow.xaml` against 10, `blur` up to 10 against 100, `line_count` up to 100000 in `PATH` 413 against 10000000). The frozen ranges stay; whether the UI is aligned to them or they are narrowed is not decided.
+1. `adjustments.mode` is the colour mode, closed list `gray`, `color`; it is not the computation mode. Reason: the only value set any document uses for it, and a closed set of two is the safest.
+2. `compute_path.mode` is the algorithm, closed list `greedy`, `least_squares`, `metaheuristic`. Reason: it matches the UI "Algorithm" list and `REQ` 5.2; vector and photographic modes are already carried by `adjustments.type`.
+3. `compute_path.fill_pattern` is a closed list of five values: `none`, `hatching`, `triangulation`, `polygonal_patterns`, `eulerian_path`. `none` is the value for a photograph. No cross-field rule is added. Reason: the field stays required and uniform, and no rule between two fields has to be validated.
+4. Every token is lower snake_case, and the photograph type is spelled `photograph` (not `photo`). Reason: one spelling rule, the same as the UI label.
+5. The member names of `edge`, `density` and `mesh` are the names written in the section `compute_nails.edge, .density, .mesh`; the `GEN` placeholders (`edge.count`, `density.levels`, `mesh.subdivisions`) are dropped. Reason: those names come from the UI controls.
+6. The members of `edge`, `density` and `mesh` are required by `placement`: `edge` for `placement` `edge`, `density` for `density`, `mesh` for `mesh`; `outline` takes none of the three. `high_threshold` must be at least `low_threshold`. An object present for another placement, or a value out of range, is refused with `LOOMORA_ERR_INVALID_ITEM` naming the field. Reason: no ignored data, so what is stored is what is used.
+7. The UI parameters that have no member in the frozen schema (nail count, target zones, computed layout name, hatching angle and step, polygon shape, algorithm parameters, maximum string length, error threshold) are NOT added in this freeze. Known gap: they must be added by an amendment of this ADR before tasks T086 and T087 (compute pages) are implemented. Reason: the schema stays frozen; extending it needs its own decision.
+8. Lower bounds: `gamma` 3, `blur` 10, `line_count` 100000 (the stricter prototype values). Reason: the smaller accepted range limits the cost and the risk of a hostile or corrupt file.
 
 ## Rejected alternatives
 
