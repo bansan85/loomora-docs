@@ -59,6 +59,7 @@ Rules:
 - Ids (the keys of `layouts` and `images`, and `compute_nails.frame`, `.layout`, `.image`) must name an existing item; a dangling id is pruned on save, with a warning, never an error.
 - Unknown members are kept and copied on rewrite.
 - `loomora_editor_set_extension` refuses a name that does not start with `x-`.
+- A numeric value out of its range is refused with `LOOMORA_ERR_INVALID_ITEM`, and the error names the field.
 - Setting the entry removes no result.
 - Practical maxima: the numbers below have no maximum in a spec; they are the generator's maxima, frozen as written: `min_distance_mm` 1000, `nail_diameter_mm` 100, `string_diameter_mm` 100, `blur` 100, `gamma` 10, `nail_count` 100000, `line_count` 10000000.
 
