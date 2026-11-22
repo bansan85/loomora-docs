@@ -68,3 +68,4 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0022 | zlib and RapidJSON as pinned git submodules (accepted) |
 | 0023 | opaque handles extend rule 3 of ADR 0001; additive project API, `LOOMORA_ABI_VERSION` stays 1 (accepted) |
 | 0024 | the WinUI 3 interface prototype (spec 003) has no automated tests; manual checks replace them, deviation from principle IV limited to spec 003 (accepted) |
+| 0025 | compute parameters in the extension entry x-loomora/jobs.json (option A of spec 004, accepted) |
