@@ -75,7 +75,7 @@ Sources (all paths are in the main repository unless stated):
 - `PATH` = `ui/modern/windows-winui3/Prototype/Pages/ComputePage.xaml`.
 - `GEN` = `tools/gen_field_matrix.py` on branch `feat/winui3-functional-ui-matrix` (provisional values only).
 
-The token is written in lower case, the words joined by `_` (it matches `^[a-z0-9_-]+$`). The "UI label" column is the text of the control; the token spelling is the owner's to confirm (see below).
+The token is written in lower case, the words joined by `_` (it matches `^[a-z0-9_-]+$`). The "UI label" column is the text of the control; the token spelling follows the owner's decision (see "Decisions of the owner" below).
 
 ### `adjustments.type` (picture type)
 
