@@ -409,5 +409,21 @@
       "ios-26-arm64-simulator"
     ],
     "reason": "The pinned zlib 1.3.1 is not linked into libloomora.a on Apple: the app links the zlib of the SDK (-lz in the Xcode projects of ui/modern/macos-swiftui and ui/modern/ios-swiftui). The compressed bytes can differ from the pinned source; the decompressed content is the cross-platform rule (FR-004, spec 002). Taken only by the two modern Apple builds."
+  },
+  {
+    "id": "webp-import",
+    "description": "WebP import of the Windows Modern UI (ui/modern/windows-winui3/Services/Pictures.cs): the Pictures service asks the Windows imaging API whether a WebP decoder exists, and the WebP choice of the picture import is offered only where there is one. The fallback is to disable that choice only, with its reason; PNG and JPEG import, and the rest of the UI, are unchanged.",
+    "macro": "LOOMORA_FEATURE_WEBP_IMPORT",
+    "min_compiler": "not a compiler feature: looked up at run time, any compiler",
+    "platform_ids": [],
+    "reason": "The imaging API has no WebP decoder where the WebP image extension is absent, as on Windows 10 1809 without the extension. Only the WebP choice is disabled; every other system keeps it (D16 of spec 004, the most restrictive fallback is never applied to everyone). No platform of validation/platforms/ takes it: none is a Windows 10 system, so the path is declared and not run on a real system; the test-double build reads LOOMORA_TEST_NO_WEBP=1 to behave as if no decoder existed."
+  },
+  {
+    "id": "print-direct",
+    "description": "Direct printing of the Windows Modern UI (ui/modern/windows-winui3/Services/Printing.cs): the Print command writes the PDF to a temporary file and sends it to the chosen printer with the printto verb, after checking that a PDF handler is installed. The fallback is to disable the Print command only, with its reason; \"Export PDF\" stays available.",
+    "macro": "LOOMORA_FEATURE_PRINT_DIRECT",
+    "min_compiler": "not a compiler feature: looked up at run time, any compiler",
+    "platform_ids": [],
+    "reason": "No PDF handler is installed on the system, so the printto verb has nothing to run. Only \"Print\" is disabled; \"Export PDF\" stays, so the PDF can still be produced and printed from elsewhere (D16 and D7 of spec 004). The decision is taken at run time on each system, not per platform: no platform of validation/platforms/ is known to take it, and the path is not run on a real system; the test-double build reads LOOMORA_TEST_NO_PDF_HANDLER=1 to behave as if no handler existed."
   }
 ]
