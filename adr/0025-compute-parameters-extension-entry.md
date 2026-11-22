@@ -61,7 +61,108 @@ Rules:
 - `loomora_editor_set_extension` refuses a name that does not start with `x-`.
 - A numeric value out of its range is refused with `LOOMORA_ERR_INVALID_ITEM`, and the error names the field.
 - Setting the entry removes no result.
-- Practical maxima: the numbers below have no maximum in a spec; they are the generator's maxima, frozen as written: `min_distance_mm` 1000, `nail_diameter_mm` 100, `string_diameter_mm` 100, `blur` 100, `gamma` 10, `nail_count` 100000, `line_count` 10000000.
+- Practical maxima: the numbers below have no maximum in a spec; they are the generator's maxima, frozen as written: `min_distance_mm` 1000, `nail_diameter_mm` 100, `string_diameter_mm` 100, `blur` 10, `gamma` 3, `nail_count` 100000, `line_count` 100000.
+
+## Closed token lists and content rules
+
+Every token below is a closed list: a value outside its list is refused with `LOOMORA_ERR_INVALID_ITEM`, and the error names the field (for example `compute_path.resolution`). There is no free token. The matrix values `a` and `zzzz...` of the generator are placeholders and are replaced by the values below.
+
+Sources (all paths are in the main repository unless stated):
+
+- `REQ` = `docs/requirements-specification.md`.
+- `DM` = `specs/004-winui3-functional-ui/data-model.md`.
+- `NAILS` = `ui/modern/windows-winui3/Prototype/Pages/ComputeNailsPage.xaml`.
+- `PATH` = `ui/modern/windows-winui3/Prototype/Pages/ComputePage.xaml`.
+- `GEN` = `tools/gen_field_matrix.py` on branch `feat/winui3-functional-ui-matrix` (provisional values only).
+
+The token is written in lower case, the words joined by `_` (it matches `^[a-z0-9_-]+$`). The "UI label" column is the text of the control; the token spelling follows the owner's decision (see "Decisions of the owner" below).
+
+### `adjustments.type` (picture type)
+
+| Token | UI label | Source |
+| --- | --- | --- |
+| `solid_shapes` | Solid shapes | `PATH` 226-233 (Picture type); `REQ` 332 (flat 100% opaque black and white areas), 349 (§5.1) |
+| `photograph` | Photograph | `PATH` 239-251; `REQ` 332 (photo with shades), 356 (§5.2) |
+
+### `compute_nails.placement`
+
+| Token | UI label | Source |
+| --- | --- | --- |
+| `outline` | Evenly along the outline | `NAILS` 30-38; `REQ` 205 (uniform distribution on a circle, regular spacing along the sides) |
+| `edge` | Along the strong edges of the image | `NAILS` 41-56; `REQ` 199 (edge detection); `DM` 28 (member `edge`); `GEN` 1033 |
+| `density` | Denser where the image is darker | `NAILS` 59-74; `REQ` 200 (ink density); `DM` 29 (member `density`) |
+| `mesh` | In a structured inner mesh | `NAILS` 77-85; `REQ` 201 (adaptive grid / Delaunay); `DM` 29 (member `mesh`) |
+
+### `compute_path.fill_pattern`
+
+| Token | UI label | Source |
+| --- | --- | --- |
+| `none` | (no fill pattern; the value for a `photograph` picture) | Decision 3 below |
+| `hatching` | Hatching | `PATH` 273; `REQ` 351 |
+| `triangulation` | Triangulation | `PATH` 282; `REQ` 352 |
+| `polygonal_patterns` | Polygonal patterns | `PATH` 291; `REQ` 353 |
+| `eulerian_path` | Eulerian path | `PATH` 294-300; `REQ` 354 |
+
+### `compute_path.resolution`
+
+| Token | UI label | Source |
+| --- | --- | --- |
+| `standard` | 1 px per string | `PATH` 488; `REQ` 378 (standard recommendation); `GEN` 1038 |
+| `high_quality` | 2 px, high quality | `PATH` 489; `REQ` 381 |
+| `low_memory` | 0.5 px, low memory | `PATH` 490; `REQ` 382 |
+
+### `adjustments.mode` (colour mode)
+
+| Token | Meaning | Source |
+| --- | --- | --- |
+| `gray` | Gray levels | `GEN` 1030; decision 1 below |
+| `color` | Colour | `GEN` 1030; decision 1 below |
+
+It is the colour mode, not the computation mode.
+
+### `compute_path.mode` (algorithm)
+
+| Token | UI label | Source |
+| --- | --- | --- |
+| `greedy` | Greedy | `GEN` 1036; `PATH` 330-377; `REQ` 5.2 |
+| `least_squares` | Least squares (LSQR / NNLS) | `PATH` 330-377; `REQ` 5.2 |
+| `metaheuristic` | Metaheuristic | `PATH` 330-377; `REQ` 5.2 |
+
+### Fields that were already closed (for the record)
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| `network.mode` | `local` | `DM` 22; spec FR-032 |
+| `adjustments.invert_mode` | `auto`, `manual` | `DM` 26; `REQ` 340 (automatic inversion) |
+| `compute_path.engine` | `auto` (Automatic), `cpu` (CPU), `gpu` (GPU) | `DM` 32; `PATH` 495-497 |
+| `compute_path.strategy` | `sequential` (Sequential), `interleaved` (Interleaved) | `DM` 32; `PATH` 429, 451 |
+
+### `compute_nails.edge`, `.density`, `.mesh` (closed objects)
+
+Each is an object with exactly the members below; an unknown member, a missing member, a wrong type or a value out of range is refused (`LOOMORA_ERR_INVALID_ITEM`, field name `compute_nails.edge.<member>`, and so on). The member names are the proposed snake_case form of the UI header; the types, tokens and ranges are those of the controls.
+
+| Object | Member | Type and range | Allowed tokens | Source |
+| --- | --- | --- | --- | --- |
+| `edge` | `detector` | token | `canny`, `sobel` | `NAILS` 98-103; `REQ` 199 |
+| `edge` | `low_threshold` | integer, 0 to 255 | | `NAILS` 110-113 |
+| `edge` | `high_threshold` | integer, 0 to 255 | | `NAILS` 114-117 |
+| `density` | `method` | token | `blue_noise`, `voronoi_halftoning`, `poisson_disk_sampling` | `NAILS` 122-128; `REQ` 200 |
+| `density` | `percent` | number, 0 to 100 | | `NAILS` 130-133 |
+| `mesh` | `method` | token | `adaptive_grid`, `delaunay_triangulation` | `NAILS` 137-142; `REQ` 201 |
+| `mesh` | `grid_spacing_mm` | number, 1 to 100 mm | | `NAILS` 144-147 |
+
+### Decisions of the owner (2026-11-22)
+
+Rule applied: security and stability first, so the smaller closed set and the lower bound.
+
+1. `adjustments.mode` is the colour mode, closed list `gray`, `color`; it is not the computation mode. Reason: the only value set any document uses for it, and a closed set of two is the safest.
+2. `compute_path.mode` is the algorithm, closed list `greedy`, `least_squares`, `metaheuristic`. Reason: it matches the UI "Algorithm" list and `REQ` 5.2; vector and photographic modes are already carried by `adjustments.type`.
+3. `compute_path.fill_pattern` is a closed list of five values: `none`, `hatching`, `triangulation`, `polygonal_patterns`, `eulerian_path`. `none` is the value for a photograph. No cross-field rule is added. Reason: the field stays required and uniform, and no rule between two fields has to be validated.
+4. Every token is lower snake_case, and the photograph type is spelled `photograph` (not `photo`). Reason: one spelling rule, the same as the UI label.
+5. The member names of `edge`, `density` and `mesh` are the names written in the section `compute_nails.edge, .density, .mesh`; the `GEN` placeholders (`edge.count`, `density.levels`, `mesh.subdivisions`) are dropped. Reason: those names come from the UI controls.
+6. The members of `edge`, `density` and `mesh` are required by `placement`: `edge` for `placement` `edge`, `density` for `density`, `mesh` for `mesh`; `outline` takes none of the three. `high_threshold` must be at least `low_threshold`. An object present for another placement, or a value out of range, is refused with `LOOMORA_ERR_INVALID_ITEM` naming the field. Reason: no ignored data, so what is stored is what is used.
+7. The UI parameters that have no member in the frozen schema (nail count, target zones, computed layout name, hatching angle and step, polygon shape, algorithm parameters, maximum string length, error threshold) are NOT added in this freeze. Known gap: they must be added by an amendment of this ADR before tasks T086 and T087 (compute pages) are implemented. Reason: the schema stays frozen; extending it needs its own decision.
+8. Lower bounds: `gamma` 3, `blur` 10, `line_count` 100000 (the stricter prototype values). Reason: the smaller accepted range limits the cost and the risk of a hostile or corrupt file.
 
 ## Rejected alternatives
 
