@@ -70,3 +70,4 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0024 | the WinUI 3 interface prototype (spec 003) has no automated tests; manual checks replace them, deviation from principle IV limited to spec 003 (accepted) |
 | 0025 | compute parameters in the extension entry x-loomora/jobs.json (option A of spec 004, accepted) |
 | 0026 | amendment of 0025: four `compute_path` members added, `nail_count` dropped, pruning at validation, practical maxima, no leading zero in keys (accepted) |
+| 0028 | the compute interface parameters without a member (target zones, computed layout name, hatching, polygon shape, algorithm parameters, seed, job items) are stored in `x-loomora/jobs.json`; replaces point 6 of 0026 (accepted) |
