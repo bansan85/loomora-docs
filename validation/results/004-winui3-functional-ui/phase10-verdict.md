@@ -61,3 +61,13 @@ Lossy-double, one line per field (a field passes when a FAIL line that is new co
 - A Linux or WSL run (the std check was skipped on this host; the Linux UIs were not run).
 - The large-project heartbeat check (1000 ms) was not repeated after its one failure at 1234 ms, so whether it is a flake or a regression is open.
 - The quick run's roundtrip-matrix failure (steps 111, 240, 410) is not resolved by this run.
+
+## large-project repeated (three runs, one after another)
+
+Command: `python tools/run_ui_tests.py --timeout 1800 large-project` from the verify worktree, run three times strictly in sequence. Before run 1, no process of the worktree or of a build was running (a VS Code C# build host and two idle watcher loops were running; none drives the desktop). The duration is the wall time measured by the wrapper, not a value printed by the runner.
+
+- Run 1: `summary: 35 checks, 34 passed, 1 failed, 0 skipped`; 36-heartbeat FAIL, read 1371 ms (limit 1000 ms); duration 7 s; exit status 1.
+- Run 2: `summary: 35 checks, 35 passed, 0 failed, 0 skipped`; 36-heartbeat PASS, longest gap 358 ms; duration 6 s; exit status 0.
+- Run 3: `summary: 35 checks, 35 passed, 0 failed, 0 skipped`; 36-heartbeat PASS, longest gap 296 ms; duration 6 s; exit status 0.
+
+The hang guard did not fire. In the three runs, the timer checks all passed (timer.open 934 to 968 ms; timer.first-edit 822 to 1461 ms; timer.save 991 to 1254 ms). The runs lasted 6 to 7 s each, far shorter than the about 6 minutes expected for this scenario. No machine load was measured, so the busy-machine case is not established by these runs. Over the five runs known on this host (the earlier ui-full pass, the last ui-full fail, and runs 1 to 3), the heartbeat check failed twice.
