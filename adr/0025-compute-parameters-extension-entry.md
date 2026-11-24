@@ -4,6 +4,8 @@
 - **Date**: 2026-11-22
 - **Spike / requirement**: spec `specs/004-winui3-functional-ui` (in the main repository), FR-022, FR-034, FR-007
 
+> **Amended by ADR 0026 (2026-11-24).** The members `algorithm`, `max_length_m`, `error_threshold_pct` and `start_nail` are added to `compute_path` and `nail_count` is no longer stored; pruning of dangling ids is done by the validation, not by the save; the ranges of `gamma`, `blur` and `line_count` are the practical maxima; the keys of `layouts` and `images` have no leading zero. The text below is kept as it was.
+
 ## Context
 
 Spec 004 makes the WinUI 3 interface functional. Its Compute nails and Compute path pages, and the per-image adjustments, must keep their parameters even when no result exists (FR-022, FR-034). The format keeps `settings.json` only per result, and only in the full profile, so it cannot hold those parameters.
