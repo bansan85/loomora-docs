@@ -2,8 +2,8 @@
 
 - Date: 2026-11-24
 - Host: Windows 11 Pro 10.0.26300, x64. No ARM64 host is available, so ARM64 is not run.
-- Loomora commit of the verify branch (feat/winui3-functional-ui-phase10-verify): 4c7e2bc
-- Status: the ui-full run is incomplete (stopped during lossy-double by the hang guard). Not a passing verdict.
+- Loomora commit of the verify branch (feat/winui3-functional-ui-phase10-verify): 3caa4ae (`feat: print lossy-double progress per field`, on top of 4c7e2bc). It only prints the lossy-double progress live; no scenario, expectation or app code changed.
+- Status: the ui-full run ended normally (the hang guard did not fire). lossy-double passed in full; large-project failed once on a timing check, so ui-full is not green.
 
 ## Quick run (tools/verify.py quick)
 
@@ -33,31 +33,31 @@ The three roundtrip-matrix steps also fail in the lossy-double baseline (no fiel
 
 ## ui-full run (tools/verify.py ui-full)
 
-Summary: `ui-full: 1 passed, 1 failed` (verify.py exit status 1)
+Summary: `ui-full: 1 passed, 1 failed` (verify.py exit status 1); lossy-double took 3506.9 s.
 
-- PASS ui test windows modern large-project 35 checks, 35 passed, 0 skipped (5.6s)
-- FAIL ui test windows modern lossy-double: run_ui_tests status 4294967295 (run stopped by the hang guard, see below)
+- FAIL ui test windows modern large-project: 35 checks, 34 passed, 1 failed: step 36-heartbeat, expected the UI thread blocked at most 1000 ms, read 1234 ms. Every other check passed, including timer.open 999 ms, timer.first-edit 2322 ms, timer.save 983 ms. The earlier ui-full run passed this scenario (35/35), so the check is timing-sensitive on this host; it was not re-run and not changed.
+- PASS ui test windows modern lossy-double: 13 check lines passed (baseline and 12 fields).
 
-Lossy-double, one line per field. The runner prints its own per-field verdict only when the whole scenario ends, which did not happen. The lines below apply the runner's rule to the field logs: a field passes when a FAIL line that is new compared with the baseline names the field. The scenario fails in each field run by design (the double drops the field, so roundtrip-matrix must fail).
+Lossy-double, one line per field (a field passes when a FAIL line that is new compared with the baseline names it):
 
-- baseline (no field dropped): ran; 3 FAIL lines of its own (steps 111, 240, 410, the same as the quick run); 510 passed, 3 failed
-- manifest.title: PASS (21 new FAIL lines, 6 name the field); 489 passed, 24 failed
-- frame.name: PASS (42 new FAIL lines, 1 names the field); 469 passed, 44 failed
-- frame.outline.type: PASS (83 new FAIL lines, 1 names the field); 428 passed, 85 failed
-- frame.dimensions.width_mm: NOT COMPLETED: stopped at roundtrip-matrix step 499 of 556 (last logged step); no summary, no verdict
-- frame.dimensions.height_mm: NOT RUN (stopped before)
-- layout.name: NOT RUN (stopped before)
-- spool.name: NOT RUN (stopped before)
-- spool.diameter_mm: NOT RUN (stopped before)
-- spool.available_length_mm: NOT RUN (stopped before)
-- image.name: NOT RUN (stopped before)
-- image.width_px: NOT RUN (stopped before)
-- image.height_px: NOT RUN (stopped before)
+- baseline (no field dropped): PASS, 3 FAIL lines of its own (steps 111, 240, 410, the same as the quick run)
+- manifest.title: PASS (21 new FAIL lines, step 14 names it)
+- frame.name: PASS (42 new FAIL lines, step 240)
+- frame.outline.type: PASS (83 new FAIL lines, step 240)
+- frame.dimensions.width_mm: PASS (78 new FAIL lines, step 240)
+- frame.dimensions.height_mm: PASS (78 new FAIL lines, step 240)
+- layout.name: PASS (42 new FAIL lines, step 319)
+- spool.name: PASS (39 new FAIL lines, step 410)
+- spool.diameter_mm: PASS (81 new FAIL lines, step 410)
+- spool.available_length_mm: PASS (5 new FAIL lines, step 410)
+- image.name: PASS (2 new FAIL lines, step 110, check-image-fields)
+- image.width_px: PASS (80 new FAIL lines, step 110)
+- image.height_px: PASS (80 new FAIL lines, step 110)
 
 ## Not verified
 
 - ARM64: no ARM64 host is available.
 - The skip path (scenario skipped when the test-double build is missing) on a real headless host.
 - A Linux or WSL run (the std check was skipped on this host; the Linux UIs were not run).
-- lossy-double: 8 fields not run, and frame.dimensions.width_mm not completed; the ui-full verdict stays open until the whole scenario has run.
-- The quick run's roundtrip-matrix failure (3 steps) is not resolved by this run.
+- The large-project heartbeat check (1000 ms) was not repeated after its one failure at 1234 ms, so whether it is a flake or a regression is open.
+- The quick run's roundtrip-matrix failure (steps 111, 240, 410) is not resolved by this run.
