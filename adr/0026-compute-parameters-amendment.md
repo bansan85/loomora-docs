@@ -12,7 +12,7 @@ ADR 0025 froze the schema of `x-loomora/jobs.json` and left a known gap in its d
 
 ### 1. Members of `compute_path`
 
-`compute_path` keeps `mode`, `fill_pattern`, `line_count`, `transparency`, `string_diameter_mm`, `contrast`, `resolution`, `engine` and `strategy`, with the values and ranges of ADR 0025 (the range of `line_count` is replaced by point 3). It adds four members, all required like the others:
+`compute_path` keeps `fill_pattern`, `line_count`, `transparency`, `string_diameter_mm`, `contrast`, `resolution`, `engine` and `strategy`, with the values and ranges of ADR 0025 (the range of `line_count` is replaced by point 3). Its `mode` is `photo` or `vector`, the drawing mode of spec 006 (owner decision, 2026-11-24, see the decision below; ADR 0025 used `mode` for the algorithm). It adds the members of the table below, all required like the others (`algorithm` is the algorithm list that ADR 0025 gave to `mode`):
 
 | Member | Type and content |
 | --- | --- |
