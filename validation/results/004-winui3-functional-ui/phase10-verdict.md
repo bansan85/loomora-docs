@@ -71,3 +71,11 @@ Command: `python tools/run_ui_tests.py --timeout 1800 large-project` from the ve
 - Run 3: `summary: 35 checks, 35 passed, 0 failed, 0 skipped`; 36-heartbeat PASS, longest gap 296 ms; duration 6 s; exit status 0.
 
 The hang guard did not fire. In the three runs, the timer checks all passed (timer.open 934 to 968 ms; timer.first-edit 822 to 1461 ms; timer.save 991 to 1254 ms). The runs lasted 6 to 7 s each, far shorter than the about 6 minutes expected for this scenario. No machine load was measured, so the busy-machine case is not established by these runs. Over the five runs known on this host (the earlier ui-full pass, the last ui-full fail, and runs 1 to 3), the heartbeat check failed twice.
+
+## Final run on feat (2026-11-24, loomora commit 8450f29, x64)
+
+- `verify.py quick`: 6 passed, 0 failed (75 s).
+- `verify.py all`: 19 passed, 0 failed, 1 skipped (`std`: no g++ on the host), 397 s.
+- UI scenarios, one run each: settings 56/56, unsaved 94/94, open-valid 452/452, open-invalid 750/750, open-errors 68/68, validate-file 68/68, file-activation 64/64, 3d-preserved 84/84, exports-content 39/39, export-profiles 156/156, atomic-save 45/45, disabled-features 82/121 (39 failures: Compute pages, tasks T086 and T087), dependents 374/374, workshop-progress 1250/1250, a11y-names 85/85, roundtrip-matrix 514/514. fallbacks not run (its fixture is not generated).
+- `ui-full`: `lossy-double` PASS (baseline plus 12 fields, 13 PASS lines, 0 FAIL, 3532.8 s). `large-project` PASS when run alone (35/35, longest UI-thread gap 297 ms in step 19, limit 1000 ms). In the `ui-full` run itself large-project was skipped: the verify step does not build the regular WinUI executable (tracked as a tooling fix).
+- ARM64: not run, no ARM64 host is available.
