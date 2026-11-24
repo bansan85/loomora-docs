@@ -12,7 +12,7 @@ ADR 0025 froze the schema of `x-loomora/jobs.json` and left a known gap in its d
 
 ### 1. Members of `compute_path`
 
-`compute_path` keeps `mode`, `fill_pattern`, `line_count`, `transparency`, `string_diameter_mm`, `contrast`, `resolution`, `engine` and `strategy`, with the values and ranges of ADR 0025 (the range of `line_count` is replaced by point 3). It adds four members, all required like the others:
+`compute_path` keeps `fill_pattern`, `line_count`, `transparency`, `string_diameter_mm`, `contrast`, `resolution`, `engine` and `strategy`, with the values and ranges of ADR 0025 (the range of `line_count` is replaced by point 3). Its `mode` is `photo` or `vector`, the drawing mode of spec 006 (owner decision, 2026-11-24, see the decision below; ADR 0025 used `mode` for the algorithm). It adds the members of the table below, all required like the others (`algorithm` is the algorithm list that ADR 0025 gave to `mode`):
 
 | Member | Type and content |
 | --- | --- |
@@ -25,7 +25,7 @@ ADR 0025 froze the schema of `x-loomora/jobs.json` and left a known gap in its d
 
 `compute_path.nail_count` is no longer stored: the number of nails is the chosen layout's, read from the project and shown on the page. A reader ignores a `nail_count` member in an old file (it is an unknown member: it is kept and copied on rewrite, never read). The row `compute_path.nail_count` of the range table of ADR 0025 and the word `nail_count` in its list of required members no longer apply.
 
-Open point (not settled here): `compute_path.mode` keeps the closed list of ADR 0025 decision 2 (`greedy`, `least_squares`, `metaheuristic`, the algorithm), which is now the same list as `algorithm`. The owner decides which of the two members keeps the algorithm and what `mode` then holds; until then both are required and both use that list.
+Decision (owner, 2026-11-24): option A. `compute_path.mode` is `photo` or `vector` (the drawing mode of spec 006); `compute_path.algorithm` is `greedy`, `least_squares` or `metaheuristic`. The code and the tests follow this decision.
 
 ### 2. Pruning of dangling ids happens at validation, not at save
 
@@ -71,3 +71,4 @@ This amendment closes the known gap of decision 7 for the parameters of the comp
 - The `jobs` module (`core/src/jobs/jobs.cpp`, task T016) and its tests (`core/tests/jobs/test_jobs.cpp`, T013) are aligned with points 1 and 3: the four new members, no `nail_count`, the ranges above. Points 2, 4 and 5 describe the code as it is.
 - The field matrix and the sample project of spec 004 use the new member names.
 - ADR 0025 keeps its text; a note at its top points here.
+- The decision on `compute_path.mode` and `compute_path.algorithm` (point 1) is implemented by the `jobs` module (`core/src/jobs/jobs.cpp`, T016) and by the Compute pages (T086, T087).
