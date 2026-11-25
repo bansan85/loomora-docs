@@ -1,6 +1,6 @@
 # ADR 0031: External C++11 libraries for the path computation (extends ADR 0022)
 
-- **Status**: proposed (the owner accepts it at gate G2)
+- **Status**: accepted (owner, gate G2, 2026-11-25)
 - **Date**: 2026-11-25
 - **Spike / requirement**: T002, T007, T021 to T023 (spec 006, gate G2) / FR-020, FR-022, FR-023
 
@@ -18,7 +18,7 @@ ADR 0022 pinned zlib and RapidJSON as git submodules, so that the exact bytes co
    - **Submodule**: `third_party/clipper2`, built as the static C++11 target `loomora_clipper2` (`cmake/loomora_clipper2.cmake`, `CXX_STANDARD 11`, `CXX_STANDARD_REQUIRED ON`, `CXX_EXTENSIONS OFF`, include directory as a SYSTEM include), like `loomora_zlib`.
    - **Licence**: Boost Software License 1.0. The `LICENSE` file at the root of the fork starts with "Boost Software License - Version 1.0 - August 17th, 2003" (read on the branch `cpp11`, commit `884ba82`, on 2026-11-25). The copyright notices and the licence text stay in every copy of the source, the port included.
 
-2. **nanoflann, the k-d tree of the nail prefilter.** It is pinned as the git submodule `third_party/nanoflann` (URL `https://github.com/jlblancoc/nanoflann.git`) at the **tag `v1.2.3`**, commit **`f2efec0110eb68edf8cae90fce394a5044bf3db8`** (committed 2016-12-20). It is header-only: the only file used is `include/nanoflann.hpp`, a SYSTEM include of `loomora`.
+2. **nanoflann, the k-d tree of the nail prefilter.** It is pinned as the git submodule `third_party/nanoflann` (URL `https://github.com/jlblancoc/nanoflann.git`) at the **tag `v1.9.0`**, commit **`92911c0bc382e4b287330219bc720ca2b30b2857`**. It is header-only: the only file used is `include/nanoflann.hpp`, a SYSTEM include of `loomora`.
    - **Licence**: BSD 2-Clause. The file `COPYING` at the root of the tree and the header itself ("Software License Agreement (BSD License)", conditions 1 and 2) give it.
    - **Why this tag**: the plan requires nanoflann to be C++03 compatible (research D16). Tag `v1.3.0` and later include `<array>`, a C++11 header that stops the C++98 compilation. Tag `v1.4.0` and later use `nullptr`; tag `v1.9.0`, the one first suggested for the pin, also uses `constexpr` and `std::atomic`. The latest GitHub release, `2.0.2` (2026-11-14), needs C++11 at least and uses C++17 for its optional manifold code. So the latest release that is C++03 compatible is `v1.2.3`, the last tag before `<array>` appears.
    - **Check made on 2026-11-25**: a probe that builds a k-d tree and runs a kNN query and a radius query compiles with g++ 13.3 (WSL, Ubuntu 24.04) under `-std=c++98 -pedantic-errors -Wall -Wextra`, with no diagnostic, and runs. The header is parsed as a whole in C++98 mode; the templates the path module does not instantiate are only parsed. The probe is not stored (ADR 0014).
@@ -50,4 +50,4 @@ Documents read for the draft (2026-11-25):
 - `specs/006-path-computation/plan.md`: Technical Context, Constitution Check, owner decisions 9 to 12
 - `specs/006-path-computation/tasks.md`: T002, T007, T021 to T023, T081, T083
 - `LICENSE` at the root of the Clipper2 fork (branch `cpp11`, commit `884ba82`), read only
-- `COPYING` and `include/nanoflann.hpp` of nanoflann `v1.2.3`; the tag list and the release list of the nanoflann repository (2026-11-25)
+- `COPYING` and `include/nanoflann.hpp` of nanoflann `v1.9.0`; the tag list and the release list of the nanoflann repository (2026-11-25)
