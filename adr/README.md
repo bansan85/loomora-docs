@@ -70,6 +70,7 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0024 | the WinUI 3 interface prototype (spec 003) has no automated tests; manual checks replace them, deviation from principle IV limited to spec 003 (accepted) |
 | 0025 | compute parameters in the extension entry x-loomora/jobs.json (option A of spec 004, accepted; storage superseded by 0029) |
 | 0026 | amendment of 0025: four `compute_path` members added, `nail_count` dropped, pruning at validation, practical maxima, no leading zero in keys (accepted) |
+| 0027 | macOS Mavericks floor: clang 3.4 of Xcode 5.1 with libc++, built natively in a Mavericks virtual machine, osxcross not used; latest macOS version open until gate G5 (accepted for the floor; latest macOS open until G5) |
 | 0028 | the compute interface parameters without a member (target zones, computed layout name, hatching, polygon shape, algorithm parameters, seed, job items) are stored with the compute parameters; replaces point 6 of 0026 (accepted; storage superseded by 0029) |
 | 0029 | the compute parameters are the official entry `compute.json` (full and light profiles), with an official schema; `x-loomora/` reserved for the product; no version bump, no migration (accepted) |
 | 0030 | format corrections for spec 004: identifier 4294967295 valid, `next_id` as a 64-bit counter, mesh size, mesh source name in bytes, image source in a full project, name limits in bytes (accepted) |
