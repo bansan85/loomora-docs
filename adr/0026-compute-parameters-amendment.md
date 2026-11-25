@@ -4,6 +4,8 @@
 - **Date**: 2026-11-24
 - **Spike / requirement**: spec `specs/004-winui3-functional-ui` (in the main repository), tasks T083, T086, T087; FR-022, FR-034
 
+> **Storage superseded by ADR 0029 (2026-11-25).** The entry is the official `compute.json`, not `x-loomora/jobs.json`; the member rules of this record remain in force.
+
 ## Context
 
 ADR 0025 froze the schema of `x-loomora/jobs.json` and left a known gap in its decision 7: the Compute path parameters that have no member in the frozen schema must be added by an amendment before tasks T086 and T087 (the Compute nails and Compute path pages) are implemented. Spec 006 (path computation) needs four of them, and reading the `jobs` module (`core/src/jobs/jobs.cpp`) against the text of ADR 0025 showed a few places where the text and the code differ. This record adds the missing members, fixes the text where it was wrong, and states what the validation really does. Everything not mentioned here stays as ADR 0025 decided it (storage in an extension entry, no format change, closed token lists, decisions 1 to 6).

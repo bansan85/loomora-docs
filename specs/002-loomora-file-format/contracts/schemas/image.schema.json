@@ -46,6 +46,7 @@
       "minimum": 1
     },
     "source": {
+      "description": "Required in a full project and absent in a light project (contract section 4.4). The profile is not in this file: the reader refuses a full project whose image has no source.",
       "type": "object",
       "required": [
         "entry"
