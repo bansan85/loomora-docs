@@ -1,0 +1,741 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "loomora compute.json",
+  "description": "Compute parameters of the project (ADR 0029; members, closed lists and ranges of ADR 0025, 0026 and 0028). The reader also checks what a schema cannot express: high_threshold not below low_threshold; the identifiers, which name items of the project and are pruned with a warning; the byte length of computed_name and result_name (UTF-8 bytes, contract section 4); the value of each identifier key of layouts and images (at most 4294967295). A schema maxLength counts characters and only bounds the byte length.",
+  "type": "object",
+  "required": [
+    "version"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "network": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "local"
+          ]
+        }
+      }
+    },
+    "layouts": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(0|[1-9][0-9]*)$",
+        "maxLength": 10
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "min_distance_mm",
+          "nail_diameter_mm"
+        ],
+        "properties": {
+          "min_distance_mm": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "nail_diameter_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          }
+        }
+      }
+    },
+    "images": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(0|[1-9][0-9]*)$",
+        "maxLength": 10
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "adjustments"
+        ],
+        "properties": {
+          "adjustments": {
+            "type": "object",
+            "required": [
+              "brightness",
+              "contrast",
+              "gamma",
+              "blur",
+              "threshold",
+              "grayscale",
+              "invert",
+              "invert_mode",
+              "type",
+              "mode"
+            ],
+            "properties": {
+              "brightness": {
+                "type": "number",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "contrast": {
+                "type": "number",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "gamma": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 3
+              },
+              "blur": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "threshold": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "grayscale": {
+                "type": "boolean"
+              },
+              "invert": {
+                "type": "boolean"
+              },
+              "invert_mode": {
+                "enum": [
+                  "auto",
+                  "manual"
+                ]
+              },
+              "type": {
+                "enum": [
+                  "solid_shapes",
+                  "photograph"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "gray",
+                  "color"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "compute_nails": {
+      "type": "object",
+      "required": [
+        "frame",
+        "layout",
+        "image",
+        "placement",
+        "targets",
+        "computed_name"
+      ],
+      "properties": {
+        "frame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "layout": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "image": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "placement": {
+          "enum": [
+            "outline",
+            "edge",
+            "density",
+            "mesh"
+          ]
+        },
+        "targets": {
+          "type": "object",
+          "required": [
+            "outer",
+            "exclusions",
+            "interior"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "outer": {
+              "type": "boolean"
+            },
+            "exclusions": {
+              "type": "boolean"
+            },
+            "interior": {
+              "type": "boolean"
+            }
+          }
+        },
+        "computed_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "edge": {
+          "type": "object",
+          "required": [
+            "detector",
+            "low_threshold",
+            "high_threshold"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "detector": {
+              "enum": [
+                "canny",
+                "sobel"
+              ]
+            },
+            "low_threshold": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "high_threshold": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            }
+          }
+        },
+        "density": {
+          "type": "object",
+          "required": [
+            "method",
+            "percent"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "method": {
+              "enum": [
+                "blue_noise",
+                "voronoi_halftoning",
+                "poisson_disk_sampling"
+              ]
+            },
+            "percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "mesh": {
+          "type": "object",
+          "required": [
+            "method",
+            "grid_spacing_mm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "method": {
+              "enum": [
+                "adaptive_grid",
+                "delaunay_triangulation"
+              ]
+            },
+            "grid_spacing_mm": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "placement"
+            ],
+            "properties": {
+              "placement": {
+                "enum": [
+                  "outline",
+                  "edge"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "targets": {
+                "properties": {
+                  "interior": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "placement"
+            ],
+            "properties": {
+              "placement": {
+                "const": "outline"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "edge"
+                  ]
+                },
+                {
+                  "required": [
+                    "density"
+                  ]
+                },
+                {
+                  "required": [
+                    "mesh"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "placement"
+            ],
+            "properties": {
+              "placement": {
+                "const": "edge"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "edge"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "density"
+                  ]
+                },
+                {
+                  "required": [
+                    "mesh"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "placement"
+            ],
+            "properties": {
+              "placement": {
+                "const": "density"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "density"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "edge"
+                  ]
+                },
+                {
+                  "required": [
+                    "mesh"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "placement"
+            ],
+            "properties": {
+              "placement": {
+                "const": "mesh"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "mesh"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "edge"
+                  ]
+                },
+                {
+                  "required": [
+                    "density"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "compute_path": {
+      "type": "object",
+      "required": [
+        "mode",
+        "fill_pattern",
+        "line_count",
+        "transparency",
+        "string_diameter_mm",
+        "contrast",
+        "resolution",
+        "engine",
+        "strategy",
+        "algorithm",
+        "max_length_m",
+        "error_threshold_pct",
+        "start_nail",
+        "seed",
+        "compare_strategies"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "photo",
+            "vector"
+          ]
+        },
+        "fill_pattern": {
+          "enum": [
+            "none",
+            "hatching",
+            "triangulation",
+            "polygonal_patterns",
+            "eulerian_path"
+          ]
+        },
+        "line_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "transparency": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "string_diameter_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "contrast": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "resolution": {
+          "enum": [
+            "standard",
+            "high_quality",
+            "low_memory"
+          ]
+        },
+        "engine": {
+          "enum": [
+            "auto",
+            "cpu",
+            "gpu"
+          ]
+        },
+        "strategy": {
+          "enum": [
+            "sequential",
+            "interleaved"
+          ]
+        },
+        "algorithm": {
+          "enum": [
+            "greedy",
+            "least_squares",
+            "metaheuristic"
+          ]
+        },
+        "max_length_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "error_threshold_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "start_nail": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "compare_strategies": {
+          "type": "boolean"
+        },
+        "hatching": {
+          "type": "object",
+          "required": [
+            "angle_deg",
+            "step_mm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "angle_deg": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 180
+            },
+            "step_mm": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        },
+        "polygonal_patterns": {
+          "type": "object",
+          "required": [
+            "shape",
+            "cell_size_mm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "shape": {
+              "enum": [
+                "squares",
+                "diamonds",
+                "honeycomb"
+              ]
+            },
+            "cell_size_mm": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        },
+        "least_squares": {
+          "type": "object",
+          "required": [
+            "regularisation_lambda",
+            "non_negative"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "regularisation_lambda": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "non_negative": {
+              "type": "boolean"
+            }
+          }
+        },
+        "metaheuristic": {
+          "type": "object",
+          "required": [
+            "variant",
+            "iterations"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "variant": {
+              "enum": [
+                "genetic_algorithm",
+                "simulated_annealing"
+              ]
+            },
+            "iterations": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            }
+          }
+        },
+        "frame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "layout": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "image": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "spools": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          }
+        },
+        "result_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "fill_pattern"
+            ],
+            "properties": {
+              "fill_pattern": {
+                "const": "hatching"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "hatching"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "hatching"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "fill_pattern"
+            ],
+            "properties": {
+              "fill_pattern": {
+                "const": "polygonal_patterns"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "polygonal_patterns"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "polygonal_patterns"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "algorithm"
+            ],
+            "properties": {
+              "algorithm": {
+                "const": "least_squares"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "least_squares"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "least_squares"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "algorithm"
+            ],
+            "properties": {
+              "algorithm": {
+                "const": "metaheuristic"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "metaheuristic"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "metaheuristic"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

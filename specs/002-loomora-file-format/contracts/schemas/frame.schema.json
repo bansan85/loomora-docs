@@ -153,11 +153,11 @@
       "properties": {
         "vertices": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 3
         },
         "triangles": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 1
         },
         "watertight": {
           "type": "boolean"
@@ -178,7 +178,9 @@
           ],
           "properties": {
             "name": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 256,
+              "description": "At most 256 UTF-8 bytes. A schema counts characters; the reader counts bytes and is authoritative (contract section 4)."
             },
             "sha256": {
               "type": "string",
