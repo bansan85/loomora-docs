@@ -68,6 +68,8 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0022 | zlib and RapidJSON as pinned git submodules (accepted) |
 | 0023 | opaque handles extend rule 3 of ADR 0001; additive project API, `LOOMORA_ABI_VERSION` stays 1 (accepted) |
 | 0024 | the WinUI 3 interface prototype (spec 003) has no automated tests; manual checks replace them, deviation from principle IV limited to spec 003 (accepted) |
-| 0025 | compute parameters in the extension entry x-loomora/jobs.json (option A of spec 004, accepted) |
+| 0025 | compute parameters in the extension entry x-loomora/jobs.json (option A of spec 004, accepted; storage superseded by 0029) |
 | 0026 | amendment of 0025: four `compute_path` members added, `nail_count` dropped, pruning at validation, practical maxima, no leading zero in keys (accepted) |
-| 0028 | the compute interface parameters without a member (target zones, computed layout name, hatching, polygon shape, algorithm parameters, seed, job items) are stored in `x-loomora/jobs.json`; replaces point 6 of 0026 (accepted) |
+| 0028 | the compute interface parameters without a member (target zones, computed layout name, hatching, polygon shape, algorithm parameters, seed, job items) are stored with the compute parameters; replaces point 6 of 0026 (accepted; storage superseded by 0029) |
+| 0029 | the compute parameters are the official entry `compute.json` (full and light profiles), with an official schema; `x-loomora/` reserved for the product; no version bump, no migration (accepted) |
+| 0030 | format corrections for spec 004: identifier 4294967295 valid, `next_id` as a 64-bit counter, mesh size, mesh source name in bytes, image source in a full project, name limits in bytes (accepted) |
