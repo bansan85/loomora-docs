@@ -26,6 +26,7 @@ The writer writes entries in this order; a reader accepts any order but `mimetyp
 mimetype
 manifest.json
 spools.json
+compute.json                                optional, full and light profiles (§4.7)
 frames/<fid>/frame.json
 frames/<fid>/mesh.bin                       3D frames with a mesh
 frames/<fid>/mesh-source.<ext>              optional, full profile only
@@ -42,7 +43,7 @@ results/<rid>/settings.json                 full profile only
 <entries unknown to this version, in their original relative order>
 ```
 
-Frames are listed in increasing `fid`, and inside a frame the layouts in increasing `lid`; images, results likewise. `<fid>`, `<lid>`, `<iid>`, `<rid>` are the decimal identifier without leading zeros. Entries the format does not define are **unknown entries**: they MUST have a name under a namespace folder (`x-<namespace>/…`) or be listed in `manifest.json`; a reader keeps them listed and copies them on rewrite (FR-020).
+Frames are listed in increasing `fid`, and inside a frame the layouts in increasing `lid`; images, results likewise. `<fid>`, `<lid>`, `<iid>`, `<rid>` are the decimal identifier without leading zeros. Entries the format does not define are **unknown entries**: they MUST have a name under a namespace folder (`x-<namespace>/…`) or be listed in `manifest.json`; a reader keeps them listed and copies them on rewrite (FR-020). The namespace `x-loomora/` is reserved for the product: a writer MUST NOT use it for an entry other than the official entries of this contract (ADR 0029). Third-party namespaces `x-<namespace>/` remain the extension mechanism of FR-020.
 
 ## 3. `manifest.json`
 
@@ -71,13 +72,15 @@ A JSON object (schema: [schemas/manifest.schema.json](schemas/manifest.schema.js
 ```
 
 - `entries` lists every archive entry except `mimetype` and `manifest.json`, with the **uncompressed** size and the SHA-256 (lowercase hex). The reader checks both on every entry (FR-023).
-- Counts, `next_id` and `order` follow [data-model.md](../data-model.md).
+- Counts, `next_id` and `order` follow [data-model.md](../data-model.md). Each `next_id` value is a 64-bit integer, at least 1 and at most 4294967296: one past the largest identifier of its kind, the identifier 4294967295 being valid (§6).
 - `required_features` is derived from the content: `surface_mesh` when a 3D frame has a mesh, `string_levels` when a `sequence.bin` has levels, `multi_view_target` when a result uses more than one image. A reader that does not know one rejects the file naming it (FR-022).
 - The manifest is written with compact JSON; the keys of every object in the order shown.
 
 ## 4. JSON entries
 
 All JSON is UTF-8 without BOM, compact (no whitespace outside strings), numbers as in §6, object keys in the order of the schema's `properties`. A reader accepts any key order and any whitespace, ignores unknown keys (FR-020), and rejects duplicate keys, a number that is not finite and a depth over 64.
+
+**Name limits.** Every limit on a name, a title, a label or a path of the format is a number of UTF-8 bytes, not of characters. The reader counts bytes and is authoritative. The `maxLength` of a schema counts characters: it accepts every value the reader accepts, and may accept some the reader refuses.
 
 ### 4.1 `spools.json`
 
@@ -98,6 +101,8 @@ All JSON is UTF-8 without BOM, compact (no whitespace outside strings), numbers 
 
 A 3D frame adds `"kind": "3d"`, `"surface"`, `"body"`, and `"mesh": { "vertices": n, "triangles": t, "watertight": true, "manifold": true, "has_normals": true, "has_uvs": false, "source": {"name": "…", "sha256": "…"}, "construction": {…}, "attached_source": "frames/2/mesh-source.stl" }` (`construction` and `attached_source` omitted in `light`). For a 3D frame `outline` is the footprint used for display and may be an empty polyline when the surface is closed.
 
+A mesh has at least 3 `vertices` and at least 1 `triangles`. `source.name` is at most 256 UTF-8 bytes (name limit of §4); the schema's `maxLength` of 256 only bounds it by characters, and the reader is authoritative.
+
 ### 4.3 `layout.json` and `nails.json`
 
 `layout.json`: `{ "id": 1, "name": "Circle 200", "frame": 1, "nail_count": 200 }`.
@@ -113,7 +118,7 @@ A 3D frame adds `"kind": "3d"`, `"surface"`, `"body"`, and `"mesh": { "vertices"
   "thumbnail": { "entry": "images/1/thumb.png" } }
 ```
 
-`source` and `target` are absent in a `light` project.
+`source` is present in every image of a `full` project and absent in a `light` project. `target` is optional in a `full` project and absent in a `light` project. The reader refuses a `full` project whose image has no `source`; the schema cannot know the profile, so it keeps `source` optional.
 
 ### 4.5 `result.json`
 
@@ -132,6 +137,10 @@ On a 3D frame an `images` element carries `"view": { "position": [x,y,z], "targe
 ### 4.6 `settings.json`
 
 A free JSON object; the format recommends `algorithm`, `seed`, `resolution`, `preprocessing`, `engine_versions`. It is not interpreted.
+
+### 4.7 `compute.json`
+
+The compute parameters of the project (ADR 0029, which replaces the extension entry `x-loomora/jobs.json` of ADR 0025). It is a UTF-8 JSON object at the root of the archive, kept in the `full` and `light` profiles, and its official JSON schema is [schemas/compute.schema.json](schemas/compute.schema.json). Its top-level members are `version` (the integer `1`, required) and the optional `network`, `layouts`, `images`, `compute_nails` and `compute_path`. The members of each of them, their closed token lists, their ranges and their validation rules are those of ADR 0025, 0026 and 0028, which are not repeated here. Inside an object each member is required unless one of these ADRs says it is optional. A new member of ADR 0028 that is absent from an object written before it takes its page default in the validated output (ADR 0028, point 4). The reader supplies those defaults, checks the document against the schema, then checks the rules a schema cannot express (for example `high_threshold` not below `low_threshold`, and the object that each placement or pattern requires). A value that fails is refused and the refusal wins over any pruning. An identifier that names no item of the project (a key of `layouts` or `images`, one of the identifiers of `compute_nails` or `compute_path`, an entry of `spools`) is pruned with a warning, never an error; a `compute_nails` object is dropped as a whole when one of its three identifiers is dangling (ADR 0026, point 2; ADR 0028, point 3). Changing `compute.json` removes no result.
 
 ## 5. Binary entries
 
@@ -169,6 +178,7 @@ The counts MUST match `frame.json` (`vertices`, `triangles`), and the flags MUST
 ## 6. Numbers
 
 - Integers are written as decimal integers without sign for unsigned values; values above 2^53 are not used (identifiers are 32-bit).
+- An item identifier (`frame`, `layout`, `image`, `spool`, `result`) is an unsigned 32-bit integer, up to 4294967295, which is a valid identifier. A `next_id` counter is a 64-bit integer, at least 1 and at most 4294967296 (§3).
 - A floating-point value is written as a decimal that parses back to exactly the same double, produced by the project's fixed algorithm (research R4, R5: RapidJSON's Grisu2 conversion and its text layout, at the version pinned in `third_party/rapidjson/VENDORED.md`); `-0` is normalized to `0` before writing. The exact text for a given double is therefore a property of the pinned library, and the reference hashes change only when it is updated.
 - A reader parses decimals with full precision and rejects `NaN`, `Infinity` and out-of-range values.
 
@@ -184,6 +194,8 @@ The counts MUST match `frame.json` (`vertices`, `triangles`), and the flags MUST
 | `images/*/thumb.png`, `results/*/thumb.png` | yes | yes |
 | `results/*/settings.json` | yes | no |
 | `editable` | true | false |
+| `compute.json` (§4.7) | yes | yes |
+| `x-<namespace>/…` entries of third-party namespaces | yes | no |
 
 An export with a result subset (FR-018) writes the chosen results and exactly the frames, layouts, images and spools they use; `project_id` is kept and counts, `next_id` and `order` describe the file.
 
