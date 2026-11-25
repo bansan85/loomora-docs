@@ -20,8 +20,8 @@ ADR 0022 pinned zlib and RapidJSON as git submodules, so that the exact bytes co
 
 2. **nanoflann, the k-d tree of the nail prefilter.** It is pinned as the git submodule `third_party/nanoflann` (URL `https://github.com/jlblancoc/nanoflann.git`) at the **tag `v1.9.0`**, commit **`92911c0bc382e4b287330219bc720ca2b30b2857`**. It is header-only: the only file used is `include/nanoflann.hpp`, a SYSTEM include of `loomora`.
    - **Licence**: BSD 2-Clause. The file `COPYING` at the root of the tree and the header itself ("Software License Agreement (BSD License)", conditions 1 and 2) give it.
-   - **Why this tag**: the plan requires nanoflann to be C++03 compatible (research D16). Tag `v1.3.0` and later include `<array>`, a C++11 header that stops the C++98 compilation. Tag `v1.4.0` and later use `nullptr`; tag `v1.9.0`, the one first suggested for the pin, also uses `constexpr` and `std::atomic`. The latest GitHub release, `2.0.2` (2026-11-14), needs C++11 at least and uses C++17 for its optional manifold code. So the latest release that is C++03 compatible is `v1.2.3`, the last tag before `<array>` appears.
-   - **Check made on 2026-11-25**: a probe that builds a k-d tree and runs a kNN query and a radius query compiles with g++ 13.3 (WSL, Ubuntu 24.04) under `-std=c++98 -pedantic-errors -Wall -Wextra`, with no diagnostic, and runs. The header is parsed as a whole in C++98 mode; the templates the path module does not instantiate are only parsed. The probe is not stored (ADR 0014).
+   - **Why this tag**: research D16 first required nanoflann to be C++03 compatible; that rule is amended (research D16, owner answers): the backend is C++11 by constitution. Tag `v1.9.0` compiles with `-std=c++11 -pedantic-errors` and does not parse with `-std=c++98`. The last C++03 tag, `v1.2.3`, is not used.
+   - **Check made on 2026-11-25**: `g++ -std=c++11 -pedantic-errors -fsyntax-only` on `nanoflann.hpp` of v1.9.0 (WSL, g++ 13.3) reports no diagnostic (Step A). The probe is not stored (ADR 0014).
    - A newer nanoflann is a new pin in a visible commit, with its own C++03 or C++11 check and an amendment of this record.
 
 3. **Not used.**
