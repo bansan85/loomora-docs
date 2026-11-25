@@ -7,4 +7,4 @@ Contract: specs/006-path-computation/contracts/clipper2-port-acceptance.md. Tool
 - Exit status: not run.
 - Corpus cases checked: 0 of 100; passing: 0.
 - Status: not_tested.
-- Reason: no macOS SDK, no Mac and no VM are available. Gate G3 is open.
+- Reason: no macOS SDK and no Mac. The VirtualBox macOS VM (OSXMavericks) does not run on this host, because Hyper-V is enabled. Gate G3 is open.
