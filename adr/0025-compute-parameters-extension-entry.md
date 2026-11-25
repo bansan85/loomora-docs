@@ -1,6 +1,6 @@
 # ADR 0025: The compute parameters are stored in an extension entry x-loomora/jobs.json
 
-- **Status**: accepted (owner decision, 2026-11-22; schema frozen the same day)
+- **Status**: superseded for the storage by ADR 0029 (accepted, owner decision, 2026-11-22; schema frozen the same day). The member rules, token lists and ranges stay in force as amended by ADR 0026 and ADR 0028.
 - **Date**: 2026-11-22
 - **Spike / requirement**: spec `specs/004-winui3-functional-ui` (in the main repository), FR-022, FR-034, FR-007
 
