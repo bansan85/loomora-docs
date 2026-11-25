@@ -60,6 +60,8 @@ ADR 0025 gave the pattern `^[0-9]+$` for the keys of `layouts` and `images`. The
 
 This amendment closes the known gap of decision 7 for the parameters of the compute pages that depend on the list above. It unblocks T086 and T087 (the Compute nails and Compute path pages) and T083 (the removal of `SampleData`, which the pages replace). The other UI parameters that decision 7 lists (target zones, hatching angle and step, polygon shape, algorithm parameters) are still not stored and need their own amendment when a page needs them.
 
+> **Replaced by ADR 0028 (2026-11-24).** The owner decided that the parameters of the Compute pages that have no member are stored in the project; ADR 0028 gives them their members. The sentence above no longer applies. The nail count stays not stored (point 1).
+
 ## Rejected alternatives
 
 - **Keep `nail_count` stored**: it duplicates the layout's count and can disagree with it.
