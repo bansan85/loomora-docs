@@ -73,4 +73,4 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0028 | the compute interface parameters without a member (target zones, computed layout name, hatching, polygon shape, algorithm parameters, seed, job items) are stored with the compute parameters; replaces point 6 of 0026 (accepted; storage superseded by 0029) |
 | 0029 | the compute parameters are the official entry `compute.json` (full and light profiles), with an official schema; `x-loomora/` reserved for the product; no version bump, no migration (accepted) |
 | 0030 | format corrections for spec 004: identifier 4294967295 valid, `next_id` as a 64-bit counter, mesh size, mesh source name in bytes, image source in a full project, name limits in bytes (accepted) |
-| 0031 | external libraries of the path computation, extends ADR 0022: the Clipper2 fork with its C++11 port (Boost 1.0), nanoflann v1.2.3 (BSD 2-Clause, C++03) (proposed) |
+| 0031 | external libraries of the path computation, extends ADR 0022: the Clipper2 fork with its C++11 port (Boost 1.0), nanoflann v1.9.0 (BSD 2-Clause, C++11) (accepted) |
