@@ -135,7 +135,6 @@
       "required": [
         "frame",
         "layout",
-        "image",
         "placement",
         "targets",
         "computed_name"
@@ -411,6 +410,27 @@
                 }
               ]
             }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "placement"
+            ],
+            "properties": {
+              "placement": {
+                "enum": [
+                  "edge",
+                  "density",
+                  "mesh"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "image"
+            ]
           }
         }
       ]
