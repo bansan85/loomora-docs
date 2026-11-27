@@ -54,7 +54,7 @@ Details of each decision: [research.md](research.md). Data: [data-model.md](data
 | IX. Builds | Backend on the host and in WSL under `~/loomora-build/<target>`; MinGW-w64 for the Windows Legacy floor; WinUI through `tools/build.py windows modern`. | PASS |
 | X. Host tools | `tools/gen_placement_vectors.py` uses the standard library only. | PASS |
 
-**Gate result**: passes, checked again after the design (Phase 1). Post-design notes: principle I holds because Triangle is C compiled inside the C++11 backend target (its source is not C++); principle III keeps the i686 SSE2 fallback conditional; principle VIII needs ADR 0034, ADR 0032 and ADR 0033 (amendment of ADR 0028) written before the code; principle X holds because the Triangle download is a CMake `FetchContent` step, with no Python tool. No gate is violated.
+**Gate result**: passes, checked again after the design (Phase 1). Post-design notes: principle I holds because Triangle is C compiled inside the C++11 backend target (its source is not C++); principle III keeps the i686 SSE2 fallback conditional; principle VIII needs ADR 0034, ADR 0032 and ADR 0033 (amendment of ADR 0028) written before the code; principle X holds because Triangle is a git submodule, with no Python tool. No gate is violated.
 
 ## Dependencies on spec 004
 
@@ -136,7 +136,7 @@ tests/ui/                                         # new scenarios: nails-outline
 Each step is a commit group sized for one agent task (under about 250,000 tokens, project rule).
 
 1. **Tests and reference values**: `gen_placement_vectors.py` and `vectors-005.json` (PRNG, integer Gaussian, Sobel, Canny on a 16 × 16 case, outline positions, zone allocation); Catch2 tests with the property checks (distance, zones, count cap, determinism over seeds 1 to 20); the UI scenarios written and failing.
-2. **Spike, owner gate, then backend foundation**: the Triangle spike (tasks T001 to T006 of `tasks.md`: download and checksum, sizing hook, `exit()` path, digests on x86-64 and i686) comes first and feeds ADR 0032; the owner accepts ADR 0034, ADR 0032 and ADR 0033 (gate T010) before any code; then `limits`, `prng`, `geometry`, `grid`, `params` (with the field-name errors of data-model section 1), and the `compute_nails` rules of ADR 0033 in `jobs.cpp`; their tests pass.
+2. **Spike, owner gate, then backend foundation**: the Triangle spike (tasks T001 to T006 of `tasks.md`: submodule pin at commit `21a41f8`, sizing hook, `exit()` path, digests on x86-64 and i686) comes first and feeds ADR 0032; the owner accepts ADR 0034, ADR 0032 and ADR 0033 (gate T010) before any code; then `limits`, `prng`, `geometry`, `grid`, `params` (with the field-name errors of data-model section 1), and the `compute_nails` rules of ADR 0033 in `jobs.cpp`; their tests pass.
 3. **Backend placements**, in the order of the user stories: `outline` (US1), `density` (US2, three methods), `edge` (US3), then `mesh` (US4: adaptive grid, then Delaunay refinement with Triangle); each with its tests; `placement` dispatch, progress, cancel and report.
 4. **C API**: `loomora_placement.h` (six functions, `check` included; `run` takes the editor for the name rule), `c_api_placement.cpp`, the header checks (C89, C++98); `test_c_api`. Benchmark and cancel latency.
 5. **Verification and records**: `verify.py --changed` on the host and in WSL, the proof of the branch (`quick` is a sanity check); digests compared on MinGW-w64 and GCC/Clang; benchmark record if new.

@@ -201,7 +201,7 @@ flowchart TD
 
 ## 7. Option "Delaunay triangulation" (refined by Triangle)
 
-The triangles are an intermediate: only the final vertices are nails. Reference: R8 and R15. Library: Triangle, downloaded at build time.
+The triangles are an intermediate: only the final vertices are nails. Reference: R8 and R15. Library: Triangle, vendored as the git submodule `third_party/triangle`.
 
 ```mermaid
 flowchart TD
