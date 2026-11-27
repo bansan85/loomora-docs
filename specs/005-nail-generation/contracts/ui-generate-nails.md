@@ -9,12 +9,12 @@
 | Support | always | the layout list is filtered to the frame |
 | Nail layout | always | the min distance and the diameter shown are the layout's |
 | Placement (4 radio buttons) | always | shows the panel of the placement; enables Image for edge, density, mesh |
-| Image | edge, density, mesh | the picture used; disabled text "Pick a picture" when none; not required for outline |
+| Image | edge, density, mesh | the picture used; not required for outline. With no picture for edge, density or mesh, Generate nails is disabled and the refusal of `loomora_placement_validate` is shown beside it: `image: is required for edge, density and mesh`, with this control marked (field `image`) |
 | Edge detector, Low threshold, High threshold | edge | Canny: both thresholds enabled; Sobel: thresholds disabled, with the reason, their values kept and valid (high not below low, either detector) |
 | Density method, Density (%) | density | |
 | Mesh, Grid spacing (mm) | mesh | |
 | Outer edge | outline, edge, density | disabled for mesh, with the reason |
-| Inner edges (exclusion zones) | outline, edge, density | disabled for mesh, with the reason; enabled only when the support has an exclusion zone |
+| Inner edges (exclusion zones) | outline, edge, density | disabled for mesh, with the reason; the page has no rule on the zones. With no exclusion zone the run reports reason `no_zone`, and its text is shown (Running, step 5) |
 | Interior | density, mesh | checked and enabled for mesh (required); off for the others |
 | Number of nails (slider and value) | always | 5 to 100000, logarithmic slider |
 | Computed nails | always | the new layout's name |
