@@ -266,3 +266,21 @@ Note (2026-11-27): walked through by reading; quickstart corrected (commit 4e3be
 - The IDs T001 to T010 of Phase 1 are kept: they were fixed on 2026-11-22 and spec.md and plan.md refer to them. The IDs from T011 on were renumbered on 2026-11-25 after each change of the feature; the last change adds the fixtures task (T029) and the build task (T043).
 - Triangle's source and its archive are never committed to the repository (research R15).
 - ADRs 0034, 0032 and 0033 are written, accepted and merged into `master` of `../loomora-docs` on 2026-11-27.
+
+## Phase 8: Convergence
+
+- [ ] T076 Record the test-after-code history and the 54-character docs commit as an accepted deviation in an ADR, per constitution IV and VII (contradicts, CRITICAL)
+- [ ] T077 Restore the 60-degree corner check of the Triangle input, or amend ADR 0032 point 4 and tasks D5, per ADR 0032 point 4 (contradicts, HIGH)
+- [ ] T078 Rerun the Delaunay stop latency on an idle host, then fix it or amend the bound, per SC-005 (contradicts, HIGH)
+- [ ] T079 Remove the page clamps so the backend refusal reaches the user, or amend FR-002 and SC-010, per FR-002 and SC-010 (contradicts, HIGH)
+- [ ] T080 Add a UI scenario that stops a 100,000-nail Delaunay run, with no layout and the stop text, per FR-014 and SC-005 (missing, HIGH)
+- [ ] T081 Run verify.py --changed and the MSVC and MinGW i686 digests, or record the accepted limit, per constitution IV and T068 (missing, HIGH)
+- [ ] T082 Diff the Triangle fork against Triangle 1.6 and mark or correct the unmodified claim, per ADR 0032 and R15 (contradicts, HIGH)
+- [ ] T083 Offer the computed layout on the Nail positioning page and in the exports, per FR-016 and SC-009 (partial, HIGH)
+- [ ] T084 Report no_detail for any constant density field, per the edge case and FR-015 (partial, MEDIUM)
+- [ ] T085 Compare the seed before and after reopen, and check identical nails from one seed, per FR-013 and FR-017 (partial, MEDIUM)
+- [ ] T086 Repeat the close test on a Delaunay run, per the Assumptions on closing during a run (partial, MEDIUM)
+- [ ] T087 Check the Delaunay density response and the edge rule, and document the rule, per US4 AC3 and FR-011 (partial, MEDIUM)
+- [ ] T088 Add the Sobel reason text, the zone rule for Inner edges and the picture text, per the UI contract (partial, LOW)
+- [ ] T089 Align the docs: function count, ADR 0031 citations, spec status, quickstart nails-stop, per the plan and tasks (contradicts, LOW)
+- [ ] T090 Record the SC-004 timing on the Windows x64 build, per SC-004 (partial, LOW)
