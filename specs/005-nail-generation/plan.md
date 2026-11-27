@@ -21,7 +21,7 @@ Details of each decision: [research.md](research.md). Data: [data-model.md](data
 
 **Language/Version**: Backend C++11 (target property `CXX_STANDARD 11`, never global). UI C# / XAML as in spec 004. Host tools Python 3.8+ standard library.
 
-**Primary Dependencies**: Triangle (Jonathan Richard Shewchuk, C, two-dimensional, vendored as the git submodule `third_party/triangle` (fork `bansan85/triangle`, commit `21a41f8`), unmodified, research R15), the only new dependency; it provides the Delaunay refinement. Backend: the C++11 standard library and the existing backend code (`format/json` reader, `format/report.hpp`). ADR 0022 (zlib and RapidJSON) is amended by ADR 0032 (to write). UI: unchanged.
+**Primary Dependencies**: Triangle (Jonathan Richard Shewchuk, C, two-dimensional, vendored as the git submodule `third_party/triangle` (fork `bansan85/triangle`, commit `21a41f8`), Triangle 1.6 with one change, the 64-bit pointer fix of commit `21a41f8`, research R15), the only new dependency; it provides the Delaunay refinement. Backend: the C++11 standard library and the existing backend code (`format/json` reader, `format/report.hpp`). ADR 0022 (zlib and RapidJSON) is amended by ADR 0032 (to write). UI: unchanged.
 
 **Storage**: the `compute_nails` member of the official entry `compute.json` (ADR 0029, which replaces `x-loomora/jobs.json`; members in data-model.md section 1); the new layout in the `.loomora` file through the editor (spec 002). No new file, no application data.
 
