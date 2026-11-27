@@ -103,7 +103,7 @@ Each decision below answers one question the spec leaves open or the constitutio
 
 ## R14 - Dependencies
 
-- **Decision**: one dependency, Triangle (R15), in C, vendored as the git submodule `third_party/triangle` (its source is not copied into the repository). Nothing else is added. The C++11 standard library, the existing JSON reader (`format/json`) and the report type (`format/report.hpp`) are reused. ADR 0022 is amended by ADR 0032 (to write).
+- **Decision**: one dependency, Triangle (R15), in C, vendored as the git submodule `third_party/triangle` (its source is not copied into the repository). Nothing else is added. The C++11 standard library, the existing JSON reader (`format/json`) and the report type (`format/report.hpp`) are reused. ADR 0022 is amended by ADR 0032 (written, accepted 2026-11-27).
 - **Rule applied**: a library is used when the need is not minor (research R6 to R9 keep Canny, the samplers, the lattices and the RNG as own code, with the reasons below).
 - **Rationale**: ADR 0022 (zlib and RapidJSON only).
 
@@ -159,6 +159,6 @@ Each decision below answers one question the spec leaves open or the constitutio
 
 1. **Base branch**: answered 2026-11-22. Branch from `master`; `feat/winui3-functional-ui` is merged into `master` when the implementation starts.
 2. **Triangle distribution** (R15): settled 2026-11-22 (vendored as the git submodule `third_party/triangle`, fork `bansan85/triangle`, commit `21a41f8`). Nothing open.
-3. **ADRs, to write on a `docs/` branch of `../loomora-docs` before the code**: ADR 0034 (determinism: no trigonometry, own generator, positions rounded to 1 µm) — answered yes; ADR 0032 (Triangle vendored as a git submodule; amends ADR 0022). The docs submodule has uncommitted changes, so no file is written there yet.
+3. **ADRs, written on a `docs/` branch of `../loomora-docs` before the code**: ADR 0034 (determinism: no trigonometry, own generator, positions rounded to 1 µm) — answered yes; ADR 0032 (Triangle vendored as a git submodule; amends ADR 0022). ADRs 0032, 0033 and 0034 are written and accepted on 2026-11-27.
 4. **Count rule** (R8): confirmed 2026-11-22 (spec Clarifications, Q5).
 5. **Spike** (R15) before ADR 0032: tasks T001 to T006 of `tasks.md`. Settled on 2026-11-22 (the five open points of `graph.md`, recommended values applied): initial points by Poisson disk (R8); minimum angle 20° (R8, confirmed at T002); no edge shorter than `s` (FR-011); caps per zone in the density placement (R7). Settled by the spike (2026-11-25, R15): the size callback is `triunsuitable`; its error path is `exit()` reached through `triexit()` (E1 to E4). The input checks C1 to C6 are proposed; the residual risk and the choice of option A or B are for the owner.
