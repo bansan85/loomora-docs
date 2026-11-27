@@ -276,6 +276,7 @@ Note (2026-11-27): walked through by reading; quickstart corrected (commit 4e3be
 - [ ] T080 Add a UI scenario that stops a 100,000-nail Delaunay run, with no layout and the stop text, per FR-014 and SC-005 (missing, HIGH)
 - [ ] T081 Run verify.py --changed and the MSVC and MinGW i686 digests, or record the accepted limit, per constitution IV and T068 (missing, HIGH)
 - [ ] T082 Diff the Triangle fork against Triangle 1.6 and mark or correct the unmodified claim, per ADR 0032 and R15 (contradicts, HIGH)
+  Note (2026-11-27): T082 done: fork 21a41f8 = Triangle 1.6 plus the 64-bit pointer fix (diff vs 67db8f2: triangle.c only). Open limit: triangle.c carries no notice of the change, while Triangle's licence requires modified versions to be clearly marked. The fix belongs in the fork (new commit, pin update); not done, because the fork is outside the repositories authorised for push.
 - [ ] T083 Offer the computed layout on the Nail positioning page and in the exports, per FR-016 and SC-009 (partial, HIGH)
 - [ ] T084 Report no_detail for any constant density field, per the edge case and FR-015 (partial, MEDIUM)
 - [ ] T085 Compare the seed before and after reopen, and check identical nails from one seed, per FR-013 and FR-017 (partial, MEDIUM)
