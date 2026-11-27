@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-22
 
-**Status**: Draft
+**Status**: Implemented and archived (2026-11-27)
 
 **Input**: User description: "Implement the nail generation algorithm (the "Generate nails" button of spec 004) in spec 005."
 
