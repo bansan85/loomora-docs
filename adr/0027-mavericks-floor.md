@@ -1,6 +1,6 @@
 # ADR 0027: macOS Mavericks floor: clang 3.4 of Xcode 5.1 with libc++, built natively in a virtual machine
 
-- **Status**: accepted for the floor (owner, gate G2, 2026-11-25); the latest macOS version and its Xcode stay open until gate G5
+- **Status**: refused by the owner on 2026-11-27: the Mavericks floor is out of the scope of spec 006 (accepted on 2026-11-25, then withdrawn; this record stays as history)
 - **Date**: 2026-11-25
 - **Spike / requirement**: T003 (gate G5), T031, T032, T088 (spec 006) / FR-020, FR-021
 
