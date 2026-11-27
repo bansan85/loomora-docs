@@ -52,7 +52,7 @@
 - [X] T010 **GATE** The owner accepts `docs/implementation/adr/0034-nail-placement-determinism.md`, `docs/implementation/adr/0032-triangle-build-download.md`, `docs/implementation/adr/0033-compute-nails-amendment.md` and the schema edit of T007 (written in the `docs/` branch, nothing merged). No task of Phase 2 or later starts before this gate. Depends on T006, T007.
 Note (2026-11-27): ADR 0034 (nail placement), ADR 0032 (Triangle build) and ADR 0033 (compute members) are written and accepted; the compute schema follows ADR 0033.
 
-**Checkpoint**: T001 to T010 done. ADR 0034, ADR 0032 and ADR 0033 are drafted, accepted by the owner, and not committed. ADR 0025 and 0026 belong to spec 004; 0027 is referenced by spec 006.
+**Checkpoint** (state at archive, 2026-11-27): T001 to T010 done. ADR 0034, ADR 0032 and ADR 0033 are drafted, accepted by the owner, and committed in `../loomora-docs` (merged on `master`, folder `adr/`). ADR 0025 and 0026 belong to spec 004; 0027 is referenced by spec 006.
 
 ---
 
