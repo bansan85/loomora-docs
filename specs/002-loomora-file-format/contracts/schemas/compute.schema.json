@@ -38,7 +38,7 @@
         "properties": {
           "min_distance_mm": {
             "type": "number",
-            "minimum": 0,
+            "exclusiveMinimum": 0,
             "maximum": 1000
           },
           "nail_diameter_mm": {
@@ -137,7 +137,9 @@
         "layout",
         "placement",
         "targets",
-        "computed_name"
+        "computed_name",
+        "count",
+        "seed"
       ],
       "properties": {
         "frame": {
@@ -154,6 +156,15 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 4294967295
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 100000
+        },
+        "seed": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$"
         },
         "placement": {
           "enum": [

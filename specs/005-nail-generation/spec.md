@@ -27,7 +27,7 @@ The algorithm flow of each option is described in [graph.md](graph.md). It is a 
 ### Session 2026-11-22
 
 - Q: Which branch does the implementation start from? → A: `master`. `feat/winui3-functional-ui` was merged into `master` on 2026-11-25 (`439eacb`).
-- Q: Write the ADR for the determinism of the nail placement (plan open point 2)? → A: yes, ADR 0031 (0025 belongs to spec 004; renumbered 2026-11-25).
+- Q: Write the ADR for the determinism of the nail placement (plan open point 2)? → A: yes, ADR 0034 (0025 belongs to spec 004; renumbered 2026-11-25, then 2026-11-27 because 0031 is taken by the path libraries, ADR 0031).
 - Q: Own code or external libraries for the placement? → A: prefer an external C++11 library to a reimplementation whenever one is needed; no external library for a minor function.
 - Q: What is the "Delaunay triangulation" mesh (US4, FR-011)? → A (superseded by the Q2 answer): option B, the nails are irregular points spread over the support, and their Delaunay triangulation is used to compute the final nail positions. The triangles are an intermediate of the computation: they are never stored or exported.
 - Q: How does the triangulation set the final nail positions? → A: option A, Delaunay refinement: a nail is added at the circumcentre of each triangle that is too large or too flat for the local density, until the triangle size follows the density of the picture. The final nails are the vertices.
@@ -36,7 +36,7 @@ The algorithm flow of each option is described in [graph.md](graph.md). It is a 
 - Q: When the refined triangulation holds more nails than requested, what happens? → A: the grid spacing grows in small steps until the count fits, and the report gives the effective spacing (confirmed 2026-11-22).
 - Decision (owner, 2026-11-22): the five open points of [graph.md](graph.md) are settled with the recommended values. Initial points of the Delaunay mesh are drawn by Poisson disk; the minimum triangle angle is 20° (to confirm at the spike); no edge is shorter than the grid spacing (FR-011); caps per zone in the density placement follow research R7. The spike still decides the name of Triangle's size callback and its error path.
 - Decision (owner, 2026-11-22, accepting the analysis): an edge shorter than the grid spacing is never kept; the vertex that creates it is dropped and counted with reason `min_distance`.
-- Decision (owner, 2026-11-22, accepting the analysis; numbers as of 2026-11-25): ADR 0031, ADR 0032 and ADR 0033 (amendment of ADR 0028) and the matching schema edit are accepted by the owner before any code (gate T010 of `tasks.md`).
+- Decision (owner, 2026-11-22, accepting the analysis; numbers as of 2026-11-25): ADR 0034, ADR 0032 and ADR 0033 (amendment of ADR 0028) and the matching schema edit are accepted by the owner before any code (gate T010 of `tasks.md`).
 - Decision (2026-11-25, recommendation applied): the minimum distance of a layout is greater than zero, in the placement and in the stored entry (ADR 0033).
 - Decision (2026-11-25, recommendation applied): the page holds no rule. Every check is in the backend (`loomora_placement_validate`); the page shows its message and enables Generate nails from its result.
 
