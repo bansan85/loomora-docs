@@ -425,5 +425,27 @@
     "min_compiler": "not a compiler feature: looked up at run time, any compiler",
     "platform_ids": [],
     "reason": "No PDF handler is installed on the system, so the printto verb has nothing to run. Only \"Print\" is disabled; \"Export PDF\" stays, so the PDF can still be produced and printed from elsewhere (D16 and D7 of spec 004). The decision is taken at run time on each system, not per platform: no platform of validation/platforms/ is known to take it, and the path is not run on a real system; the test-double build reads LOOMORA_TEST_NO_PDF_HANDLER=1 to behave as if no handler existed."
+  },
+  {
+    "id": "x87-53bit-precision",
+    "description": "Precision of the doubles of the placement run (core/src/placement/fp_mode.hpp, class FpPrecisionGuard, used by the placement run): on a 32-bit x86 build without SSE2 the doubles are computed by the x87 unit with 64-bit extended precision, so the guard sets the x87 precision control to 53 bits for the lifetime of a run and restores the saved control word on every return path. The fallback is the guard; with SSE2, on x86-64 and on every other build the doubles already have 53 bits and the guard does nothing.",
+    "macro": "LOOMORA_FP_X87_53BIT",
+    "min_compiler": "not a compiler feature: fp_mode.hpp sets it to 1 when __i386__ or _M_IX86 is defined and neither __SSE2__ nor _M_IX86_FP >= 2 is, a choice made by the target; any compiler, GCC and Clang (control word through LOOMORA_FP_CW_X87) or MSVC (LOOMORA_FP_CW_MSVC)",
+    "platform_ids": [
+      "linux-i686",
+      "windows-2000-x86"
+    ],
+    "reason": "The 32-bit x86 Legacy builds without SSE2 take it: linux-i686 (gcc -m32 through cmake/toolchains/linux-gcc-i686.cmake) and windows-2000-x86 (MinGW-w64 GCC i686 through cmake/toolchains/mingw-w64-win2000-i686.cmake). Both toolchains add no -msse2 to the product code (-msse2 -mfpmath=sse is only LOOMORA_TEST_FP_FLAGS, for the test programs). Without the guard a density, a radius or a Lloyd centroid can differ in its last bit from the x86-64 build, and so can a nail (spec 005, research R4). The other platforms of validation/platforms/ do not take it: x86-64 has SSE2 by default and the others are not x86. The android-4.1.2-x86 build (NDK r15c clang, i686 target) is not listed: whether it compiles without SSE2 was not checked and must be verified before it is added. The only check so far is the one named in commit d4f069f on feat/nail-generation-fp: the [fpmode] cases of the placement tests pass on a -m32 -mno-sse2 -mfpmath=387 build. No platform verdict exists yet, and the placement code is not on master."
+  },
+  {
+    "id": "x87-control-word-gcc",
+    "description": "Access to the x87 control word of the calling thread in core/src/placement/fp_mode.hpp (fp_control_get, fp_control_set, fp_precision_bits), which the guard of LOOMORA_FP_X87_53BIT needs: GCC and Clang on x86 read and write it with inline assembly (fnstcw, fldcw). The fallback is this mechanism, used only with the guard; MSVC (LOOMORA_FP_CW_MSVC) and the other builds use their own code, and on x86-64 GCC and Clang the macro is also 1 but the guard it serves is off.",
+    "macro": "LOOMORA_FP_CW_X87",
+    "min_compiler": "not a compiler feature: fp_mode.hpp sets it to 1 for GCC or Clang (__GNUC__) on __i386__ or __x86_64__; any version with GCC-style inline assembly",
+    "platform_ids": [
+      "linux-i686",
+      "windows-2000-x86"
+    ],
+    "reason": "Taken by the two builds that take the guard, linux-i686 and windows-2000-x86, which are built by GCC (the MinGW-w64 GCC of the Windows 2000 toolchain included). Declared for them only: on the x86-64 GCC and Clang builds the macro is also 1 and the inline assembly is compiled, but the guard is off there, so the control word is never read or written. MSVC on x86 and x64 uses LOOMORA_FP_CW_MSVC; every other build (ARM, ARM64, web) takes LOOMORA_FP_CW_NONE. The run is the one described in x87-53bit-precision: no platform verdict exists yet, and the placement code is not on master."
   }
 ]
