@@ -35,7 +35,7 @@ Details of each decision: [research.md](research.md). Data: [data-model.md](data
 
 **Constraints**: no transcendental function and no `<random>` distribution in the placement (research R4); no thread and no clock inside the backend (spec 004 D5); memory bounded by the limits of research R10; the placement gets its random numbers only from the seed in the parameters.
 
-**Scale/Scope**: 4 placements, 3 density methods, 2 edge detectors, 2 mesh structures; 13 backend modules (`limits` is a header only), the header and the wrapper; 6 new C functions (`run`, `check`, `count`, `read`, `report`, `free`); 12 test files in `core/tests/placement/`, and new cases in `core/tests/jobs/test_jobs.cpp`.
+**Scale/Scope**: 4 placements, 3 density methods, 2 edge detectors, 2 mesh structures; 13 backend modules (`limits` is a header only), the header and the wrapper; 7 new C functions (`run`, `check`, `validate`, `count`, `read`, `report`, `free`); 12 test files in `core/tests/placement/`, and new cases in `core/tests/jobs/test_jobs.cpp`.
 
 ## Constitution Check
 
@@ -138,7 +138,7 @@ Each step is a commit group sized for one agent task (under about 250,000 tokens
 1. **Tests and reference values**: `gen_placement_vectors.py` and `vectors-005.json` (PRNG, integer Gaussian, Sobel, Canny on a 16 × 16 case, outline positions, zone allocation); Catch2 tests with the property checks (distance, zones, count cap, determinism over seeds 1 to 20); the UI scenarios written and failing.
 2. **Spike, owner gate, then backend foundation**: the Triangle spike (tasks T001 to T006 of `tasks.md`: submodule pin at commit `21a41f8`, sizing hook, `exit()` path, digests on x86-64 and i686) comes first and feeds ADR 0032; the owner accepts ADR 0034, ADR 0032 and ADR 0033 (gate T010) before any code; then `limits`, `prng`, `geometry`, `grid`, `params` (with the field-name errors of data-model section 1), and the `compute_nails` rules of ADR 0033 in `jobs.cpp`; their tests pass.
 3. **Backend placements**, in the order of the user stories: `outline` (US1), `density` (US2, three methods), `edge` (US3), then `mesh` (US4: adaptive grid, then Delaunay refinement with Triangle); each with its tests; `placement` dispatch, progress, cancel and report.
-4. **C API**: `loomora_placement.h` (six functions, `check` included; `run` takes the editor for the name rule), `c_api_placement.cpp`, the header checks (C89, C++98); `test_c_api`. Benchmark and cancel latency.
+4. **C API**: `loomora_placement.h` (seven functions, `check` and `validate` included; `run` takes the editor for the name rule), `c_api_placement.cpp`, the header checks (C89, C++98); `test_c_api`. Benchmark and cancel latency.
 5. **Verification and records**: `verify.py --changed` on the host and in WSL, the proof of the branch (`quick` is a sanity check); digests compared on MinGW-w64 and GCC/Clang; benchmark record if new.
 6. **UI wiring** (spec 004's session and jobs modules are in `master`; needs step 4 and ADR 0033; the prototype is built with `tools/build.py windows modern` before its scenarios run): the page reads its controls, enables Generate nails from `loomora_placement_validate`, calls the API on a worker thread, shows progress and the report, writes the layout; the UI scenarios pass (`nails-outline-200`, `nails-reopen`, `nails-stop`, `nails-disabled-states`, `nails-report-texts`, `disabled-features`).
 7. **Owner review, then archive**: the spec moves to `docs/implementation/specs/005-nail-generation/` only after the owner's approval of the branch.
