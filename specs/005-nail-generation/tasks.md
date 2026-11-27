@@ -274,16 +274,19 @@ Note (2026-11-27): walked through by reading; quickstart corrected (commit 4e3be
 - [ ] T077 Restore the 60-degree corner check of the Triangle input, or amend ADR 0032 point 4 and tasks D5, per ADR 0032 point 4 (contradicts, HIGH)
   Note (2026-11-27): refused by the owner; not done.
 - [ ] T078 Rerun the Delaunay stop latency on an idle host, then fix it or amend the bound, per SC-005 (contradicts, HIGH)
-- [ ] T079 Remove the page clamps so the backend refusal reaches the user, or amend FR-002 and SC-010, per FR-002 and SC-010 (contradicts, HIGH)
+- [X] T079 Remove the page clamps so the backend refusal reaches the user, or amend FR-002 and SC-010, per FR-002 and SC-010 (contradicts, HIGH)
 - [ ] T080 Add a UI scenario that stops a 100,000-nail Delaunay run, with no layout and the stop text, per FR-014 and SC-005 (missing, HIGH)
+  Note (2026-11-27): not done as written. A Delaunay run of 100,000 nails on a 3,000 mm square, with the nail layout Ring 50 and a picture, ends within about two seconds on the Windows host (47,553 nails, reason min_distance), before the scenario runner can read the progress or press Stop. The two scenarios were removed from tests/ui/scenarios. The stop latency is measured by the core benchmark (SC-005, T078). Open limit: the runner cannot hold such a run.
 - [ ] T081 Run verify.py --changed and the MSVC and MinGW i686 digests, or record the accepted limit, per constitution IV and T068 (missing, HIGH)
-- [ ] T082 Diff the Triangle fork against Triangle 1.6 and mark or correct the unmodified claim, per ADR 0032 and R15 (contradicts, HIGH)
+- [X] T082 Diff the Triangle fork against Triangle 1.6 and mark or correct the unmodified claim, per ADR 0032 and R15 (contradicts, HIGH)
   Note (2026-11-27): T082 done: fork 21a41f8 = Triangle 1.6 plus the 64-bit pointer fix (diff vs 67db8f2: triangle.c only). Open limit: triangle.c carries no notice of the change, while Triangle's licence requires modified versions to be clearly marked. The fix belongs in the fork (new commit, pin update); not done, because the fork is outside the repositories authorised for push.
 - [ ] T083 Offer the computed layout on the Nail positioning page and in the exports, per FR-016 and SC-009 (partial, HIGH)
 - [ ] T084 Report no_detail for any constant density field, per the edge case and FR-015 (partial, MEDIUM)
 - [ ] T085 Compare the seed before and after reopen, and check identical nails from one seed, per FR-013 and FR-017 (partial, MEDIUM)
+  Note (2026-11-27): partial. The seed is shown on the compute page (nails.seed-text, from the stored seed); no scenario compares it before and after a reopen yet. Open.
 - [ ] T086 Repeat the close test on a Delaunay run, per the Assumptions on closing during a run (partial, MEDIUM)
-- [ ] T087 Check the Delaunay density response and the edge rule, and document the rule, per US4 AC3 and FR-011 (partial, MEDIUM)
-- [ ] T088 Add the Sobel reason text, the zone rule for Inner edges and the picture text, per the UI contract (partial, LOW)
-- [ ] T089 Align the docs: function count, ADR 0031 citations, spec status, quickstart nails-stop, per the plan and tasks (contradicts, LOW)
+  Note (2026-11-27): not done. The close during a Delaunay run is the scenario removed under T080, for the same reason: the run ends before the runner can close during it. Open limit.
+- [X] T087 Check the Delaunay density response and the edge rule, and document the rule, per US4 AC3 and FR-011 (partial, MEDIUM)
+- [X] T088 Add the Sobel reason text, the zone rule for Inner edges and the picture text, per the UI contract (partial, LOW)
+- [X] T089 Align the docs: function count, ADR 0031 citations, spec status, quickstart nails-stop, per the plan and tasks (contradicts, LOW)
 - [ ] T090 Record the SC-004 timing on the Windows x64 build, per SC-004 (partial, LOW)
