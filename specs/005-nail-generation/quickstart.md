@@ -12,7 +12,7 @@ cmake --build --preset host-msvc --target loomora_tests
 ctest --preset host-msvc -R placement --output-on-failure
 ```
 
-Triangle (research R15) is vendored as the git submodule `third_party/triangle` (fork `bansan85/triangle`, commit `21a41f8`), checked out with `git submodule update --init third_party/triangle`; the build itself needs no network. It is built as C with the backend, unmodified; its Delaunay refinement tests are in the same placement group.
+Triangle (research R15) is vendored as the git submodule `third_party/triangle` (fork `bansan85/triangle`, commit `21a41f8`), checked out with `git submodule update --init third_party/triangle`; the build itself needs no network. It is built as C with the backend, as the fork gives it (Triangle 1.6 with one change, the 64-bit pointer fix); its Delaunay refinement tests are in the same placement group.
 
 Expected: every placement test passes; the golden digests of `vectors-005.json` match on this toolchain. The same group runs with the `host-gcc` and `host-clang` presets in WSL (build directory under `~/loomora-build/`), and in the MinGW-w64 Windows 2000 build of the backend (toolchain `cmake/toolchains/mingw-w64-win2000-i686.cmake`, WSL). The digests must be identical on all of them (research R4).
 
