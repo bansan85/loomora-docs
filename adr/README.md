@@ -78,3 +78,4 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0032 | Triangle for the Delaunay refinement, as a pinned submodule, extends ADR 0022 (accepted) |
 | 0033 | amendment of ADR 0028: the compute nails members of `compute.json` (accepted) |
 | 0034 | deterministic nail placement: integer micrometres, own generator, no transcendental function (accepted) |
+| 0035 | compositions in `compute.json`: stored fit and centring (amends 0025), kept when incomplete (exception to 0026), result snapshot, `loomora_composition_fit_check`; `LOOMORA_ABI_VERSION` stays 1 (accepted) |
