@@ -103,7 +103,7 @@ The person places nails on a structured mesh inside the support, with a grid spa
 
 1. **Given** a flat picture and grid spacing 10 mm, **When** the person generates the mesh with "Adaptive grid", **Then** neighbouring nails are 10 mm apart within 10 %.
 2. **Given** a support with an exclusion zone, **When** the person generates the mesh, **Then** no nail lies inside the zone.
-3. **Given** "Delaunay triangulation" with grid spacing 10 mm and a picture whose left half is black, **When** the person generates 300 nails, **Then** the nails are the vertices of a Delaunay triangulation of the support, the triangles are smaller on the dark half, no edge is shorter than 10 mm, and none lies in an exclusion zone.
+3. **Given** "Delaunay triangulation" with grid spacing 10 mm and a picture whose left half is black, **When** the person generates 300 nails, **Then** the nails are the vertices of a Delaunay triangulation of the support, the triangles are smaller on the dark half, no two nails are closer than 10 mm, and none lies in an exclusion zone.
 
 ---
 
@@ -137,7 +137,7 @@ The person places nails on a structured mesh inside the support, with a grid spa
 - **FR-010**: "Denser where the image is darker" MUST spread the nails with the chosen density method (Blue noise, Voronoi halftoning or Poisson disk sampling), so that the local density follows the darkness of the picture. Density 0 % means no dependence on the picture; 100 % means the strongest dependence (measured by SC-006).
 - **FR-011**: "In a structured inner mesh" MUST place the nails inside the support and outside exclusion zones, with the chosen structure and the grid spacing in millimetres:
   - **Adaptive grid**: the nails are the nodes of a square grid of that spacing, refined where the picture has detail.
-  - **Delaunay triangulation**: the nails are the vertices of a Delaunay triangulation of the support, refined so that triangles are smaller where the picture is darker. No edge of the triangulation is shorter than the grid spacing: a vertex that would create a shorter edge is dropped and counted with reason `min_distance`. The triangulation is an intermediate of the computation: it is never stored or exported.
+  - **Delaunay triangulation**: the nails are the vertices of a Delaunay triangulation of the support, refined so that the triangles follow the density of the picture: they are smaller where the picture is darker, so the dark areas receive more nails. No two nails are closer than the grid spacing: a candidate vertex closer than the grid spacing to a nail already kept is dropped and counted with reason `min_distance`. The check is made against the kept nails, not against the edges of the triangulation. The nails are also kept at least the minimum distance of the layout apart, with the same reason. The triangulation is an intermediate of the computation: it is never stored or exported.
 - **FR-012**: "Interior" MUST be available only for the density and mesh placements, as on the Compute nails page. The outline and edge placements place their nails on the contours. The mesh is an inner structure: "Outer edge" and "Inner edges (exclusion zones)" are disabled for it, with the reason shown.
 - **FR-013**: Placements that use randomness MUST use a seed saved with the computation settings of the project. Same picture, same settings and same seed MUST give the same nails, to the millimetre.
 - **FR-014**: While the computation runs, the window MUST stay responsive, show progress (updated at least every 1,000 attempts, research R10), and let the person stop it. A stopped or failed computation MUST create no nail layout.
@@ -185,7 +185,7 @@ The person places nails on a structured mesh inside the support, with a grid spa
 - The results of this feature are used by the path computation of a later spec; this feature does not compute paths.
 - The Delaunay triangulation of FR-011 is an intermediate of the nail computation. Its triangles are not stored in the project, not exported and not shown.
 - When the refined triangulation holds more nails than requested, the grid spacing grows in small steps until the count fits (FR-008); the report gives the effective spacing. Confirmed by the owner (Clarifications, 2026-11-22).
-- For the Delaunay mesh, the grid spacing is the minimum distance of the initial points and the smallest edge of the refined triangulation. This reading is my design choice, not yet confirmed by the owner.
+- For the Delaunay mesh, the grid spacing is the minimum distance between two kept nails, checked against the kept nails and not against the edges of the triangulation (FR-011). This reading is my design choice, not yet confirmed by the owner.
 - The software is free and not used commercially (owner, 2026-11-22). This is the basis of the Triangle exception recorded in Clarifications.
 - The algorithm flow of each option, in [graph.md](graph.md), is a recommendation and not a binding requirement (owner, 2026-11-22).
 - Sections 3 to 6 of graph.md (outline, edges, density, adaptive grid) need no external library: all their code is in the backend. Only the Delaunay mesh (section 7) uses Triangle.
