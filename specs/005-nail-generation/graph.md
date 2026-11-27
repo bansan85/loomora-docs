@@ -215,7 +215,7 @@ flowchart TD
     F --> G{"Count ≤ requested?"}
     G -- "no" --> H["Step s increased by 2 %<br/>new pass"]
     H --> A
-    G -- "yes" --> I{"No edge shorter than s<br/>(FR-011)"}
+    G -- "yes" --> I{"No kept nail closer than s<br/>(FR-011)"}
     I -- "no" --> IX["Vertex dropped<br/>reason: min_distance"]
     I -- "yes" --> J["Output: kind 3"]
     IX --> J
@@ -273,6 +273,6 @@ flowchart TD
 
 1. **Sampling method of the initial points** (section 7): settled. Poisson disk (Bridson), constant radius `s`, over the support minus the exclusions (research R8).
 2. **Minimum angle of the refinement** (section 7): 20° (research R8). To confirm at the spike (T002), because the value is the usual one of Triangle's `-q` option, not yet checked in its source.
-3. **Minimum edge length** (section 7): settled by FR-011 ("No edge of the triangulation is shorter than the grid spacing"). A vertex that would break it is dropped and counted with reason `min_distance` (decision of 2026-11-22).
+3. **Minimum distance between nails** (section 7): settled by FR-011 ("No two nails are closer than the grid spacing"), checked against the kept nails. A candidate that would break it is dropped and counted with reason `min_distance`.
 4. **Exact name of Triangle's size callback** and behaviour of its error path: to verify in the spike (T002, T003).
 5. **Cap per zone in the density placement** (section 8): settled. A contour is capped at `floor(L / d_min)`; the interior has no numeric cap and ends with reason `no_room`; nails left over by a zone are not moved to another zone (research R7).

@@ -39,7 +39,7 @@ Member of `compute.json` (`"version": 1`, ADR 0029). Its member rules are those 
 | `density.method` | `blue_noise` \| `voronoi_halftoning` \| `poisson_disk_sampling` | Density method | `density` |
 | `density.percent` | number 0 to 100 | Density (%) | `density` |
 | `mesh.method` | `adaptive_grid` \| `delaunay_triangulation` | Mesh | `mesh` |
-| `mesh.grid_spacing_mm` | number 1 to 100 | Grid spacing (mm): the node distance of the adaptive grid; for `delaunay_triangulation`, the minimum distance of the initial points and the smallest edge of the refined triangulation (research R8) | `mesh` |
+| `mesh.grid_spacing_mm` | number 1 to 100 | Grid spacing (mm): the node distance of the adaptive grid; for `delaunay_triangulation`, the minimum distance between two kept nails (research R8, FR-011) | `mesh` |
 | `count` | integer 5 to 100000, required (ADR 0033, amendment of ADR 0028; open point 5) | Number of nails | all |
 | `seed` | 16 lowercase hex digits, required (ADR 0033, amendment of ADR 0028; open point 5) | none (set once, FR-013) | `density`, `mesh` (the others ignore it) |
 
