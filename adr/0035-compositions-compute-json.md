@@ -1,6 +1,6 @@
 # ADR 0035: Compositions in compute.json, the layout offset and the composition check
 
-- **Status**: proposed (awaiting the owner's acceptance; FR-034 requires it before the format change is merged)
+- **Status**: accepted by the owner (2026-11-27, given in advance; FR-034 satisfied before the format change is merged)
 - **Date**: 2026-11-27
 - **Spike / requirement**: spec 007 (`specs/007-job-composition/spec.md` in the main repository) / FR-026 to FR-035, with FR-003, FR-011, FR-019 and FR-023 for the offset and the containment check
 
