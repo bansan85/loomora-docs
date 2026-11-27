@@ -53,12 +53,12 @@ python tools/build.py windows modern
 
 ```powershell
 python tools/run_ui_tests.py --scenario nails-outline-200
-python tools/run_ui_tests.py --scenario nails-stop
+python tools/run_ui_tests.py --scenario nails-close-after-run
 python tools/run_ui_tests.py --scenario nails-reopen
 python tools/run_ui_tests.py --scenario nails-disabled-states
 ```
 
-One result line per check. These use the `--ui-test` mode of spec 004 (no screenshot).
+One result line per check. These use the `--ui-test` mode of spec 004 (no screenshot). Closing the window during a run is covered by `nails-stop-delaunay` and `nails-close-delaunay`, which the UI work adds; they are not in this list until then.
 
 ## 5. What a reviewer checks by reading
 
