@@ -127,7 +127,7 @@ tests/ui/                                         # new scenarios: nails-outline
                                                   #   nails-reopen, nails-disabled-states, nails-report-texts; disabled-features edited
 ```
 
-**Build**: `core/CMakeLists.txt` gains a `FetchContent` declaration for Triangle (`http://www.netlib.org/voronoi/triangle.zip`, `URL_HASH SHA256=<pinned>`), added to the backend target as C sources, with the C standard set on that target only. Nothing from Triangle is stored in the repository (research R15). Edited in the existing backend: `core/src/jobs/jobs.cpp` (the `compute_nails` rules of ADR 0033: count, seed, picture, minimum distance) and `core/tests/jobs/test_jobs.cpp` (cases); in the docs submodule, `compute.schema.json` (ADR 0033).
+**Build**: Triangle is vendored as the git submodule `third_party/triangle` (fork `bansan85/triangle`, commit `21a41f8`, decision D6 of `tasks.md`), which replaces the first choice, a `FetchContent` download. `core/CMakeLists.txt` adds its C sources to the backend target, with the C standard set on that target only. Nothing from Triangle is copied into the repository: the submodule stores only the pinned commit (research R15). Edited in the existing backend: `core/src/jobs/jobs.cpp` (the `compute_nails` rules of ADR 0033: count, seed, picture, minimum distance) and `core/tests/jobs/test_jobs.cpp` (cases); in the docs submodule, `compute.schema.json` (ADR 0033).
 
 **Structure Decision**: one module per concern behind the placement entry point, as spec 004 does for its backend modules. The four placements are separate files, so each can be tested and reviewed alone. The shared pieces (generator, geometry, distance grid, raster) are used by all of them and do not know about the page.
 
