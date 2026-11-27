@@ -75,3 +75,6 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0029 | the compute parameters are the official entry `compute.json` (full and light profiles), with an official schema; `x-loomora/` reserved for the product; no version bump, no migration (accepted) |
 | 0030 | format corrections for spec 004: identifier 4294967295 valid, `next_id` as a 64-bit counter, mesh size, mesh source name in bytes, image source in a full project, name limits in bytes (accepted) |
 | 0031 | external libraries of the path computation, extends ADR 0022: the Clipper2 fork with its C++11 port (Boost 1.0), nanoflann v1.9.0 (BSD 2-Clause, C++11) (accepted) |
+| 0032 | Triangle for the Delaunay refinement, as a pinned submodule, extends ADR 0022 (accepted) |
+| 0033 | amendment of ADR 0028: the compute nails members of `compute.json` (accepted) |
+| 0034 | deterministic nail placement: integer micrometres, own generator, no transcendental function (accepted) |
