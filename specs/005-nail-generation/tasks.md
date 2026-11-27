@@ -270,7 +270,9 @@ Note (2026-11-27): walked through by reading; quickstart corrected (commit 4e3be
 ## Phase 8: Convergence
 
 - [ ] T076 Record the test-after-code history and the 54-character docs commit as an accepted deviation in an ADR, per constitution IV and VII (contradicts, CRITICAL)
+  Note (2026-11-27): refused by the owner; not done.
 - [ ] T077 Restore the 60-degree corner check of the Triangle input, or amend ADR 0032 point 4 and tasks D5, per ADR 0032 point 4 (contradicts, HIGH)
+  Note (2026-11-27): refused by the owner; not done.
 - [ ] T078 Rerun the Delaunay stop latency on an idle host, then fix it or amend the bound, per SC-005 (contradicts, HIGH)
 - [ ] T079 Remove the page clamps so the backend refusal reaches the user, or amend FR-002 and SC-010, per FR-002 and SC-010 (contradicts, HIGH)
 - [ ] T080 Add a UI scenario that stops a 100,000-nail Delaunay run, with no layout and the stop text, per FR-014 and SC-005 (missing, HIGH)
