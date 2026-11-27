@@ -265,4 +265,4 @@ Note (2026-11-27): walked through by reading; quickstart corrected (commit 4e3be
 
 - The IDs T001 to T010 of Phase 1 are kept: they were fixed on 2026-11-22 and spec.md and plan.md refer to them. The IDs from T011 on were renumbered on 2026-11-25 after each change of the feature; the last change adds the fixtures task (T029) and the build task (T043).
 - Triangle's source and its archive are never committed to the repository (research R15).
-- ADRs 0034, 0032 and 0033 are written on a `docs/` branch of `../loomora-docs`; the docs submodule has uncommitted changes, so nothing is committed there without the owner's approval.
+- ADRs 0034, 0032 and 0033 are written, accepted and merged into `master` of `../loomora-docs` on 2026-11-27.
