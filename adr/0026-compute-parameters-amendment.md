@@ -31,6 +31,8 @@ Decision (owner, 2026-11-24): option A. `compute_path.mode` is `photo` or `vecto
 
 ### 2. Pruning of dangling ids happens at validation, not at save
 
+> **Amended by ADR 0035 (2026-11-27).** Compositions are an exception to this pruning. A composition whose support, layout or image does not exist is kept, with the warning `jobs.composition_incomplete` naming the missing item; its incomplete state is derived, never stored (ADR 0035, decision 3). A `compute_nails` or `compute_path` that names an incomplete composition is kept as it is: its ids are not pruned and the object is not dropped. A `composition` member that names no composition of the project is removed, with a warning `jobs.pruned`, and the object stays. The text below is kept as it was.
+
 ADR 0025 says a dangling id is pruned "on save". What the code does is: `loomora_jobs_validate` (`jobs::validate`) checks the whole document first (a refusal wins over a pruning), then prunes, and returns the normalised JSON; `loomora_editor_set_extension` only checks the entry name and stores the bytes it is given, it prunes nothing. The pruning is therefore done when the caller validates, before it stores the result. Each pruning is a warning (code `jobs.pruned`, with the item kind and id), never an error:
 
 - an entry of `layouts` or `images` whose key names no layout or image of the project is removed, the others are kept in their order;
