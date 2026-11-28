@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "loomora compute.json",
-  "description": "Compute parameters of the project (ADR 0029; members, closed lists and ranges of ADR 0025, 0026, 0028 and 0035). The reader also checks what a schema cannot express: high_threshold not below low_threshold; the identifiers, which name items of the project and are pruned with a warning, except the references of a composition, which are kept with the warning jobs.composition_incomplete (ADR 0035); the byte length of computed_name, result_name and the composition name (UTF-8 bytes, as the other names); the value of each identifier key of layouts, images and compositions (at most 4294967295). A schema maxLength counts characters and only bounds the byte length.",
+  "description": "Compute parameters of the project (ADR 0029; members, closed lists and ranges of ADR 0025, 0026, 0028, 0035 and 0036). The reader also checks what a schema cannot express: high_threshold not below low_threshold; the identifiers, which name items of the project and are pruned with a warning, except the references of a composition, which are kept with the warning jobs.composition_incomplete (ADR 0035); the byte length of computed_name, result_name and the composition name (UTF-8 bytes, as the other names); the value of each identifier key of layouts, images and compositions (at most 4294967295). A schema maxLength counts characters and only bounds the byte length.",
   "type": "object",
   "required": [
     "version"
@@ -341,7 +341,6 @@
         "frame",
         "layout",
         "placement",
-        "targets",
         "computed_name",
         "count",
         "seed"
@@ -384,26 +383,6 @@
             "mesh"
           ]
         },
-        "targets": {
-          "type": "object",
-          "required": [
-            "outer",
-            "exclusions",
-            "interior"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "outer": {
-              "type": "boolean"
-            },
-            "exclusions": {
-              "type": "boolean"
-            },
-            "interior": {
-              "type": "boolean"
-            }
-          }
-        },
         "computed_name": {
           "type": "string",
           "minLength": 1,
@@ -430,6 +409,11 @@
               "maximum": 255
             },
             "high_threshold": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "black_white_threshold": {
               "type": "integer",
               "minimum": 0,
               "maximum": 255
@@ -481,32 +465,6 @@
         }
       },
       "allOf": [
-        {
-          "if": {
-            "required": [
-              "placement"
-            ],
-            "properties": {
-              "placement": {
-                "enum": [
-                  "outline",
-                  "edge"
-                ]
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "targets": {
-                "properties": {
-                  "interior": {
-                    "const": false
-                  }
-                }
-              }
-            }
-          }
-        },
         {
           "if": {
             "required": [
