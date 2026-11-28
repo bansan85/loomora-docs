@@ -6,6 +6,8 @@
 
 > **Storage superseded by ADR 0029 (2026-11-25).** The entry is the official `compute.json`, not `x-loomora/jobs.json`; the member rules of this record remain in force.
 
+> **Point 1 superseded by ADR 0036 (2026-11-28).** The `targets` member is removed from `compute_nails`: the zones of a placement are fixed by its type. The other members of point 1 remain in force.
+
 ## Context
 
 ADR 0025 (decision 7) left the UI parameters that have no member in the frozen schema of `x-loomora/jobs.json` out of the freeze, and ADR 0026 (point 6) said they "are still not stored and need their own amendment when a page needs them". The two Compute pages (`ui/modern/windows-winui3/Prototype/Pages/ComputeNailsPage.xaml` and `ComputePage.xaml`, with their `.cs`) now show those parameters, and FR-022 requires every parameter of Compute to be editable, validated and saved in the project, also while "Generate nails" and "Start computation" are disabled. Today the pages tell the person that these values are "not saved in this version" (`ComputeNailsPage.xaml` line 214, `ComputePage.xaml` line 455). This record gives them their members.
