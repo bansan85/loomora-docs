@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "loomora compute.json",
-  "description": "Compute parameters of the project (ADR 0029; members, closed lists and ranges of ADR 0025, 0026 and 0028). The reader also checks what a schema cannot express: high_threshold not below low_threshold; the identifiers, which name items of the project and are pruned with a warning; the byte length of computed_name and result_name (UTF-8 bytes, contract section 4); the value of each identifier key of layouts and images (at most 4294967295). A schema maxLength counts characters and only bounds the byte length.",
+  "description": "Compute parameters of the project (ADR 0029; members, closed lists and ranges of ADR 0025, 0026, 0028 and 0035). The reader also checks what a schema cannot express: high_threshold not below low_threshold; the identifiers, which name items of the project and are pruned with a warning, except the references of a composition, which are kept with the warning jobs.composition_incomplete (ADR 0035); the byte length of computed_name, result_name and the composition name (UTF-8 bytes, as the other names); the value of each identifier key of layouts, images and compositions (at most 4294967295). A schema maxLength counts characters and only bounds the byte length.",
   "type": "object",
   "required": [
     "version"
@@ -130,6 +130,211 @@
         }
       }
     },
+    "next_composition_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 18446744073709551615
+    },
+    "compositions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(0|[1-9][0-9]*)$",
+        "maxLength": 10
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "name",
+          "frame",
+          "layout",
+          "offset",
+          "image",
+          "geometry",
+          "adjustments"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "frame": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "layout": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "offset": {
+            "type": "object",
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            }
+          },
+          "image": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "geometry": {
+            "type": "object",
+            "required": [
+              "rotation",
+              "flip_horizontal",
+              "flip_vertical",
+              "zoom",
+              "pan",
+              "crop",
+              "fit",
+              "centring"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rotation": {
+                "type": "number"
+              },
+              "flip_horizontal": {
+                "type": "boolean"
+              },
+              "flip_vertical": {
+                "type": "boolean"
+              },
+              "zoom": {
+                "type": "number",
+                "minimum": 50,
+                "maximum": 200
+              },
+              "pan": {
+                "type": "object",
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  }
+                }
+              },
+              "crop": {
+                "type": "object",
+                "required": [
+                  "left",
+                  "top",
+                  "width",
+                  "height"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "left": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "top": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              "fit": {
+                "enum": [
+                  "rectangular",
+                  "circular"
+                ]
+              },
+              "centring": {
+                "enum": [
+                  "subject",
+                  "frame",
+                  "manual"
+                ]
+              }
+            }
+          },
+          "adjustments": {
+            "type": "object",
+            "required": [
+              "brightness",
+              "contrast",
+              "gamma",
+              "blur",
+              "grayscale",
+              "invert",
+              "invert_mode"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "brightness": {
+                "type": "number",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "contrast": {
+                "type": "number",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "gamma": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 3
+              },
+              "blur": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "threshold": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "grayscale": {
+                "type": "boolean"
+              },
+              "invert": {
+                "type": "boolean"
+              },
+              "invert_mode": {
+                "enum": [
+                  "auto",
+                  "manual"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "compute_nails": {
       "type": "object",
       "required": [
@@ -153,6 +358,11 @@
           "maximum": 4294967295
         },
         "image": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "composition": {
           "type": "integer",
           "minimum": 0,
           "maximum": 4294967295
@@ -654,6 +864,11 @@
           "minimum": 0,
           "maximum": 4294967295
         },
+        "composition": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
         "spools": {
           "type": "array",
           "uniqueItems": true,
@@ -768,5 +983,19 @@
         }
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "compositions"
+        ]
+      },
+      "then": {
+        "required": [
+          "next_composition_id"
+        ]
+      }
+    }
+  ]
 }
