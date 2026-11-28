@@ -155,6 +155,8 @@ Each is an object with exactly the members below; an unknown member, a missing m
 
 ### Decisions of the owner (2026-11-22)
 
+> **Amended by ADR 0035 (2026-11-27).** Decision 7 below no longer applies to the fit (rectangular or circular) and the centring (subject, frame or manual) of a composition: both are stored as members of `compositions.<id>` in `compute.json` (ADR 0035, decision 2). The other UI parameters of decision 7 are still not stored. The text below is kept as it was.
+
 Rule applied: security and stability first, so the smaller closed set and the lower bound.
 
 1. `adjustments.mode` is the colour mode, closed list `gray`, `color`; it is not the computation mode. Reason: the only value set any document uses for it, and a closed set of two is the safest.
