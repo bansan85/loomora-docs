@@ -144,8 +144,8 @@ flowchart TD
 flowchart TD
     H{"Method?"} -- "blue_noise" --> BN["Best candidate (R7)<br/>16 draws following ρ by inverse CDF"]
     BN --> BN2["Candidate rejected if closer than d_min to a nail"]
-    BN2 --> BN3["Among the survivors,<br/>keep the one farthest from its nearest nail"]
-    H -- "poisson_disk_sampling" --> PO["Bridson with variable radius (R7)<br/>r(p) = d_min · clamp(√(ρmax / ρ), 1, 4)<br/>30 candidates per active nail"]
+    BN2 --> BN3["Among the survivors,<br/>keep the one with the largest distance to its nearest nail, times ρ"]
+    H -- "poisson_disk_sampling" --> PO["Dart throwing over the frame (R7)<br/>one candidate per iteration, drawn following ρ<br/>r(p) = d_min · clamp(√(ρmax / ρ), 1, 4)<br/>50 failures end it"]
     H -- "voronoi_halftoning" --> VO["N sites drawn following ρ<br/>Lloyd 10 iterations weighted by ρ<br/>nearest site found through the grid"]
     VO --> VD["Conflicting sites dropped<br/>in index order<br/>reason: min_distance"]
     VD --> OUT["Interior nails"]
