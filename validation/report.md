@@ -240,6 +240,9 @@ Artifact size comes from the deliverable record; display time and peak memory fr
 | print-direct | LOOMORA_FEATURE_PRINT_DIRECT | Direct printing of the Windows Modern UI (ui/modern/windows-winui3/Services/Printing.cs): the Print command writes the PDF to a temporary file and ... | no platform takes it | - |
 | x87-53bit-precision | LOOMORA_FP_X87_53BIT | Precision of the doubles of the placement run (core/src/placement/fp_mode.hpp, class FpPrecisionGuard, used by the placement run): on a 32-bit x86 ... | linux-i686, windows-2000-x86 | - |
 | x87-control-word-gcc | LOOMORA_FP_CW_X87 | Access to the x87 control word of the calling thread in core/src/placement/fp_mode.hpp (fp_control_get, fp_control_set, fp_precision_bits), which the ... | linux-i686, windows-2000-x86 | - |
+| clipper2-android-gnustl-math-shim | LOOMORA_CLIPPER2_ANDROID_MATH_SHIM | Namespace std of the Clipper2 port on the Android Legacy toolchain (cmake/loomora_clipper2_android_math.h, force-included with -include by ... | android-2.3-arm, android-4.1.2-x86, android-5.0-arm64 | - |
+| nanoflann-android-gnustl-log2-shim | LOOMORA_NANOFLANN_ANDROID_LOG2_SHIM | std::log2 for nanoflann on the Android Legacy toolchain (cmake/loomora_nanoflann_android_math.h, force-included with -include by core/CMakeLists.txt ... | android-2.3-arm, android-4.1.2-x86 | - |
+| nanoflann-android-no-threads | LOOMORA_NANOFLANN_ANDROID_NO_THREADS | Single-thread nanoflann on the armeabi build of the Android Legacy toolchain: core/CMakeLists.txt (function loomora_nanoflann_fallbacks) defines ... | android-2.3-arm | - |
 
 ### Disabled features (FR-025)
 
