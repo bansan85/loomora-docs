@@ -171,7 +171,7 @@ Artifact size comes from the deliverable record; display time and peak memory fr
 |---|---|---|---|---|
 | windows-2000-x86 | legacy | loomora.exe: 696,127 bytes | 2 to 15 ms | 1,084 to 1,160 kB |
 | windows-11-x64 | legacy | loomora.exe: 703,383 bytes | 42 to 127 (median 50) ms | 11,548 to 14,420 kB |
-| windows-11-x64 | modern | loomora-winui-net10-x64.zip: 9,930,828 bytes | 365 to 2,053 ms | 112,696 to 112,952 kB |
+| windows-11-x64 | modern | loomora-winui-net10-x64.zip: 11,156,355 bytes | 365 to 2,053 ms | 112,696 to 112,952 kB |
 | windows-arm64 | modern | loomora-winui-net10-arm64.zip: 9,909,672 bytes | not measured: no verdict, no trial run recorded | not measured: no verdict, no trial run recorded |
 | linux-centos-5.11-x86_64 | legacy | loomora-xlib: 66,208 bytes | 20 to 67 ms | 5,448 to 5,540 kB |
 | linux-centos-6.10-x86_64 | legacy | loomora-xlib: 131,712 bytes | 20 to 38 ms | 6,340 to 6,404 kB |
@@ -229,10 +229,15 @@ Artifact size comes from the deliverable record; display time and peak memory fr
 | win2000-setfilepointer | LOOMORA_FMT_WIN2000_SEEK | File offsets above 4 GiB on Windows 2000 through SetFilePointer with the high-order word (SetFilePointerEx and ReplaceFile do not exist there). | windows-2000-x86 | - |
 | android-api9-lseek64 | LOOMORA_FMT_LSEEK64 | 64-bit file offsets on Android API 9 to 20 (off_t is 32 bits there): explicit pread64 / pwrite64 calls, the pread64 / pwrite64 system calls below API ... | android-2.3-arm, android-4.1.2-x86 | - |
 | fmt-no-large-files | LOOMORA_FMT_NO_LARGE_FILES | Files above 2 GiB are rejected with LOOMORA_ERR_TOO_LARGE_FOR_PLATFORM on a platform whose file layer cannot address them. | no platform takes it | - |
-| win-replace-open-file | LOOMORA_LOOKUP_SETFILEINFORMATIONBYHANDLE | Atomic replace of a project file that a reader holds open: MoveFileExW first, then a rename with POSIX semantics, then a rename-aside sequence (old ... | windows-11-x64 | - |
+| win-replace-open-file | LOOMORA_LOOKUP_SETFILEINFORMATIONBYHANDLE | Atomic replace of a project file that a reader holds open: MoveFileExW first, then a rename with POSIX semantics, then a rename-aside sequence (old ... | windows-11-x64 | windows-11-x64 modern |
 | x87-double-fixtures | LOOMORA_TEST_FP_FLAGS | The test programs of the format module (loomora_format_selftest, loomora_refgen and the Catch2 loomora_tests) are compiled for the SSE2 unit on ... | linux-i686, windows-2000-x86 | - |
 | win2000-condvar-shim | LOOMORA_TARGET_WIN2000 | Link-time shim of the four Vista-only condition variable imports (InitializeConditionVariable, SleepConditionVariableCS, WakeConditionVariable ... | windows-2000-x86 | - |
+| win2000-posix-names-shim | LOOMORA_TARGET_WIN2000 | Link-time shim of the names of later systems that the posix thread model of GCC (libwinpthread) and the C runtime call, in the Windows 2000 x86 build ... | windows-2000-x86 | - |
 | apple-system-zlib | LOOMORA_USE_SYSTEM_ZLIB | zlib of the SDK instead of the pinned third_party/zlib, for the macOS modern and iOS modern builds: the option LOOMORA_USE_SYSTEM_ZLIB ... | macos-26-arm64, ios-26-arm64-simulator | - |
+| webp-import | LOOMORA_FEATURE_WEBP_IMPORT | WebP import of the Windows Modern UI (ui/modern/windows-winui3/Services/Pictures.cs): the Pictures service asks the Windows imaging API whether a ... | no platform takes it | - |
+| print-direct | LOOMORA_FEATURE_PRINT_DIRECT | Direct printing of the Windows Modern UI (ui/modern/windows-winui3/Services/Printing.cs): the Print command writes the PDF to a temporary file and ... | no platform takes it | - |
+| x87-53bit-precision | LOOMORA_FP_X87_53BIT | Precision of the doubles of the placement run (core/src/placement/fp_mode.hpp, class FpPrecisionGuard, used by the placement run): on a 32-bit x86 ... | linux-i686, windows-2000-x86 | - |
+| x87-control-word-gcc | LOOMORA_FP_CW_X87 | Access to the x87 control word of the calling thread in core/src/placement/fp_mode.hpp (fp_control_get, fp_control_set, fp_precision_bits), which the ... | linux-i686, windows-2000-x86 | - |
 
 ### Disabled features (FR-025)
 
@@ -682,7 +687,7 @@ Every file counted as platform-specific, with its line count from the stored lis
 | ui/legacy/windows-win32/dynfeatures.cpp | 197 | named by fallback record(s) `dark-mode`, `message-font`, besides the native UI code | windows-11-x64, windows-2000-x86 |
 | ui/legacy/windows-win32/dynfeatures.h | 21 | native UI of the platform (FR-001, FR-010, FR-020); the text of no fallback record names this file | windows-11-x64, windows-2000-x86 |
 | ui/legacy/windows-win32/dynload.h | 22 | native UI of the platform (FR-001, FR-010, FR-020); the text of no fallback record names this file | windows-11-x64, windows-2000-x86 |
-| ui/legacy/windows-win32/getthreadid_shim.cpp | 39 | named by fallback record(s) `win2000-getthreadid-shim`, `win2000-condvar-shim`, besides the native UI code | windows-11-x64, windows-2000-x86 |
+| ui/legacy/windows-win32/getthreadid_shim.cpp | 39 | named by fallback record(s) `win2000-getthreadid-shim`, `win2000-condvar-shim`, `win2000-posix-names-shim`, besides the native UI code | windows-11-x64, windows-2000-x86 |
 | ui/legacy/windows-win32/main.cpp | 200 | native UI of the platform (FR-001, FR-010, FR-020); the text of no fallback record names this file | windows-11-x64, windows-2000-x86 |
 | ui/legacy/windows-win32/probe.cpp | 208 | named by fallback record(s) `probe-tick-clock`, besides the native UI code | windows-11-x64, windows-2000-x86 |
 | ui/legacy/windows-win32/probe.h | 21 | native UI of the platform (FR-001, FR-010, FR-020); the text of no fallback record names this file | windows-11-x64, windows-2000-x86 |
@@ -729,7 +734,7 @@ Common to every row: the shared part is the whole backend, 493 lines in 14 file(
 - **windows-11-x64 modern** (`ui/modern/windows-winui3/`): 44.1% shared. 493 shared lines, 624 platform-specific.
   - Arithmetic: for 80% the platform-specific code could not exceed a quarter of the shared code, 123 lines; it is 624, 5.1 times that.
   - The same sources as windows-arm64: one code base, counted again in this record.
-  - Fallbacks listed by the deliverable record: `builtin-expect`, `cxx17-nodiscard`.
+  - Fallbacks listed by the deliverable record: `builtin-expect`, `cxx17-nodiscard`, `win-replace-open-file`.
 - **windows-2000-x86 legacy** (`ui/legacy/windows-win32/`): 37.5% shared. 493 shared lines, 822 platform-specific.
   - Arithmetic: for 80% the platform-specific code could not exceed a quarter of the shared code, 123 lines; it is 822, 6.7 times that.
   - Platform-specific code: 10 files, 822 lines; the largest is `probe.cpp` with 208 lines (25% of it).
