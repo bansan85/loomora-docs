@@ -21,7 +21,7 @@ flowchart TD
     B -- "no" --> E1["Message naming the field<br/>no computation, no layout"]
     B -- "yes" --> C["Input: outline, exclusions,<br/>adjusted picture as luminance, parameters"]
     C --> D{"Placement?"}
-    D -- "outline" --> O["Evenly along the outline<br/>section 3"]
+    D -- "outline" --> O["Nails evenly spaced around the outline<br/>section 3"]
     D -- "edge" --> G["Strong edges of the picture<br/>section 4"]
     D -- "density" --> Dn["Denser where darker<br/>section 5"]
     D -- "mesh" --> M{"Structure?"}
@@ -73,7 +73,7 @@ sequenceDiagram
 
 ---
 
-## 3. Option "Evenly along the outline"
+## 3. Option "Nails evenly spaced around the outline"
 
 Placement without a picture. Nails are at equal distance along the outline, and along the exclusion contours when that box is ticked. Reference: R5.
 
@@ -122,7 +122,7 @@ flowchart TD
 
 ---
 
-## 5. Option "Denser where the image is darker"
+## 5. Option "Nails denser where the picture is dark"
 
 ### 5a. Density field shared by the three methods
 
@@ -257,7 +257,7 @@ flowchart TD
 
 | Option | Picture required | Random (seed) | Allowed zones | Possible reasons | Reference |
 |---|---|---|---|---|---|
-| Evenly along the outline | no | no | Outer, exclusions | `no_zone`, `min_distance` | R5, section 3 |
+| Nails evenly spaced around the outline | no | no | Outer, exclusions | `no_zone`, `min_distance` | R5, section 3 |
 | Along the strong edges | yes | no | Outer, exclusions | `no_edge`, `min_distance` | R6, section 4 |
 | Denser where darker, blue noise | yes | yes | Outer, exclusions, interior | `no_detail`, `no_room`, `min_distance` | R7, sections 5a, 5b, 5c |
 | Denser where darker, Poisson | yes | yes | Outer, exclusions, interior | `no_detail`, `no_room`, `min_distance` | R7, sections 5a, 5b, 5c |

@@ -48,4 +48,4 @@ Time one Solid shapes run and one Photograph run on a reference picture at the p
 
 ## 5. UI
 
-The WinUI 3 Compute nails page has no check box; the label of the mesh reads "In a structured mesh". The threshold number box (0 to 255, Photograph pictures only) and the label "Along the singular points of the image" are checked too. Checked by hand on the page, with the result written in the verdict notes.
+The WinUI 3 Compute nails page has no check box; the label of the mesh reads "Nails on a regular grid across the shape". The threshold number box (0 to 255, Photograph pictures only) and the label "Along the contour of the shape" are checked too. Checked by hand on the page, with the result written in the verdict notes.

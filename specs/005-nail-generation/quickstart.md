@@ -43,10 +43,10 @@ python tools/build.py windows modern
 ```
 
 1. Open a project that has a frame with a circular support and a nail layout (for example `tests/ui/fixtures/nails/circle-outline.loomora`, written by `python tools/gen_ui_scenarios.py --fixtures`: the frame Circle 200, a circle of 400 mm, and its layout Circle 5 mm).
-2. Go to **Compute nails**. Choose the support, the layout, **Evenly along the outline**, Number of nails 200.
+2. Go to **Compute nails**. Choose the support, the layout, **Nails evenly spaced around the outline**, Number of nails 200.
 3. Press **Generate nails**. The progress shows; the report says `200 nails created in "Computed nails".`
 4. Go to **Nail layouts**: the new layout holds 200 nails. Save, close, reopen: the same 200 nails, the same parameters on the Compute nails page.
-5. Choose **Denser where the image is darker** with a picture, Density 100 %, Interior checked, 300 nails. Generate twice with the same settings: the nails are identical (SC-003). Compare with the seed changed by hand in `compute.json`: the nails differ.
+5. Choose **Nails denser where the picture is dark** with a picture, Density 100 %, Interior checked, 300 nails. Generate twice with the same settings: the nails are identical (SC-003). Compare with the seed changed by hand in `compute.json`: the nails differ.
 6. With 100,000 nails, press **Stop** after a second: no new layout; the page says so.
 
 ## 4. Automated UI scenarios

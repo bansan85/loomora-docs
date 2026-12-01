@@ -6,11 +6,17 @@
 
 **Status**: Draft
 
-**Scope**: The placement "Along the singular points of the image" of the Compute nails page, in the core shared by every UI; and the removal of the target zone options of the Compute nails page, for every placement (FR-012). The other placements keep their nail method.
+**Scope**: The placement "Along the contour of the shape" of the Compute nails page, in the core shared by every UI; and the removal of the target zone options of the Compute nails page, for every placement (FR-012). The other placements keep their nail method.
 
 **Input**: User description: "Along the strong edges of the image must not put the nails on the border of the nail layout. It must run an image processing that detects the singular points of the picture and places the nails on them, either on the contour of the nail layout or inside it. The purpose of the nails is to give the string a path to draw the picture. Pictures have two modes: Solid shapes (each shape has one single colour) and Photograph (grey levels or colour)."
 
 ## Clarifications
+
+### Session 2026-12-01
+
+- Q: Are the four placements one list? → A: Yes: one list under Placement, with no sub-heading. The headings "On the contours" and "Inside" are removed: a singular point may lie on the contour or inside the layout, and the structured mesh keeps the contour nodes (FR-012) (owner decision, 2026-12-01).
+- Q: Does "Along the contour of the shape" change where the nails go? → A: No. The placement is unchanged: its nails lie on the contour of the shape, on its singular points first and the rest spread along the contour (FR-007a). They are not necessarily on the singular points (owner, 2026-12-01).
+- Q: What do the icons show? → A: A square support is the frame of each icon, the same black circle (the shape of the picture) is inside it, and the nails are at the place of their placement: evenly along the frame (outline), evenly along the circle (contour of the shape), denser inside the circle (density), in a regular grid across the support (mesh). The nails take the accent colour of the theme; the support is white and the shape black in both themes. The circle is the shape of the icon (proposed 2026-12-01).
 
 ### Session 2026-11-29
 
@@ -26,7 +32,7 @@
 - Q: Which side of the picture is the shape? → A: The colour covering the picture border is the background (FR-002b).
 - Q: Does the fill apply to Photographs? → A: Yes, its outline comes from the picture converted to black and white at a threshold set in the UI (FR-007a, FR-002b).
 - Q: What does the threshold do? → A: It only gives the fill outline for Photographs; default is the automatic threshold of the picture (computed by the core); stored in edge.black_white_threshold.
-- Q: Label of the placement? → A: "Along the singular points of the image".
+- Q: Label of the placement? → A: "Along the contour of the shape" (owner decision, 2026-12-01). It replaces "Along the singular points of the image" (owner decision 4B).
 - Q: How is the sharpness of a corner ranked? → A: By the turn: the larger the turn, the sharper; the five tips of a star rank above its inner corners (FR-007, research R2).
 - Q: Is the picture border an outline? → A: No. A uniform picture has no shape outline (Edge Cases).
 - Q: Does a Photograph with no singular point still get outline nails? → A: Yes, when the picture has a shape outline (FR-007a); a uniform picture gets none (Edge Cases).
@@ -35,7 +41,7 @@
 
 ### User Story 1 - Nails on the singular points of solid shapes (Priority: P1)
 
-The person has a Solid shapes picture and a nail layout. Solid shapes can be any 100 % opaque shape (rectangle, star, T, black cloud, black cat). With "Along the singular points of the image", the nails go on the singular points of the shapes: the corners, the tips and the junctions where the shape outline turns sharply, and the bumps and rounded tips of its smooth parts. The string must be able to draw a cloud.
+The person has a Solid shapes picture and a nail layout. Solid shapes can be any 100 % opaque shape (rectangle, star, T, black cloud, black cat). With "Along the contour of the shape", the nails go on the singular points of the shapes: the corners, the tips and the junctions where the shape outline turns sharply, and the bumps and rounded tips of its smooth parts. The string must be able to draw a cloud.
 
 **Why this priority**: Solid shapes are the main use of the string drawing, and their singular points are what the string path must reach.
 
@@ -43,7 +49,7 @@ The person has a Solid shapes picture and a nail layout. Solid shapes can be any
 
 **Acceptance Scenarios**:
 
-1. **Given** a Solid shapes picture of a black square inside the nail layout, **When** the person generates 4 nails with "Along the singular points of the image", **Then** one nail lies at each of the four corners and none lies on the flat sides between them.
+1. **Given** a Solid shapes picture of a black square inside the nail layout, **When** the person generates 4 nails with "Along the contour of the shape", **Then** one nail lies at each of the four corners and none lies on the flat sides between them.
 2. **Given** a Solid shapes picture of a five-point star, **When** the person generates 5 nails with the same placement, **Then** one nail lies on each of the five tips.
 3. **Given** a Solid shapes picture of a T shape, **When** the person generates 8 nails with the same placement, **Then** one nail lies on each of its eight outline corners, the two concave corners at the junction included.
 4. **Given** a Solid shapes picture of a black cloud (smooth outline, no sharp corner) inside the layout, **When** the person generates 40 nails with the same placement, **Then** the nails lie on its bumps and are spread along the whole shape outline: the spacing measure of SC-001 holds.
@@ -110,7 +116,7 @@ The person no longer chooses the zones on the Compute nails page: each placement
 
 ### Functional Requirements
 
-- **FR-001**: "Along the singular points of the image" MUST place each nail on a singular point of the picture, except the outline nails of FR-007a. It MUST NOT place nails by edge mass along the contour of the layout.
+- **FR-001**: "Along the contour of the shape" MUST place each nail on a singular point of the picture, except the outline nails of FR-007a. It MUST NOT place nails by edge mass along the contour of the layout.
 - **FR-002**: The picture type MUST decide how the singular points are found:
   - **Solid shapes**: any 100 % opaque shape. Its singular points are the corners of its outline (convex and concave) where the shape outline turns by more than the corner angle (default 30 degrees, set by the plan), and the curvature extrema of its smooth parts (bumps, rounded tips). Holes are outlines too.
   - **Photograph**: the corners and crossings of the strong edges, found from the edge detector chosen on the page (Canny with its two thresholds, or Sobel).
@@ -123,16 +129,16 @@ The person no longer chooses the zones on the Compute nails page: each placement
 - **FR-007a**: For Solid shapes and Photographs, when there are fewer singular points than requested nails, including none, the remaining nails MUST be spread along the outline of the shape, on the part inside the layout, between the singular points, by equal arc length, with the minimum distance of the layout (the outline placement rule). The shape outline is the outline of the shape in the picture, not the contour of the nail layout. For a Photograph it comes from the picture converted to black and white at `edge.black_white_threshold` (FR-011). The report counts these outline nails apart from the singular-point nails.
 - **FR-008**: The placement MUST give the same nails for the same picture, layout and parameters. It does not use the seed.
 - **FR-009**: The report MUST give the number of nails requested and the number placed, the number placed on singular points and the number placed on the shape outline (FR-007a), and, when fewer were placed, the reasons: no singular point found, outside zone, min distance, or no room.
-- **FR-010**: The placement MUST keep its name in the saved parameters and its automation id `nails.placement-edges-radio`; its label is "Along the singular points of the image". The saved parameters gain one member, `edge.black_white_threshold` (integer 0 to 255), written for this placement; when absent (older file), the automatic threshold of the picture (computed by the core) is used. It is used only for Photographs (FR-011). No other member changes.
+- **FR-010**: The placement MUST keep its name in the saved parameters and its automation id `nails.placement-edges-radio`; its label is "Along the contour of the shape". The saved parameters gain one member, `edge.black_white_threshold` (integer 0 to 255), written for this placement; when absent (older file), the automatic threshold of the picture (computed by the core) is used. It is used only for Photographs (FR-011). No other member changes.
 - **FR-011**: For Solid shapes, the edge detector, its thresholds and `edge.black_white_threshold` MUST NOT be used, because the outlines of flat shapes are exact. For a Photograph, the edge detector and its thresholds MUST be used for the singular points, and `edge.black_white_threshold` MUST be used for the fill outline (FR-007a).
 - **FR-012**: The Compute nails page MUST NOT offer "Outer edge", "Inner edges (exclusion zones)" or "Interior" for any placement. The zones of each placement are fixed by its type:
 
 | Placement | Outer contour | Exclusion contours | Interior |
 |-----------|---------------|--------------------|----------|
-| Evenly along the outline | yes | yes | no |
-| Along the singular points of the image | yes | yes | yes |
-| Denser where the image is darker | yes | yes | yes |
-| In a structured mesh | yes | yes | yes |
+| Nails evenly spaced around the outline | yes | yes | no |
+| Along the contour of the shape | yes | yes | yes |
+| Nails denser where the picture is dark | yes | yes | yes |
+| Nails on a regular grid across the shape | yes | yes | yes |
 
 A nail never lies inside an exclusion zone, whatever the placement.
 
@@ -162,7 +168,7 @@ None new. The placement uses the picture, the nail layout with its contour and e
 - A singular point outside the layout is dropped, never moved onto the contour of the layout.
 - Nails are added along the outline of the shape to reach the requested count when singular points are fewer, for Solid shapes and Photographs (FR-007a); this replaces the rule of spec 005 that no nail is added.
 - The picture is used as placed in the composition of the job (spec 007), as the other picture-based placements do.
-- The label was renamed to "Along the singular points of the image" (owner decision 4B). The automation id `nails.placement-edges-radio` does not change.
+- The label was renamed to "Along the singular points of the image" (owner decision 4B), then to "Along the contour of the shape" (owner decision, 2026-12-01). The automation id `nails.placement-edges-radio` does not change.
 - The black-and-white threshold control (integer 0 to 255, editable) must exist in every UI, with the same texts and behaviour (parity); only the WinUI 3 page exists today. Its default is the automatic threshold of the picture (computed by the core); the UI does not compute it. Today no other UI has a Compute nails page; the parity rule applies to the threshold control when such a page exists.
 - For the singular-point placement, this spec replaces spec 005 User Story 3, FR-009 and SC-007. For all placements, it replaces the zone rules of spec 005 (FR-011 on the mesh being inside the support only, FR-012 on "Interior", FR-017 on saved target zones, the "at least one zone" rule of its Edge Cases) and ADR 0028, point 1. The requirements document, §3.4 item 1, follows the same change when this spec is implemented.
 - The zone table of FR-012 is confirmed by the owner (2026-11-28) for the mesh and density rows; the other rows are deduced from the placement types.

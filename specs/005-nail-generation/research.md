@@ -35,7 +35,7 @@ Each decision below answers one question the spec leaves open or the constitutio
 - **Verification**: the golden digests in `vectors-005.json` are checked on each toolchain of the build matrix (MSVC, MinGW-w64, GCC, Clang on WSL).
 - **Risk with Triangle (R15)**: its circumcentres are ordinary floating-point operations. On the i686 Windows 2000 build, a default x87 FPU can give results that differ from x86-64 (SSE2). Mitigation: compile the i686 build with SSE2 floating point (`-mfpmath=sse -msse2`), and declare that switch as a per-case fallback in `fallbacks.json` (principle III). To be confirmed by the digest comparison of step 5 of the delivery order.
 
-## R5 - Outline placement ("Evenly along the outline")
+## R5 - Outline placement ("Nails evenly spaced around the outline")
 
 - **Decision**: walk the closed polygon by arc length; nail `k` sits at arc length `(k + 0.5) L / n` from the first vertex (mid-step offset, so no nail sits on the seam). Positions are linear interpolations on the segment. On a circle polygon this gives equal angular spacing.
 - **Allocation between zones**: nails are shared between the selected contours (outer, each exclusion zone) in proportion to their length, with largest-remainder rounding, ties by contour index.
