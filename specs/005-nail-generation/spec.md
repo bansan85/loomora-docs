@@ -48,13 +48,13 @@ The person places a set number of nails evenly along the outline of a support, f
 
 **Why this priority**: It is the simplest placement, needs no image, and gives a usable nail layout on its own.
 
-**Independent Test**: On a circular support with no exclusion zone, choose "Evenly along the outline", 200 nails, then Generate nails. Check the new layout holds 200 nails spaced equally on the circle.
+**Independent Test**: On a circular support with no exclusion zone, choose "Nails evenly spaced around the outline", 200 nails, then Generate nails. Check the new layout holds 200 nails spaced equally on the circle.
 
 **Acceptance Scenarios**:
 
-1. **Given** a circular support with no exclusion zone and a nail layout with a minimum distance of 5 mm, **When** the person generates 200 nails with "Evenly along the outline", **Then** a new nail layout of the same frame holds 200 nails, each one two-hundredth of the outline length after the previous one, within 0.1 %, each with the diameter of the layout.
-2. **Given** a rectangular support, **When** the person generates nails with "Evenly along the outline", **Then** the nails are spaced equally along the outline, following its sides and corners.
-3. **Given** a support with one exclusion zone and "Inner edges (exclusion zones)" checked, **When** the person generates nails with "Evenly along the outline", **Then** nails are placed on the outer contour and on the contour of the exclusion zone, and none lies inside the zone.
+1. **Given** a circular support with no exclusion zone and a nail layout with a minimum distance of 5 mm, **When** the person generates 200 nails with "Nails evenly spaced around the outline", **Then** a new nail layout of the same frame holds 200 nails, each one two-hundredth of the outline length after the previous one, within 0.1 %, each with the diameter of the layout.
+2. **Given** a rectangular support, **When** the person generates nails with "Nails evenly spaced around the outline", **Then** the nails are spaced equally along the outline, following its sides and corners.
+3. **Given** a support with one exclusion zone and "Inner edges (exclusion zones)" checked, **When** the person generates nails with "Nails evenly spaced around the outline", **Then** nails are placed on the outer contour and on the contour of the exclusion zone, and none lies inside the zone.
 
 ---
 
@@ -64,7 +64,7 @@ The person places nails inside the support so that dark or detailed areas of the
 
 **Why this priority**: It is the method that turns a picture into a string-art image, and the first image-based placement the person needs.
 
-**Independent Test**: With a picture whose left half is black and right half is white, generate 300 nails with "Denser where the image is darker", Density 100 %, Interior checked. Count the nails in each half.
+**Independent Test**: With a picture whose left half is black and right half is white, generate 300 nails with "Nails denser where the picture is dark", Density 100 %, Interior checked. Count the nails in each half.
 
 **Acceptance Scenarios**:
 
@@ -129,12 +129,12 @@ The person places nails on a structured mesh inside the support, with a grid spa
 - **FR-002**: Before any computation, the application MUST check the inputs and refuse invalid ones with a message naming the field: the number of nails is a whole number from 5 to 100,000; the minimum distance of the layout is greater than zero; the low threshold is not above the high threshold, for both edge detectors; both thresholds are from 0 to 255; the density is from 0 to 100 %; the grid spacing is from 1 to 100 mm; an image-based placement has a picture; the computed-nail name is not empty and is unique among the nail layouts of the frame.
 - **FR-003**: The result MUST be a **new nail layout** of the frame of the chosen layout, named with the value of "Computed nails". The existing nail layouts MUST NOT be modified.
 - **FR-004**: Each computed nail MUST have a position in millimetres within the frame of the support, the diameter of the new layout, and a kind: `boundary` for a nail on the outer contour, `exclusion_boundary` for a nail on the contour of an exclusion zone, `interior` for a nail inside the support.
-- **FR-005**: "Evenly along the outline" MUST place nails at equal spacing along the outline of the support, following every side and corner of a rectangle and of any other shape. The exact criterion is the one of SC-001.
+- **FR-005**: "Nails evenly spaced around the outline" MUST place nails at equal spacing along the outline of the support, following every side and corner of a rectangle and of any other shape. The exact criterion is the one of SC-001.
 - **FR-006**: No two computed nails MUST be closer than the minimum distance of the layout (centre to centre, in millimetres).
 - **FR-007**: No computed nail MUST lie inside an exclusion zone. A nail on the contour of an exclusion zone is allowed only when "Inner edges (exclusion zones)" is checked.
 - **FR-008**: The application MUST place no more nails than requested. When the nails requested do not fit, it places as many as fit and reports the number placed.
 - **FR-009**: "Along the strong edges of the image" MUST detect the edges of the picture as adjusted in the project, with the chosen detector (Canny with its two thresholds, or Sobel), and MUST place the nails on the outline, more of them where the strong edges reach the outline.
-- **FR-010**: "Denser where the image is darker" MUST spread the nails with the chosen density method (Blue noise, Voronoi halftoning or Poisson disk sampling), so that the local density follows the darkness of the picture. Density 0 % means no dependence on the picture; 100 % means the strongest dependence (measured by SC-006).
+- **FR-010**: "Nails denser where the picture is dark" MUST spread the nails with the chosen density method (Blue noise, Voronoi halftoning or Poisson disk sampling), so that the local density follows the darkness of the picture. Density 0 % means no dependence on the picture; 100 % means the strongest dependence (measured by SC-006).
 - **FR-011**: "In a structured inner mesh" MUST place the nails inside the support and outside exclusion zones, with the chosen structure and the grid spacing in millimetres:
   - **Adaptive grid**: the nails are the nodes of a square grid of that spacing, refined where the picture has detail.
   - **Delaunay triangulation**: the nails are the vertices of a Delaunay triangulation of the support, refined so that the triangles follow the density of the picture: they are smaller where the picture is darker, so the dark areas receive more nails. No two nails are closer than the grid spacing: a candidate vertex closer than the grid spacing to a nail already kept is dropped and counted with reason `min_distance`. The check is made against the kept nails, not against the edges of the triangulation. The nails are also kept at least the minimum distance of the layout apart, with the same reason. The triangulation is an intermediate of the computation: it is never stored or exported.
@@ -158,7 +158,7 @@ The person places nails on a structured mesh inside the support, with a grid spa
 
 ### Measurable Outcomes
 
-- **SC-001**: On a circular support with no exclusion zone, 200 nails placed "Evenly along the outline" are each one two-hundredth of the outline length after the previous one, within 0.1 %.
+- **SC-001**: On a circular support with no exclusion zone, 200 nails placed "Nails evenly spaced around the outline" are each one two-hundredth of the outline length after the previous one, within 0.1 %.
 - **SC-002**: Across the acceptance test set of all placements, 0 pairs of nails are closer than the layout's minimum distance and 0 nails lie inside an exclusion zone.
 - **SC-003**: Generating twice with the same picture, settings and seed gives the same nail coordinates in 100 % of the test runs.
 - **SC-004**: 200 nails on a 1,000 × 1,000 pixel picture are generated in 5 seconds or less on the reference test bench of the requirements (Windows 11 x64, §15.1.2).
