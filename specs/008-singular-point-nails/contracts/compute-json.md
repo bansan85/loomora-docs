@@ -23,4 +23,4 @@ Changes to the `compute_nails` member of a job in the `.loomora` project file. T
 ## Placement names
 
 - `edge` keeps its name in the file: the stored placement name does not change. An older file of this placement may omit `edge.black_white_threshold`; the Otsu default is then used (see Reading).
-- The UI label is "Along the singular points of the image" (owner decision 4B; spec Assumptions); the stored name does not change.
+- The UI label is "Along the contour of the shape" (owner decision 2026-12-01, formerly "Along the singular points of the image", owner decision 4B; spec Assumptions); the stored name does not change.
