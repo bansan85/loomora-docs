@@ -161,12 +161,12 @@ When the person adds a support, the shape selected by default is a rectangle, no
 - **FR-008**: When a layout is chosen, its position on the support MUST default to the centre of the support (x = 0.0 mm, y = 0.0 mm).
 - **FR-009**: The position MUST be editable in millimetres as x (horizontal) and y (vertical), with 0.1 mm precision, through input fields.
 - **FR-010**: The position MUST be changeable by dragging the layout in the large preview with the mouse. The input fields and the preview MUST always show the same value.
-- **FR-011**: A position that would place any nail of the layout outside the support MUST be refused, with the reason shown. The layout keeps its last valid position.
+- **FR-011**: A position that would place the centre of any nail of the layout outside the support MUST be refused, with the reason shown. The centre may lie on the edge; the disc of a nail may cross it, so a layout of the size of its support is accepted at zero offset. The layout keeps its last valid position.
 - **FR-012**: Each position value MUST be a finite number; any other value is refused and the previous value is kept.
 
 **Image edit and adjustments**
 
-- **FR-013**: The image MUST be editable in the Composition tab with the same controls and behaviour as the Compute path edit window: rotation by quarter turns and by slider, mirror horizontal and vertical, zoom, move, free or square crop, circular or rectangular fit, and centring (on the subject, on the frame, or manual).
+- **FR-013**: The image MUST be editable in the Composition tab with the same controls and behaviour as the Compute path edit window: rotation by quarter turns and by slider, mirror horizontal and vertical, zoom, move, free or square crop, circular or rectangular fit, and centring (on the subject, on the frame, or manual). The size of the picture (the Size slider) goes from 5 % to 2000 %, on a logarithmic scale: the handle moves by equal ratios, the thumb tooltip and the automation value give the percent, and the wheel and the + and - keys change the size by a ratio of 1.05 per step.
 - **FR-014**: The image adjustments (brightness, contrast, gamma, blur, threshold, grayscale, invert) MUST be editable in the Composition tab, and belong to the composition (§4.2 of the requirements).
 - **FR-015**: Every geometry change and adjustment MUST be possible by input and by mouse in the large preview (dragging the picture, dragging the crop frame and its corners).
 - **FR-016**: The imported image MUST NOT change through any edit in the tab (§4.1 and §4.2).
@@ -208,7 +208,7 @@ When the person adds a support, the shape selected by default is a rectangle, no
 
 **Presentation and interaction**
 
-- **FR-037**: The large preview MUST draw the support at its real dimensions (mm), with millimetre rulers on its top and left edges. Its backdrop is the support's own colour when it has one, and a neutral board colour otherwise.
+- **FR-037**: The large preview MUST draw the support at its real dimensions (mm), with millimetre rulers on its top and left edges and the outline of the support. It draws no coloured board under the picture: the stage surface is the backdrop, and the picture is drawn over it. A board that keeps the size of the support would stay visible when the picture is zoomed out, and would hide nothing.
 - **FR-038**: Every drag MUST have a keyboard equivalent: arrow keys move the layout by 0.1 mm and Shift + arrow by 1 mm; the picture and the crop frame can be nudged the same way. The preview is reachable with Tab, in the order of the steps.
 - **FR-039**: The controls MUST follow the order of the choices (support, nail layout, position, image, adjustments, save). Each step is numbered, because the order is a real sequence. A later step is not offered before the one it needs.
 - **FR-040**: The layout MUST adapt to the window width: the preview and the controls side by side from 1040 px; stacked below it, in two columns from 720 px and in one column below 720 px. The preview never shrinks below 480 px, and no horizontal scrolling appears.
@@ -227,7 +227,7 @@ When the person adds a support, the shape selected by default is a rectangle, no
 
 **Subject and audience**: a string-art workshop. The person pins nails into a physical board and winds thread between them. The screen must read as that board, not as a chart. Primary job: place the nails and the picture on the board so the result is right before it is cut or drilled.
 
-**Concept**: the stage is the board. The preview is drawn at the real scale of the support, on the support's colour, with millimetre rulers on its edges. Nails are drawn as pins with a small shadow; the layout is a dashed outline; the picture sits under a crop frame whose surround is dimmed. This is the one memorable element. Everything around it stays quiet.
+**Concept**: the stage is the board. The preview is drawn at the real scale of the support, with millimetre rulers on its edges. Nails are drawn as pins with a small shadow; the layout is a dashed outline; the picture is drawn in full, under the support and its nails, with no dimmed surround and no crop window (the crop is the whole picture). This is the one memorable element. Everything around it stays quiet.
 
 **Colour** (the shell already follows the Windows light or dark theme):
 
@@ -239,10 +239,9 @@ When the person adds a support, the shape selected by default is a rectangle, no
 | ink-muted | #6B6862 | #A7A49D | units, hints |
 | nail | #8A8F98, highlight #C9CDD3 | same | pins |
 | handle | system accent colour | same | drag handles, focus ring |
-| dim | 45 % of #141311 | 50 % of #000000 | outside the crop frame |
 | error | system critical colour | same | refusals |
 
-The board colour is the support's own colour; the neutral default is #D9D4C7. The accent is the Windows accent, not a brand colour, so handles match the user's system setting.
+The stage draws no board colour (FR-037): the stage surface is the backdrop. The accent is the Windows accent, not a brand colour, so handles match the user's system setting.
 
 **Type**: Segoe UI Variable, the Windows system face. A native UI keeps the system face on purpose; the character comes from the board, not the chrome. Scale: page title 28 semibold; section title 20 semibold; body 14 regular; caption 12 regular for units and rulers. Numbers in the x and y fields and on the rulers use tabular figures. No all-caps labels, no eyebrow above a heading, no spaced dashes in labels.
 
@@ -268,10 +267,10 @@ The board colour is the support's own colour; the neutral default is #D9D4C7. Th
 +--------------------------------------------------------------+
 ```
 
-The stage takes the larger share of the width; the rail is fixed at about 320 px. Below 1040 px the rail moves under the stage (FR-040). Alignment: text in the rail is left-aligned; the board is centred in its area; the rulers align to the board edges.
+The stage takes the larger share of the width; the rail is fixed at about 320 px. Below 1040 px the rail moves under the stage (FR-040). Alignment: text in the rail is left-aligned; the support is centred in its area; the rulers align to the support edges.
 
 **Principles**:
-1. The board is the interface: scale, units and colour come from the support.
+1. The support is the interface: scale and units come from the support.
 2. The order is the navigation: the steps follow the choices, and a later step waits for the one it needs.
 3. A drag and a typed value are the same action: they always show the same value (FR-010).
 4. Quiet chrome, one bold element: no gradients, no panel shadows, no decorative icons.
