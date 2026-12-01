@@ -17,8 +17,8 @@ LOOMORA_API int32_t loomora_composition_fit_check(
     char *message, size_t message_cap);
 ```
 
-- Returns `0` when every nail of the layout, shifted by the offset, lies inside the support outline (centre and radius; the tolerance of the format's nails-within-frame rule).
-- Returns `LOOMORA_ERR_INVALID_ITEM` when a nail would leave the support. `field` is `offset`; `message` is `"offset: nail <id> would leave the support"`, NUL-terminated and truncated to the cap.
+- Returns `0` when every nail of the layout, shifted by the offset, has its centre inside the support outline, or at most the tolerance of the format's nails-within-frame rule beyond its edge. The disc of a nail may cross the edge (revised 2026-12-01, research D6).
+- Returns `LOOMORA_ERR_INVALID_ITEM` when a nail would leave the support. `field` is `offset`; `message` is `"offset: nail <id> would leave the support."` (with the final period), NUL-terminated and truncated to the cap.
 - `LOOMORA_ERR_INVALID_ITEM` as well when `frame` or `layout` does not exist or does not belong to each other, with field `layout` or `frame`.
 - `LOOMORA_ERR_INVALID` for a NULL `e`, or non-finite offsets.
 - Does not change `e`. Callable on the UI thread for at most 2,000 nails (D6).
