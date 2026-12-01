@@ -29,6 +29,8 @@ ADR 0025 froze the schema of `x-loomora/jobs.json` and left a known gap in its d
 
 Decision (owner, 2026-11-24): option A. `compute_path.mode` is `photo` or `vector` (the drawing mode of spec 006); `compute_path.algorithm` is `greedy`, `least_squares` or `metaheuristic`. The code and the tests follow this decision.
 
+> **Amended by ADR 0037 (2026-12-01).** `compute_path.mode` is no longer chosen on the Compute path page: it is `vector` when the picture of the composition is solid shapes, `photo` otherwise. The decision above is kept as it was recorded on 2026-11-24.
+
 ### 2. Pruning of dangling ids happens at validation, not at save
 
 > **Amended by ADR 0035 (2026-11-27).** Compositions are an exception to this pruning. A composition whose support, layout or image does not exist is kept, with the warning `jobs.composition_incomplete` naming the missing item; its incomplete state is derived, never stored (ADR 0035, decision 3). A `compute_nails` or `compute_path` that names an incomplete composition is kept as it is: its ids are not pruned and the object is not dropped. A `composition` member that names no composition of the project is removed, with a warning `jobs.pruned`, and the object stays. The text below is kept as it was.
