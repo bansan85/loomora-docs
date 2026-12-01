@@ -19,7 +19,7 @@ Step 4 covers image choice, geometry and adjustments; the numbering follows the 
 ## Stage (large preview)
 
 - Automation id `composition.stage`. Focusable (Tab order follows the rail, FR-038).
-- Draws, in this order: rulers in mm, support outline, nails (pins), layout outline (dashed), picture under the crop frame, dim outside the crop. No board under the picture (FR-037).
+- Draws, in this order: picture (whole, at the Size, no dim and no crop window), rulers in mm, support outline, nails (pins), layout outline (dashed), picture outline and its handles. No board under the picture (FR-037).
 - Pointer: drag the layout (drag starts only on a nail or on the layout outline); drag the picture inside the crop; drag the crop edges and corners; wheel zooms by a ratio of 1.05 per notch (logarithmic, FR-013).
 - Keyboard: arrows move the focused element by 0.1 mm (layout) or 1 px of the picture; Shift + arrow by 1 mm or 10 px. `+` and `-` zoom by the same ratio of 1.05. Escape cancels a drag in progress.
 - Hover shows the nail number and the position of the pointer in mm.
