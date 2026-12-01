@@ -29,7 +29,7 @@ ADR 0025 froze the schema of `x-loomora/jobs.json` and left a known gap in its d
 
 Decision (owner, 2026-11-24): option A. `compute_path.mode` is `photo` or `vector` (the drawing mode of spec 006); `compute_path.algorithm` is `greedy`, `least_squares` or `metaheuristic`. The code and the tests follow this decision.
 
-> **Amended by ADR 0037 (2026-12-01).** `compute_path.mode` is no longer chosen on the Compute path page: it is `vector` when the picture of the composition is solid shapes, `photo` otherwise. The decision above is kept as it was recorded on 2026-11-24.
+> **Amended by ADR 0037 (2026-12-01).** `compute_path.mode` is no longer chosen on the Compute path page: it is `vector` when the picture of the composition is solid shapes and the vector mode is delivered, `photo` otherwise. The decision above is kept as it was recorded on 2026-11-24.
 
 ### 2. Pruning of dangling ids happens at validation, not at save
 
