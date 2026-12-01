@@ -227,7 +227,7 @@ When the person adds a support, the shape selected by default is a rectangle, no
 
 **Subject and audience**: a string-art workshop. The person pins nails into a physical board and winds thread between them. The screen must read as that board, not as a chart. Primary job: place the nails and the picture on the board so the result is right before it is cut or drilled.
 
-**Concept**: the stage is the board. The preview is drawn at the real scale of the support, with millimetre rulers on its edges. Nails are drawn as pins with a small shadow; the layout is a dashed outline; the picture sits under a crop frame whose surround is dimmed. This is the one memorable element. Everything around it stays quiet.
+**Concept**: the stage is the board. The preview is drawn at the real scale of the support, with millimetre rulers on its edges. Nails are drawn as pins with a small shadow; the layout is a dashed outline; the picture is drawn in full, under the support and its nails, with no dimmed surround and no crop window (the crop is the whole picture). This is the one memorable element. Everything around it stays quiet.
 
 **Colour** (the shell already follows the Windows light or dark theme):
 
@@ -239,7 +239,6 @@ When the person adds a support, the shape selected by default is a rectangle, no
 | ink-muted | #6B6862 | #A7A49D | units, hints |
 | nail | #8A8F98, highlight #C9CDD3 | same | pins |
 | handle | system accent colour | same | drag handles, focus ring |
-| dim | 45 % of #141311 | 50 % of #000000 | outside the crop frame |
 | error | system critical colour | same | refusals |
 
 The stage draws no board colour (FR-037): the stage surface is the backdrop. The accent is the Windows accent, not a brand colour, so handles match the user's system setting.
