@@ -109,6 +109,8 @@ A JSON object, read by the UI to write the text of FR-015. The backend writes it
 
 `effective_spacing_mm` is present for `mesh` only. `placed_per_zone` lists only the zones that were selected for the run: an unselected zone is absent (not 0), and each listed zone gives the nails placed in it.
 
+`dropped_constraint_sides` is present for a `mesh` run with `contours` only (ADR 0033, point 6): the number of sides of the solid shape's outline that were left out of the triangulation, because they touch another side or come within 1 µm of it. It is 0 for the adaptive grid.
+
 ## 5. Layout created (editor write)
 
 One call, when the computation has finished and the person has not stopped it (FR-014):
