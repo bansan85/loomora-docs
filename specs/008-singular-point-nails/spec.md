@@ -12,6 +12,12 @@
 
 ## Clarifications
 
+### Session 2026-12-01
+
+- Q: Are the four placements one list? → A: Yes: one list under Placement, with no sub-heading. The headings "On the contours" and "Inside" are removed: a singular point may lie on the contour or inside the layout, and the structured mesh keeps the contour nodes (FR-012) (owner decision, 2026-12-01).
+- Q: Does "Along the contour of the shape" change where the nails go? → A: No. The placement is unchanged: its nails lie on the contour of the shape, on its singular points first and the rest spread along the contour (FR-007a). They are not necessarily on the singular points (owner, 2026-12-01).
+- Q: What do the icons show? → A: A square support is the frame of each icon, the same black circle (the shape of the picture) is inside it, and the nails are at the place of their placement: evenly along the frame (outline), evenly along the circle (contour of the shape), denser inside the circle (density), in a regular grid across the support (mesh). The nails take the accent colour of the theme; the support is white and the shape black in both themes. The circle is the shape of the icon (proposed 2026-12-01).
+
 ### Session 2026-11-29
 
 - Q: Is a shape cut by the picture border filled? → A: Yes; the picture border is the continuation of the shape, so the outline is closed along the border (owner decision, 2026-11-29).
