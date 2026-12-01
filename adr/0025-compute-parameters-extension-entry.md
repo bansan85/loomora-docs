@@ -6,6 +6,8 @@
 
 > **Amended by ADR 0026 (2026-11-24).** The members `algorithm`, `max_length_m`, `error_threshold_pct` and `start_nail` are added to `compute_path` and `nail_count` is no longer stored; pruning of dangling ids is done by the validation, not by the save; the ranges of `gamma`, `blur` and `line_count` are the practical maxima; the keys of `layouts` and `images` have no leading zero. The text below is kept as it was.
 
+> **Amended by ADR 0037 (2026-12-01).** `compute_path.mode` follows the picture of the composition: `vector` for solid shapes once the vector mode is delivered, `photo` until then. The Compute path page has no picture type control; the picture type stays on the Images page.
+
 ## Context
 
 Spec 004 makes the WinUI 3 interface functional. Its Compute nails and Compute path pages, and the per-image adjustments, must keep their parameters even when no result exists (FR-022, FR-034). The format keeps `settings.json` only per result, and only in the full profile, so it cannot hold those parameters.
