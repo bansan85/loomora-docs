@@ -36,8 +36,9 @@ Each decision lists what was chosen, why, and what was rejected. No open clarifi
 
 ## D6. Containment check and drag cost
 
-- **Decision**: a new backend function `loomora_composition_fit_check` decides whether every nail of the layout, shifted by the offset, lies inside the support outline (centre of the nail and its radius, with the same tolerance as the format's nails-within-frame rule). The Composition tab calls it on each pointer move while the layout has at most 20,000 nails, and on release above that. The threshold is the one measured below.
+- **Decision**: a new backend function `loomora_composition_fit_check` decides whether every nail of the layout, shifted by the offset, lies inside the support outline: the centre of the nail is inside the outline, or at most the tolerance of the format's nails-within-frame rule beyond its edge. The Composition tab calls it on each pointer move while the layout has at most 20,000 nails, and on release above that. The threshold is the one measured below.
 - **Why**: FR-010 and FR-011 need the refusal during the move; the rule stays in the backend.
+- **Revised 2026-12-01**: the first version also required the disc of each nail (its radius) inside the support. A layout of the size of its support, whose nails touch the edges, was then refused at zero offset, although the format accepts that layout on its own frame, where only the centre is tested. The rule is now the centre test of the format, so a layout that is valid on its frame is valid at zero offset. The disc of a nail may cross the edge.
 - **Rejected**: a point-in-polygon test in C# (a second rule); checking only on release (the refusal would appear too late for the move).
 - **Measurement (T029, quickstart step 6)**: one call of `loomora_composition_fit_check` on a 200 mm square support, a layout of 1 mm nails on a grid inside the support (every call scans the whole layout and returns 0), Release build of the backend (clang, -O3), Windows 11 host. Median over the calls of each run, two runs:
 
