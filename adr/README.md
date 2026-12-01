@@ -80,3 +80,4 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0034 | deterministic nail placement: integer micrometres, own generator, no transcendental function (accepted) |
 | 0035 | compositions in `compute.json`: stored fit and centring (amends 0025), kept when incomplete (exception to 0026), result snapshot, `loomora_composition_fit_check`; `LOOMORA_ABI_VERSION` stays 1 (accepted) |
 | 0036 | singular-point nails: the `targets` member removed (point 1 of 0028, fixed zones per placement), `edge.black_white_threshold` added (accepted) |
+| 0037 | amendment of 0026: `compute_path.mode` follows the picture of the composition (`vector` for solid shapes once delivered, `photo` until then), no picture type control on the Compute path page (accepted) |
