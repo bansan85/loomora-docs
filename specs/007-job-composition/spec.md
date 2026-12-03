@@ -211,7 +211,7 @@ When the person adds a support, the shape selected by default is a rectangle, no
 - **FR-037**: The large preview MUST draw the support at its real dimensions (mm), with millimetre rulers on its top and left edges and the outline of the support. It draws no coloured board under the picture: the stage surface is the backdrop, and the picture is drawn over it. A board that keeps the size of the support would stay visible when the picture is zoomed out, and would hide nothing.
 - **FR-038**: Every drag MUST have a keyboard equivalent: arrow keys move the layout by 0.1 mm and Shift + arrow by 1 mm; the picture and the crop frame can be nudged the same way. The preview is reachable with Tab, in the order of the steps.
 - **FR-039**: The controls MUST follow the order of the choices (support, nail layout, position, image, adjustments, save). Each step is numbered, because the order is a real sequence. A later step is not offered before the one it needs.
-- **FR-040**: The layout MUST adapt to the window width: the preview and the controls side by side from 1040 px; stacked below it, in two columns from 720 px and in one column below 720 px. The preview never shrinks below 480 px, and no horizontal scrolling appears.
+- **FR-040**: The layout MUST adapt to the width of the page (the window less the navigation pane): the preview and the controls side by side from 960 px; stacked below it, in two columns from 720 px and in one column below 720 px. The preview never shrinks below 480 px, and no horizontal scrolling appears.
 - **FR-041**: The only animated moment is the move of the layout to the centre when a nail layout is chosen. It is skipped when Windows animation effects are off. Direct manipulation (drag, nudge) is never eased.
 - **FR-042**: A refusal or an empty state MUST say what happened and what to do next, in the interface's voice, and name the concerned item (the nail number, the field, the page). Messages do not apologise.
 
@@ -245,7 +245,7 @@ The stage draws no board colour (FR-037): the stage surface is the backdrop. The
 
 **Type**: Segoe UI Variable, the Windows system face. A native UI keeps the system face on purpose; the character comes from the board, not the chrome. Scale: page title 28 semibold; section title 20 semibold; body 14 regular; caption 12 regular for units and rulers. Numbers in the x and y fields and on the rulers use tabular figures. No all-caps labels, no eyebrow above a heading, no spaced dashes in labels.
 
-**Layout, wide window (1040 px and more)**:
+**Layout, wide page (960 px and more)**:
 
 ```
 +--------------------------------------------------------------+
@@ -267,7 +267,7 @@ The stage draws no board colour (FR-037): the stage surface is the backdrop. The
 +--------------------------------------------------------------+
 ```
 
-The stage takes the larger share of the width; the rail is fixed at about 320 px. Below 1040 px the rail moves under the stage (FR-040). Alignment: text in the rail is left-aligned; the support is centred in its area; the rulers align to the support edges.
+The stage takes the larger share of the width; the rail is fixed at about 320 px. Below 960 px of page width the rail moves under the stage (FR-040). Alignment: text in the rail is left-aligned; the support is centred in its area; the rulers align to the support edges.
 
 **Principles**:
 1. The support is the interface: scale and units come from the support.
