@@ -47,11 +47,20 @@
             "maximum": 100
           },
           "offset_mm": {
-            "type": "array",
-            "minItems": 2,
-            "maxItems": 2,
-            "items": {
-              "type": "number"
+            "description": "Position of the centre of the layout in the support frame, in millimetres (ADR 0038). The support centre is (0, 0). Absent: {x: 0, y: 0}.",
+            "type": "object",
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
             }
           }
         }
