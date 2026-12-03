@@ -21,7 +21,7 @@ This record gives that model and the changes of `compute_path` that follow from 
 
    `T` is clamped to the range `[1/255, 1]`.
 3. **Layer count.** The number of layers of a pixel is `k = ln(T) / ln(1 - a)`. In this calculation the transparency `a` is clamped to at most 0.999.
-4. **Residual and error.** The residual of the path algorithm is the layer count: each string consumes one layer on each pixel it crosses. The error reported is the transmittance error, the difference between the transmittance reached on a pixel and its target `T`.
+4. **Residual and error.** The residual of the path algorithm is the layer count: each string consumes one layer on each pixel it crosses. The error reported is the transmittance error, in percent: `error (%) = 100 x (mean over the masked pixels of |T_reached - T_target|)`, with `T = (1 - a)^layers`. The error is between 0 and 100 %, and it is 100 % when every pixel is fully wrong.
 5. **Arithmetic.** The logarithms are computed with integer fixed-point arithmetic and tables. No floating-point transcendental function is used, so that the results are identical on all platforms, as the exact vectors require.
 6. **Support colour.** The support colour is the paper: the canvas starts in the support colour, and the result is the paper seen through the layers.
 7. **String diameter.** The string diameter of each step is the diameter of its spool. `compute_path.string_diameter_mm` is no longer required. A file that still has it is accepted and ignored.
@@ -34,6 +34,8 @@ This record gives that model and the changes of `compute_path` that follow from 
 - **No version bump, no migration.** As in ADR 0029, the format stays `major 1, minor 0`. A file with `string_diameter_mm` or `contrast` in `compute_path` stays valid and the two members are ignored; a file without them is valid too, as they are no longer required.
 - The official schema `specs/002-loomora-file-format/contracts/schemas/compute.schema.json` no longer lists `string_diameter_mm` and `contrast` as required members of `compute_path`, and each of them carries a description saying it is accepted and ignored since this record. The schema edit is its own commit on the branch.
 - Point to note for the stage: the transparency of the strings on the stage is drawn element by element, each string being one drawn element with its own transparency.
+- **Error and threshold.** The error is `error (%) = 100 x (mean over the masked pixels of |T_reached - T_target|)`, with `T = (1 - a)^layers`; it is between 0 and 100 %, and 100 % when every pixel is fully wrong. The threshold values of the path job (`compute_path.error_threshold_pct`) keep their meaning on this scale; their defaults are reviewed later.
+- **Arithmetic.** The layer counts and the error use fixed-point integer arithmetic, with no floating-point transcendental function, so the results are identical on every platform.
 - The implementation (the core, the Compute path page and the tests) is not in this record. Its tests are written first, as the project rule requires.
 
 ## Open point
