@@ -46,12 +46,14 @@ The names are those of `compute.json` `compute_path` (contract `project-format.m
 | `line_count` | integer | 3000 | 1 to 100,000 |
 | `max_length_m` | number | 300 | greater than 0 and at most 100,000; the length cap of the run is `min(max_length_m × 1000, available_length_mm of the spool)` mm when the spool has `available_length_mm`; reaching the cap stops the run with `length_limit` (spec, Assumptions) |
 | `error_threshold_pct` | number | 1 | 0 to 100 |
-| `transparency` | number | spool opacity | greater than 0 and at most 1 |
+| `transparency` | number | spool opacity | from 0.001 to 1 |
 | `string_diameter_mm` | number | spool `diameter_mm` | greater than 0 and at most 100 (`compute.schema.json`) |
 | `contrast` | number | 0 | -100 to 100 (ADR 0025); the multiplier is `1 + value / 100` (research D2, decided 2026-11-25) |
 | `resolution` | `standard`, `high_quality`, `low_memory` | `standard` | 1, 2 and 0.5 pixels per string; the level used can be lower (D9) |
 | `engine` | `auto`, `cpu`, `gpu` | `auto` | `gpu` refused: field `engine` |
 | `strategy` | `sequential` | `sequential` | `interleaved` refused: field `strategy` |
+
+The range of `transparency` changed by ADR 0039: from 0.001 to 1 (inclusive), instead of greater than 0 and at most 1 (ADR 0025).
 
 The darkness rule of a dark or light support is derived from `frame.background` (research D2); it is not a request member.
 
