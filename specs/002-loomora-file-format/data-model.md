@@ -83,7 +83,7 @@ Application data (progress, bookmarks) is **not** part of the model; it refers t
 
 ### Spool
 
-Stored together in `spools.json` as a list. `{id, name, color, opacity, diameter_mm, available_length_mm?, material?, domain?}`; `color` `#rrggbb`; `opacity` in (0, 1]; `diameter_mm > 0`; `domain` `exterior`, `interior` or `both` (default `exterior`).
+Stored together in `spools.json` as a list. `{id, name, color, opacity, diameter_mm, available_length_mm?, material?, domain?}`; `color` `#rrggbb`; `opacity` from 0.001 to 1 inclusive (ADR 0039); `diameter_mm > 0`; `domain` `exterior`, `interior` or `both` (default `exterior`).
 
 ### Result
 

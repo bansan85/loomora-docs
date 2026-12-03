@@ -64,7 +64,7 @@ One small file per (project id, result id), named from both identifiers, in `<ap
 | Shape parameters in range; resolved polyline closed and finite | shape module | field and range |
 | Nail inside the frame (tolerance), identifier unique in its layout, finite coordinates | nails module and editor | nail id and reason |
 | Nail table row valid (columns, numbers, units) | nail import | line number and reason; nothing imported on any error |
-| Spool values (opacity 0..1, diameter > 0, colour valid) | editor | field |
+| Spool values (opacity from 0.001 to 1, ADR 0039; diameter > 0; colour valid) | editor | field |
 | Image bytes readable, thumbnail within 256 px and 64 KiB | editor | message |
 | Dependents of a change listed before it is made | `loomora_editor_dependents` | list, then confirmation |
 | 3D frame, its layouts and results | editor | kept unchanged; shown read-only "3D, planned" |
