@@ -33,7 +33,8 @@
           },
           "opacity": {
             "type": "number",
-            "exclusiveMinimum": 0,
+            "description": "from 0.001 to 1, ADR 0039",
+            "minimum": 0.001,
             "maximum": 1
           },
           "diameter_mm": {
