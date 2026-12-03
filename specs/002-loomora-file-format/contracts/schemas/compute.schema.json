@@ -674,7 +674,8 @@
         },
         "transparency": {
           "type": "number",
-          "exclusiveMinimum": 0,
+          "description": "Transparency from 0.001 to 1, ADR 0039.",
+          "minimum": 0.001,
           "maximum": 1
         },
         "string_diameter_mm": {
