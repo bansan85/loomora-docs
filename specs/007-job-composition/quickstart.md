@@ -54,7 +54,7 @@ Run in order. Each step states the expected outcome. Backend tests are written a
 | M11 | Compute nails with the composition | Generated nails all lie inside the support at the offset; the image, support and layout selectors are gone. |
 | M12 | Compute path with the composition | Summary line shows the composition; no Edit image button; the job uses the composition values. |
 | M13 | Edit a composition used by a result | Confirmation names the results; nothing deleted before "Delete results". |
-| M14 | Theme and text size | Light and dark themes; contrast 4.5:1 on text; layout stacks below 1040 px and below 720 px. |
+| M14 | Theme and text size | Light and dark themes; contrast 4.5:1 on text; layout stacks below a page width of 960 px (the window less the navigation pane), on Composition and on Compute nails. |
 | M15 | Reduced motion (Windows animation effects off) | No move animation when the layout is chosen. |
 
 ## 6. Drag cost (decides D6)
