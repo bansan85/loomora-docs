@@ -14,7 +14,7 @@ This record gives that model and the changes of `compute_path` that follow from 
 
 ## Decision
 
-1. **Transparency.** A string layer of transparency `a` multiplies the transmittance of each pixel it crosses by `1 - a`. After `k` layers the transmittance of the pixel is `(1 - a)^k`.
+1. **Transparency.** A string layer of transparency `a` multiplies the transmittance of each pixel it crosses by `1 - a`. After `k` layers the transmittance of the pixel is `(1 - a)^k`. The transparency `a` is from 0.001 to 1 (inclusive): a value outside this range is refused by the request and by the job check, with the message "must be from 0.001 to 1".
 2. **Target transmittance.** The target transmittance `T` of a pixel comes from its adjusted luma `L`, from 0 to 255, the adjustments of the composition being applied first:
    - photographs: `T = L / 255` (linear);
    - solid shapes: `T = 1` when `L >= 250`, else `T = L / 255`.
@@ -32,6 +32,7 @@ This record gives that model and the changes of `compute_path` that follow from 
 ## Consequences
 
 - **No version bump, no migration.** As in ADR 0029, the format stays `major 1, minor 0`. A file with `string_diameter_mm` or `contrast` in `compute_path` stays valid and the two members are ignored; a file without them is valid too, as they are no longer required.
+- **Transparency range.** The transparency of a string layer is from 0.001 to 1 (inclusive), as decision 1 sets. It replaces the range of ADR 0025 (greater than 0, at most 1) for `compute_path.transparency`: a value below 0.001 is refused by the request and by the job check, with the message "must be from 0.001 to 1".
 - The official schema `specs/002-loomora-file-format/contracts/schemas/compute.schema.json` no longer lists `string_diameter_mm` and `contrast` as required members of `compute_path`, and each of them carries a description saying it is accepted and ignored since this record. The schema edit is its own commit on the branch.
 - Point to note for the stage: the transparency of the strings on the stage is drawn element by element, each string being one drawn element with its own transparency.
 - **Error and threshold.** The error is `error (%) = 100 x (mean over the masked pixels of |T_reached - T_target|)`, with `T = (1 - a)^layers`; it is between 0 and 100 %, and 100 % when every pixel is fully wrong. The threshold values of the path job (`compute_path.error_threshold_pct`) keep their meaning on this scale; their defaults are reviewed later.
