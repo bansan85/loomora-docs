@@ -6,15 +6,13 @@ Follows the spec's "Interface direction" (colour tokens, type scale, wide and na
 
 | # | Section | Control | Automation id | Enabled when |
 |---|---|---|---|---|
-| 1 | Support | ComboBox of supports | `composition.support-combo` | always |
-| 2 | Nail layout | ComboBox, layouts of the chosen support | `composition.layout-combo` | a support is chosen |
-| 3 | Position | NumberBox x (mm), NumberBox y (mm), step 0.1 | `composition.x-box`, `composition.y-box` | a layout is chosen |
-| 4 | Image | ComboBox of images | `composition.image-combo` | a layout is chosen |
-| 4 | Image (geometry) | picture x and y (mm), rotation slider and buttons, mirror, Size slider 5 % to 2000 % (logarithmic, its automation value is the percent), fit, centring | `composition.rotation-slider`, `composition.zoom-slider`, `composition.fit-combo`, `composition.centring-combo` | an image is chosen |
-| 5 | Adjustments | brightness, contrast, gamma, blur, threshold, grayscale, invert | `composition.adjust-*` | an image is chosen |
-| 6 | Save | name box, Save button | `composition.name-box`, `composition.save-button` | complete (FR-018) |
+| 1 | Nail layout | ComboBox of the nail layouts of the project, with the support of the chosen layout shown; NumberBox x (mm), NumberBox y (mm), step 0.1 (the position (x, y) of the layout, FR-008) | `composition.layout-combo`, `composition.x-box`, `composition.y-box` | always |
+| 2 | Image | ComboBox of images | `composition.image-combo` | a nail layout is chosen |
+| 2 | Image (geometry) | one row of icon buttons above the rotation slider: rotate left, rotate right (quarter turns), mirror horizontal, mirror vertical; rotation slider; Size slider 5 % to 2000 % (logarithmic, its automation value is the percent); fit; Image x (mm), Image y (mm) | `composition.rotate-left-button`, `composition.rotate-right-button`, `composition.mirror-button`, `composition.mirror-vertical-button`, `composition.rotation-slider`, `composition.zoom-slider`, `composition.fit-combo`, `composition.image-x-box`, `composition.image-y-box` | an image is chosen |
+| 3 | Adjustments | brightness, contrast, gamma, blur, threshold, grayscale, invert | `composition.adjust-*` | an image is chosen |
+| 4 | Save | name box (starts with "Composition"), Save button | `composition.name-box`, `composition.save-button` | complete (FR-018) |
 
-Step 4 covers image choice, geometry and adjustments; the numbering follows the spec: support, layout, position, image, adjustments, save.
+Step 2 covers the image choice and its geometry; the numbering follows FR-039: nail layout with its position, image, adjustments, save. The tab has no support selector (FR-005).
 
 ## Stage (large preview)
 
@@ -28,8 +26,7 @@ Step 4 covers image choice, geometry and adjustments; the numbering follows the 
 
 | State | Text |
 |---|---|
-| No support | "Choose a support to start." |
-| Support chosen, no layout | "Choose a nail layout for this support." |
+| No nail layout chosen | "Choose a nail layout to start." |
 | No image in the project | "Import an image on the Images page first." |
 | Move refused | "Move refused. Nail 14 would leave the support. The layout stays at x 12.0 mm, y −4.5 mm." |
 | Typed value not a number | "x must be a number in millimetres. The value stays at 12.0." |
@@ -51,15 +48,15 @@ Buttons name the action (no "Submit", no "OK" for a deletion).
 
 - The default shape of a new support is Rectangle, 200 mm × 200 mm. Zones keep their default circle (FR-002).
 
-## Additional automation ids (validated 2026-11-27)
+## Additional automation ids
 
-- Rail, step 4 (geometry): `composition.rotate-left-button`, `composition.rotate-right-button` (quarter turns), `composition.mirror-check`.
-- Step 5 (adjustments): `composition.adjust-brightness-slider`, `composition.adjust-contrast-slider`, `composition.adjust-gamma-slider`, `composition.adjust-blur-slider`, `composition.adjust-threshold-slider`, `composition.adjust-grayscale-check`, `composition.adjust-invert-check`.
-- Step 4 (picture position): `composition.image-x-box`, `composition.image-y-box`, in mm from the centre of the crop frame.
+- Step 2 (geometry): the quarter-turn and mirror controls are icon buttons on one row above the rotation slider (ids in the table above).
+- Step 3 (adjustments): `composition.adjust-brightness-slider`, `composition.adjust-contrast-slider`, `composition.adjust-gamma-slider`, `composition.adjust-blur-slider`, `composition.adjust-threshold-slider`, `composition.adjust-grayscale-check`, `composition.adjust-invert-check`.
+- Step 2 (picture position): `composition.image-x-box`, `composition.image-y-box`, labelled "Image x (mm)" and "Image y (mm)", in mm from the centre of the crop frame.
 - Stage empty state text: `composition.empty-text`.
-- Tab order: the rail comes first (steps 1 to 6 in order), then the stage (validated 2026-11-27).
-- Composition list and actions: `composition.list`, `composition.status-text`, `composition.rename-button`, `composition.delete-button`; geometry: `composition.mirror-vertical-check`.
-- Y axis (decided 2026-11-27): the offset keeps the sign of the nails stored in the project file, as the layout editor and the stage draw them (Y down), so no conversion is made. The wording "Y up" of data-model.md and requirements §9.1 is to be corrected when the spec is closed.
+- Tab order: the rail comes first (steps 1 to 4 in order), then the stage.
+- Composition list and actions: `composition.list`, `composition.status-text`, `composition.rename-button`, `composition.delete-button`.
+- Y axis (decided 2026-11-27): the offset keeps the sign of the nails stored in the project file, as the layout editor and the stage draw them (Y down), so no conversion is made. The wording "Y up" of requirements §9.1 is to be corrected when the spec is closed.
 
 ## Accessibility floor
 

@@ -146,10 +146,13 @@ int32_t loomora_editor_frame_set_mesh(loomora_editor *e, uint32_t frame, const l
                                       /* first mesh of a frame that has none; use replace_frame_mesh afterwards */
 int32_t loomora_editor_add_layout(loomora_editor *e, uint32_t frame, const char *json,
                                   const loomora_nail *nails, size_t count, uint32_t *id);
+/* json: the layout.json members; x_mm and y_mm are optional (default 0), as in replace_item */
 /* Optional extras of an existing item; they change nothing a result uses, so they have no
    dependents. replace_layout_nails keeps the labels of the nails whose identifier remains. */
 int32_t loomora_editor_layout_set_label(loomora_editor *e, uint32_t layout, uint32_t nail_id,
                                         const char *label_or_null);   /* NULL removes the label */
+int32_t loomora_editor_layout_set_offset(loomora_editor *e, uint32_t layout, double x_mm, double y_mm);
+/* Stores the offset of the layout on its support, in millimetres (finite values); no nail changes. */
 int32_t loomora_editor_frame_set_attached_source(loomora_editor *e, uint32_t frame,
                                                  const char *name, const uint8_t *data,
                                                  size_t len);   /* mesh-source copy, full only; NULL data removes it */

@@ -267,7 +267,7 @@ A person exports a `light` copy (no image pixels, no computation parameters) for
 - **Project file**: the archive; identified by a stable project identifier; has a format version, a profile, and lists of frames, layouts, images, spools and results.
 - **Manifest**: the self-description of a file; lists entries with checksums, counts, required features and extensions.
 - **Frame (2D or 3D)**: the physical support with its outline, exclusion zones, dimensions and background; a 3D frame adds a surface mesh.
-- **Nail layout**: an arrangement of nails belonging to one frame.
+- **Nail layout**: an arrangement of nails belonging to one frame, with its offset (`x_mm`, `y_mm`, in millimetres) on that frame.
 - **Nail**: a point of a layout, with identifier, position, diameter, kind, and for 3D its axis, length, side and face.
 - **Image**: a picture with a name, color mode, shape and dimensions, and its pixels in the `full` profile.
 - **Result**: one path computation; the combination of a frame and one of its layouts, with one or more images, a spool selection, a weaving sequence and parameters.

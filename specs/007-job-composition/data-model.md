@@ -8,9 +8,8 @@
 |---|---|---|
 | `id` | decimal id (u32) | Taken from `next_composition_id`; stable; never reused in the project (FR-021). |
 | `name` | string | Required; 1 to 256 bytes of UTF-8; unique in the project (FR-018). |
-| `frame` | id | The support. Must exist and be a 2D frame (3D is out of scope). |
-| `layout` | id | The nail layout. Must exist and belong to `frame`. |
-| `offset` | `{x, y}` in mm | Finite. Origin at the centre of the support's bounding box, X to the right, Y up (§9.1). Default `{0, 0}`. The layout must fit: refusal otherwise (FR-011). |
+| `frame` | id | The support: the frame of `layout`, set from it so that the two always agree. Must be a 2D frame (3D is out of scope). |
+| `layout` | id | The nail layout. Must exist. Its offset (`x_mm`, `y_mm`, spec 002 `layout.json`) is the position (x, y) of the composition; the layout must fit its support: refusal otherwise (FR-011). |
 | `image` | id | The picture. Must exist. |
 | `geometry.rotation` | degrees | Finite; normalised to [0, 360) when saved. |
 | `geometry.flip_horizontal`, `geometry.flip_vertical` | bool | Mirror. |
@@ -25,7 +24,7 @@
 
 ### Nail layout (existing, `frames/<fid>/layouts/<lid>/nails.json`)
 
-Nails stay relative to the support centre (D1). Nothing changes in the file. The offset of a composition is applied when the nails are used.
+Nails stay relative to the support centre (D1). The offset of the layout (`x_mm`, `y_mm` in `layout.json`, spec 002) is applied when the nails are used.
 
 ### Support, Image (existing)
 
@@ -42,7 +41,7 @@ Unchanged. `images.<id>.adjustments` keeps the picture type (`type`, `mode`) and
 
 ### Result (existing, `results/<rid>/result.json`, additive member)
 
-- `composition`: `{id, offset, geometry, adjustments}`, a snapshot taken when the result is computed (FR-030). Editing the composition later never changes the snapshot; the result is listed for deletion instead (FR-031).
+- `composition`: `{id, offset, geometry, adjustments}`, a snapshot taken when the result is computed (FR-030); `offset` is the offset of the layout at that time, so a later change of the layout offset does not change the result. Editing the composition later never changes the snapshot; the result is listed for deletion instead (FR-031).
 
 ## Relations
 
@@ -54,8 +53,8 @@ Unchanged. `images.<id>.adjustments` keeps the picture type (`type`, `mode`) and
 
 1. Every id is a decimal string without leading zero, at most 10 digits (same as the other maps).
 2. `next_composition_id` is greater than every id in `compositions`; it never decreases on save. It is at most 4294967296 (2^32): 32 and 64-bit compatible, the highest value usable on 32-bit platforms, as ADR 0030 next_id.
-3. Unknown members of a composition are kept on rewrite; the closed objects (the geometry, the adjustments, the offset) refuse unknown members, as the other closed objects do.
-4. Any number not finite, or out of range, is refused with `LOOMORA_ERR_INVALID_ITEM`, and the message starts with the field name (for example `compositions.3.offset.x`).
+3. Unknown members of a composition are kept on rewrite; the closed objects (the geometry, the adjustments) refuse unknown members, as the other closed objects do.
+4. Any number not finite, or out of range, is refused with `LOOMORA_ERR_INVALID_ITEM`, and the message starts with the field name (for example `compositions.3.geometry.zoom`).
 5. A reference to a missing item keeps the composition and adds a warning (code `jobs.composition_incomplete`); no pruning (D4).
 6. The containment rule is applied when the composition is saved in the tab, when a run is started, and when a path is checked; it is never stored.
 
