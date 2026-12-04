@@ -1,6 +1,7 @@
 # ADR 0039: Compute path model, transparency layers over the support colour
 
 - **Status**: proposed (pending owner validation)
+- Amended by ADR 0040: the transparency of a job is the spool's opacity.
 - **Date**: 2026-12-03
 - **Spike / requirement**: spec `specs/006-path-computation` (in the main repository); amends ADR 0026, point 1 (the members of `compute_path`)
 

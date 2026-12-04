@@ -606,7 +606,6 @@
         "mode",
         "fill_pattern",
         "line_count",
-        "transparency",
         "resolution",
         "engine",
         "strategy",
@@ -637,12 +636,6 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 100000
-        },
-        "transparency": {
-          "type": "number",
-          "description": "Transparency from 0.001 to 1, ADR 0039.",
-          "minimum": 0.001,
-          "maximum": 1
         },
         "string_diameter_mm": {
           "type": "number",
