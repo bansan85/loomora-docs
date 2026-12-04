@@ -75,7 +75,6 @@ A person opens a `.loomora` file (double-click, "Open", or drag and drop): from 
 4. **Given** a file written by a newer minor version with unknown fields or unknown `x-` entries, **When** it is opened and saved, **Then** the unknown content is kept.
 5. **Given** a file whose major version is newer than the application reads, **When** it is opened, **Then** the refusal names the required version.
 6. **Given** a very large project above the warning thresholds, **When** it is opened or saved, **Then** a warning is shown and nothing is blocked; a progress indication is shown and the window stays responsive.
-7. **Given** a menu command "Validate a file", **When** the person chooses a file, **Then** the report lists errors and warnings without opening the file as the project.
 
 ---
 
@@ -222,7 +221,7 @@ The team can run one command and know, for each kind of item and each field, tha
 - **FR-012**: Opening, saving and exporting large projects MUST show progress and keep the window responsive; warnings at the thresholds of §9.1 MUST NOT block.
 - **FR-013**: A 3D frame, its mesh, its layouts and the results that refer to it MUST be carried through open, save and export unchanged. They are listed read-only and marked "3D, planned"; no 3D control works, and the 3D support choice is visible and disabled with its reason.
 - **FR-014**: The application MUST offer to register itself as the handler of `.loomora` files for the current user (an explicit command in Settings, never silent) and MUST say whether it is registered; opening a file from the system (double-click, "Open with", drag and drop, a second launch with a path) MUST open it as the project.
-- **FR-015**: "Validate a file" MUST be available from the interface and report errors and warnings for a file without opening it as the project.
+- **FR-015**: withdrawn. There is no Validate a file command; Open reports the same issues (FR-003).
 - **FR-016**: A result MUST be used as stored and MUST NOT be recomputed on opening or on export.
 - **FR-017**: Modifying or removing a frame, layout, image or spool MUST list the results that depend on it and delete them only after confirmation.
 
@@ -253,13 +252,13 @@ The team can run one command and know, for each kind of item and each field, tha
 
 - **FR-035**: Every working control MUST be operable by keyboard, have an accessible name, and announce status changes (progress, errors, saved, refused) to screen readers; colours MUST come with a text label.
 - **FR-036**: The three themes (system, light, dark) and high contrast MUST work on every page; texts follow the system text size; the layout adapts down to 500 epx.
-- **FR-037**: Every error (open, validate, save, export, import of a picture or of a nail table, print, workshop file) MUST be shown as a message with the reason, what stayed unchanged and the next step, and announced to screen readers; no error leaves the project in a half-changed state.
+- **FR-037**: Every error (open, save, export, import of a picture or of a nail table, print, workshop file) MUST be shown as a message with the reason, what stayed unchanged and the next step, and announced to screen readers; no error leaves the project in a half-changed state.
 
 **Test battery**
 
 - **FR-038**: A backend test set MUST, for each kind of item, fill every field (including optional ones, empty values, extreme values and non-ASCII text), save, reload and compare field by field, then export every profile and subset and compare again.
 - **FR-039**: The backend set MUST also cover: the reference files from other architectures, the invalid corpus (each file refused with its expected issue), unknown fields and `x-` entries kept, identifiers never reused, deterministic output, unchanged bytes in use mode, interrupted save, and large projects at the thresholds.
-- **FR-040**: A UI test set MUST drive the pages (not the library alone): for each page, perform every action, save, reopen, and compare the values read back through the controls with the values entered; it MUST also cover open / validate / export commands, read-only light projects, confirmation before deleting dependent results, unsaved-changes prompts, and the nine disabled features.
+- **FR-040**: A UI test set MUST drive the pages (not the library alone): for each page, perform every action, save, reopen, and compare the values read back through the controls with the values entered; it MUST also cover open / export commands, read-only light projects, confirmation before deleting dependent results, unsaved-changes prompts, and the nine disabled features.
 - **FR-041**: Workshop tests MUST check that progress is stored outside the file and that the file is unchanged afterwards.
 - **FR-042**: The test sets MUST be part of the project's standard verification command, report one line per check, and fail on any lost, altered or reordered field, naming the item kind and the field.
 - **FR-043**: A test of the test: a deliberately lossy writer or reader MUST make the battery fail, to prove the comparison is not vacuous.

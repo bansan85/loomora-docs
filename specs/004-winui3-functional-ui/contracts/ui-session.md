@@ -8,7 +8,6 @@ The UI calls the backend only through `ProjectSession` and the services below. A
 |---|---|---|
 | New | `loomora_editor_create` (id from 16 OS random bytes, UTC time) | asks to save unsaved changes first |
 | Open | `loomora_project_open_path` (+ `loomora_editor_open_path` for a full project, on first edit) | worker thread, progress, cancel; the report is shown; a refused file changes nothing |
-| Validate a file | `loomora_validate_path` | report only; the current project is untouched |
 | Save | `loomora_editor_save_path` | atomic; disabled for a read-only project and with no changes; warnings shown after success |
 | Save as / Export | `loomora_editor_save_path` or `loomora_project_export_path` | profile, result subset, path; never overwrites the open file with a light copy |
 | Close / quit | none | unsaved-changes prompt (save, discard, cancel) |
@@ -22,7 +21,7 @@ Time is read by the UI (`modified_at`, UTC, `YYYY-MM-DDTHH:MM:SSZ`); the library
 
 | Page | Reads | Writes | Disabled controls |
 |---|---|---|---|
-| Project | manifest, counts, report | title; New, Open, Save, Save as, Export, Validate | none |
+| Project | manifest, counts, report | title; New, Open, Save, Save as, Export | none |
 | Images | image items, thumbnails, jobs adjustments | `add_image` / `replace_image`, jobs | none |
 | Supports | frame items (a 3D frame is listed read-only, "3D, planned") | `shape_*`, `add_frame` / `replace_item`, exclusions, order, dependents (2D frames only) | the 3D support choice and every action on a 3D frame (planned, labelled) |
 | Nail layouts | layouts, nails by range | `add_layout`, `replace_layout_nails`, `layout_set_label`, `nails_import`, jobs layout parameters | none |

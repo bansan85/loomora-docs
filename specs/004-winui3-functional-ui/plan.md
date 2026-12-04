@@ -122,7 +122,7 @@ tests/ui/                    # new: scenarios, automation-ids.md, matrix-values.
 1. **Tests and fixtures**: field matrix generator and test, lossy double, reference vectors, `--ui-test` skeleton with one scenario (fails until the session exists).
 2. **Backend, project side**: extension entry and jobs store; shape resolution; picture operations; nail table import.
 3. **Backend, output side**: nail files, instructions, PDF, machine files; workshop steps, unweaving, progress store.
-4. **UI session**: open, validate, save, save as, export, dirty tracking, recents, file association, settings.
+4. **UI session**: open, save, save as, export, dirty tracking, recents, file association, settings.
 5. **UI pages**, in the order Project, Images, Supports, Nail layouts, Spools, Compute pages and Network, Path export and Nail positioning, Workshop, Settings; the nine disabled features last, with their scenarios.
 6. **Verification and records**: `verify.py quick`, verdict notes, spec archive (after the owner's approval).
 
