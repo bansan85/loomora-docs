@@ -11,30 +11,27 @@ LOOMORA_API int32_t loomora_composition_fit_check(
     const loomora_editor *e,
     uint32_t frame,            /* the support */
     uint32_t layout,           /* a layout of that frame */
-    double offset_x_mm,        /* the composition offset, mm, finite */
-    double offset_y_mm,
     char *field, size_t field_cap,
     char *message, size_t message_cap);
 ```
 
-- Returns `0` when every nail of the layout, shifted by the offset, has its centre inside the support outline, or at most the tolerance of the format's nails-within-frame rule beyond its edge. The disc of a nail may cross the edge (revised 2026-12-01, research D6).
+- The offset is the offset of the layout (`x_mm`, `y_mm` of its `layout.json`, set by `loomora_editor_layout_set_offset`, spec 002 `contracts/c-api-project.md`); the function takes no offset argument.
+- Returns `0` when every nail of the layout, shifted by that offset, has its centre inside the support outline, or at most the tolerance of the format's nails-within-frame rule beyond its edge. The disc of a nail may cross the edge (revised 2026-12-01, research D6).
 - Returns `LOOMORA_ERR_INVALID_ITEM` when a nail would leave the support. `field` is `offset`; `message` is `"offset: nail <id> would leave the support."` (with the final period), NUL-terminated and truncated to the cap.
 - `LOOMORA_ERR_INVALID_ITEM` as well when `frame` or `layout` does not exist or does not belong to each other, with field `layout` or `frame`.
-- `LOOMORA_ERR_INVALID` for a NULL `e`, or non-finite offsets.
+- `LOOMORA_ERR_INVALID` for a NULL `e`.
 - Does not change `e`. Callable on the UI thread for at most 2,000 nails (D6).
 
 ## 2. Changed parameters (JSON, no struct change)
 
 ### Placement: `params_json` of `loomora_placement_check`, `loomora_placement_validate`, `loomora_placement_run`
 
-- New optional key `composition_offset_mm`: `[x, y]`, finite, default `[0, 0]`.
-- The backend shifts the outline, the exclusions and the raster mapping by minus the offset (D7). Nails generated are stored relative to the support centre (D1).
-- A non-array or a length other than 2: refused, field `composition_offset_mm`. A non-finite value (a JSON number out of range) is refused with field `params_json`, because the JSON reader refuses the document.
+- No offset key: the backend shifts the outline, the exclusions and the raster mapping by minus the offset of the layout named by `layout` (D7). Nails generated are stored relative to the support centre (D1).
 
 ### Path: `request_json` of `loomora_path_validate` and `loomora_path_job_create`
 
 - New optional key `composition`: a composition id.
-- When present, the backend reads frame, layout, image, offset and adjustments from `compositions.<id>` (D8).
+- When present, the backend reads frame, layout, image and adjustments from `compositions.<id>` (D8); the offset is the offset of that layout.
 - When present together with `frame`, `layout` or `image`, and they disagree: refused, field `composition`.
 - A request without `composition` keeps the current behaviour.
 
@@ -49,7 +46,7 @@ LOOMORA_API int32_t loomora_composition_fit_check(
 
 ## 4. Tests that prove the contract
 
-- `core/tests/composition/test_c_api_composition.cpp` (new): inside, one nail out, the nail on the border, offset NaN, unknown layout, layout of another frame, NULL editor, the field and message content, the buffers truncated.
+- `core/tests/composition/test_c_api_composition.cpp` (new): inside, one nail out, the nail on the border, a layout with a stored offset, unknown layout, layout of another frame, NULL editor, the field and message content, the buffers truncated.
 - `core/tests/placement/`: the offset shifts the outline and the raster mapping; the same parameters without the offset give the same nails as before (regression).
 - `core/tests/path/test_c_api_path.cpp`: composition request; disagreeing ids refused; the adjustments of the composition are the ones applied.
 - `core/tests/jobs/test_jobs.cpp`: validation of every member and rule in data-model.md.

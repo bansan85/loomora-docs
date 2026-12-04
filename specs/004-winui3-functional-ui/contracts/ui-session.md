@@ -24,7 +24,7 @@ Time is read by the UI (`modified_at`, UTC, `YYYY-MM-DDTHH:MM:SSZ`); the library
 | Project | manifest, counts, report | title; New, Open, Save, Save as, Export | none |
 | Images | image items, thumbnails, jobs adjustments | `add_image` / `replace_image`, jobs | none |
 | Supports | frame items (a 3D frame is listed read-only, "3D, planned") | `shape_*`, `add_frame` / `replace_item`, exclusions, order, dependents (2D frames only) | the 3D support choice and every action on a 3D frame (planned, labelled) |
-| Nail layouts | layouts, nails by range | `add_layout`, `replace_layout_nails`, `layout_set_label`, `nails_import`, jobs layout parameters | none |
+| Nail layouts | layouts, nails by range | `add_layout`, `replace_layout_nails`, `layout_set_label`, `layout_set_offset`, `nails_import`, jobs layout parameters | none |
 | Spools | spools | `add_spool` / `replace_item` / `remove_item`, order, palettes | none |
 | Network | jobs `network` | jobs `network` (always `local`) | "A remote server", address, Connect, Disconnect, Encryption |
 | Compute nails | jobs `compute_nails` | jobs `compute_nails` | **Generate nails** |

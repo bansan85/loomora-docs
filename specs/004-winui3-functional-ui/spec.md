@@ -267,7 +267,7 @@ The team can run one command and know, for each kind of item and each field, tha
 
 - **Project**: identifier, title, creation and modification times, profile, ordered items of each kind, never-reused identifier counters, unknown extensions.
 - **Frame (support)**: name, kind, dimensions, background, outline and exclusion zones (parameters and resolved polyline); may be 3D (kept, shown read-only).
-- **Nail layout**: belongs to a frame; nails with identifier, position, diameter, kind and label.
+- **Nail layout**: belongs to a frame and has an offset (x, y in mm) on it; nails with identifier, position, diameter, kind and label.
 - **Image**: name, colour mode, shape, dimensions, source (full only), processed target (full only), thumbnail, adjustments.
 - **Spool**: name, colour, opacity, diameter, available length, material, domain.
 - **Result**: refers to one frame, one layout, images and a spool selection; stored sequence of steps; thumbnail; parameters (full only).

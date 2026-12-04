@@ -45,23 +45,6 @@
             "type": "number",
             "exclusiveMinimum": 0,
             "maximum": 100
-          },
-          "offset_mm": {
-            "description": "Position of the centre of the layout in the support frame, in millimetres (ADR 0038). The support centre is (0, 0). Absent: {x: 0, y: 0}.",
-            "type": "object",
-            "required": [
-              "x",
-              "y"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "x": {
-                "type": "number"
-              },
-              "y": {
-                "type": "number"
-              }
-            }
           }
         }
       }
@@ -164,7 +147,6 @@
           "name",
           "frame",
           "layout",
-          "offset",
           "image",
           "geometry",
           "adjustments"
@@ -184,22 +166,6 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 4294967295
-          },
-          "offset": {
-            "type": "object",
-            "required": [
-              "x",
-              "y"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "x": {
-                "type": "number"
-              },
-              "y": {
-                "type": "number"
-              }
-            }
           },
           "image": {
             "type": "integer",
