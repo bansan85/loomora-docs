@@ -28,6 +28,14 @@
         "nail_count": {
           "type": "integer",
           "minimum": 0
+        },
+        "x_mm": {
+          "type": "number",
+          "description": "Offset of the layout on its support, in millimetres, in the sign convention of the nails. Absent: 0."
+        },
+        "y_mm": {
+          "type": "number",
+          "description": "Offset of the layout on its support, in millimetres, in the sign convention of the nails. Absent: 0."
         }
       }
     },

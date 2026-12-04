@@ -4,9 +4,9 @@ Each decision lists what was chosen, why, and what was rejected. No open clarifi
 
 ## D1. Offset of a layout on its support
 
-- **Decision**: layout nails stay stored relative to the support centre, as today (no convention change). The composition offset (x, y, mm) is applied rigidly: when the nails are drawn, when a path is computed, and when containment is checked. Compute nails samples the picture and the outline shifted by minus the offset, so the nails it generates match the image under their final position.
-- **Why**: one layout can serve several compositions with different offsets; the §9.1 convention ("origin at the centre of the support") stays true for every file; FR-023 ("computed at the composition's position") is met by sampling, not by storing shifted nails.
-- **Rejected**: storing nails at their final position (breaks reuse: one layout, two offsets); a new origin for each layout (changes the convention of the whole file).
+- **Decision**: layout nails stay stored relative to the support centre, as today (no convention change). The offset of the layout (`x_mm`, `y_mm`, mm, stored in `layout.json`) is applied rigidly: when the nails are drawn, when a path is computed, and when containment is checked. Compute nails samples the picture and the outline shifted by minus the offset, so the nails it generates match the image under their final position. The offset belongs to the layout, not to the composition (spec 002 `layout.json`).
+- **Why**: the §9.1 convention ("origin at the centre of the support") stays true for every file; FR-023 ("computed at the position of the composition's layout") is met by sampling, not by storing shifted nails.
+- **Rejected**: storing nails at their final position (every move would rewrite the nails); a new origin for each layout (changes the convention of the whole file); an offset on the composition (a layout would then have one offset per composition, and the position would not be a property of the layout).
 - **Consequence**: moving a layout after its nails were generated moves the pattern rigidly; the image is not sampled again. The person regenerates to follow the picture at the new position. Stated in the UI copy.
 
 ## D2. Where the compositions are stored
@@ -63,7 +63,7 @@ Each decision lists what was chosen, why, and what was rejected. No open clarifi
 
 ## D7. Offset in the placement input
 
-- **Decision**: the placement parameters (`params_json`) get an optional `composition_offset_mm` (`[x, y]`, default `[0, 0]`). The backend shifts the outline, the exclusions and the mapping of the raster by minus the offset. The UI does not shift the pixels itself. The mapping of the raster is confirmed against `core/src/placement/raster.cpp` in tasks.
+- **Decision**: the backend shifts the outline, the exclusions and the mapping of the raster by minus the offset of the layout named by `layout` in the placement parameters (`params_json`); no offset key is passed. The UI does not shift the pixels itself. The mapping of the raster is confirmed against `core/src/placement/raster.cpp` in tasks.
 - **Why**: the placement input struct (`loomora_placement_input`) is not changed, so the ABI stays 1; the offset is a parameter, not a copy of the geometry.
 - **Rejected**: a new field in the struct (ABI risk); the UI translating the outline (a rule in the UI).
 

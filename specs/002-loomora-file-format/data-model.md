@@ -65,6 +65,7 @@ Application data (progress, bookmarks) is **not** part of the model; it refers t
 | `id`, `name` | u32, string | |
 | `frame` | frame id | exists; fixed for the life of the layout (a layout cannot move to another frame) |
 | `nail_count` | integer | equals the number of nails in `nails.json` (checked) |
+| `x_mm`, `y_mm` | number (mm) | offset of the layout on its support, in the sign convention of the nails; finite; default 0, read as 0 when absent, always written |
 | nails | array in `nails.json` | below |
 
 **Nail**: `{id, x, y, diameter, kind, label?}`; 3D layouts add `z, axis[3], length, side, face:{triangle, u, v}` (`side` `exterior` or `interior`; `axis` unit vector within 1e-6; `face.triangle` < triangle count of the frame's mesh; `u, v ≥ −1e-6`, `u + v ≤ 1 + 1e-6`). `kind`: `boundary`, `exclusion_boundary`, `interior`. Rules: `id` unique in the layout; all numbers finite; `diameter > 0`; 2D nail inside or on the outline and outside every exclusion, within 0.01 mm; the distance between two nails is at least the sum of their radii minus 1e-6 mm, otherwise a **warning**.

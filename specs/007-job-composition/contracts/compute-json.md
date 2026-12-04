@@ -20,7 +20,6 @@
       "name": "Portrait, circle 200",
       "frame": 3,
       "layout": 5,
-      "offset": { "x": 0.0, "y": 0.0 },
       "image": 7,
       "geometry": {
         "rotation": 90.0,
@@ -46,6 +45,7 @@
 - `compute_nails.composition` (id, optional); `frame`, `layout`, `image` derived from it.
 - `compute_path.composition` (id, optional); `frame`, `layout`, `image` derived from it.
 - `result.json` (not `compute.json`): `composition` snapshot, as in data-model.md.
+- A composition has no `offset` member. Its position (x, y) is `x_mm` and `y_mm` of its nail layout (`layout.json`, spec 002). An `offset` member written by an earlier build is an unknown member: kept on rewrite, never read or checked.
 
 ## Warnings and errors
 
