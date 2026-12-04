@@ -207,7 +207,7 @@ The team can run one command and know, for each kind of item and each field, tha
 
 **Project file**
 
-- **FR-001**: The application MUST create, open, save, save as, close and export projects in the `.loomora` format of spec 002, with the commands of the Project page.
+- **FR-001**: The application MUST create, open, save, save as, close and export projects in the `.loomora` format of spec 002, with the commands of the Project page. The "Current project" section of that page (with its Results and export options) is shown only once a project is created or opened; a new project is titled "Project title" by default.
 - **FR-002**: Saving MUST be atomic: the previous file stays complete until the new one is fully written; a failed save MUST report the reason and keep the previous file.
 - **FR-003**: Opening MUST validate the file with the mandatory checks of §9.1 and show every issue (errors refuse the file; warnings do not). A refused file MUST NOT change the current project.
 - **FR-004**: Opening a project for use (workshop, instructions, exports) MUST NOT change a byte of the file nor its modification time.
@@ -228,8 +228,8 @@ The team can run one command and know, for each kind of item and each field, tha
 **Working pages**
 
 - **FR-018**: Images: import PNG, JPEG and WebP; crop (circular or rectangular) and rotate; adjust brightness, contrast, gamma, blur, grayscale, threshold and inversion; show the detected type and suggested mode; keep the source unchanged and store the processed target.
-- **FR-019**: Supports: choose and edit every listed outer shape and its parameters; add, order and remove exclusion zones; store the parameters and the resolved outline.
-- **FR-020**: Nail layouts: set the number, minimum distance and diameter; add, move, relabel, remove and list nails; import CSV, TSV, JSON, SVG and DXF; reject invalid rows with their position and import nothing from a table that has an error.
+- **FR-019**: Supports: choose and edit every listed outer shape and its parameters; add, order and remove exclusion zones; store the parameters and the resolved outline. A click on a row does nothing; each row has a "..." button whose menu holds Edit… and Remove, as the Images list does.
+- **FR-020**: Nail layouts: each layout is linked to its support, which the page shows; the x and y (mm) fields give the offset of the layout. Set the "Maximum number of nails", the "Nail diameter (mm)" and, beside it, the "Minimum distance (mm)"; choose the "Initial shape"; add, move, relabel, remove and list nails; import CSV, TSV, JSON, SVG and DXF; reject invalid rows with their position and import nothing from a table that has an error.
 - **FR-021**: Spools: add, edit, reorder and remove spools; choose palettes (CMYK, grayscale, custom up to 12); choose the weaving strategy.
 - **FR-022**: Compute path: every parameter (mode, nail count, line count, transparency, string diameter, contrast, resolution, engine) MUST be editable, validated and saved in the project, also while "Start computation" and "Generate nails" are disabled, so that a later version or another tool can use them.
 - **FR-023**: Results: list, rename, delete (with confirmation) and open results of the project; each shows its frame, layout, images, spools, step count and thumbnail.

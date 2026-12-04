@@ -42,8 +42,8 @@ Run in order. Each step states the expected outcome. Backend tests are written a
 | # | Check | Expected |
 |---|---|---|
 | M1 | Add a new support | Shape Rectangle, 200 mm × 200 mm. |
-| M2 | Open the Composition tab | Between Network and Compute nails; only the support selector enabled. |
-| M3 | Choose a support, then a layout | Layout at x 0.0, y 0.0 mm; drawn at the centre. |
+| M2 | Open the Composition tab | Between Network and Compute nails; only the nail layout selector enabled; no support selector. |
+| M3 | Choose a nail layout | Its support is shown; x 0.0, y 0.0 mm when no offset was set; drawn at the centre. |
 | M4 | Type x 20 and y −10 | Layout moves; fields and stage agree. |
 | M5 | Drag the layout with the mouse | x and y fields show the new position to 0.1 mm. |
 | M6 | Drag the layout so a nail leaves the support | Move refused, message names the nail, layout keeps its last valid position. |
