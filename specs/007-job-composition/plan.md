@@ -10,7 +10,7 @@ A new **Composition** tab (WinUI 3 only) combines a support, a nail layout, its 
 
 Technical approach, from research.md:
 - Rules stay in the backend (constitution II): the containment check (FR-011, FR-024), the validation of compositions (`core/src/jobs`), the adjustments and geometry pixels (`loomora_image_*`), the offset applied to the path and placement inputs.
-- The layout nails keep their current convention (relative to the support centre). The composition offset is applied rigidly when the nails are shown, when a path is computed, and when a placement is checked.
+- The layout nails keep their current convention (relative to the support centre). The offset of the layout is applied rigidly when the nails are shown, when a path is computed, and when a placement is checked.
 - ADR 0035 (proposed) records the three exceptions to the accepted ADRs: the fit and centring stored (amends ADR 0025 rule 7), and the composition kept rather than pruned when it points to a missing item (exception to ADR 0026).
 
 ## Technical Context
@@ -30,7 +30,7 @@ Technical approach, from research.md:
 **Performance Goals**: The preview follows the pointer during a drag without visible lag at 200 nails. The threshold for larger layouts is not in the spec; it is measured (quickstart step 6) and decided before tasks. Placement and path keep the limits of §5.3 and spec 006.
 
 **Constraints**:
-- C API additive; `LOOMORA_ABI_VERSION` stays 1 (ADR 0023). The placement input struct is not changed: the offset goes through the JSON parameters.
+- C API additive; `LOOMORA_ABI_VERSION` stays 1 (ADR 0023). The placement input struct is not changed: the backend reads the offset of the layout (spec 002 `layout.json`).
 - Format additive: optional members, no version bump, unknown members kept on rewrite (§9.1, ADR 0029).
 - No logic in the UI (constitution II): the UI maps pixels to millimetres and calls the backend for every rule.
 - WinUI 3 only (FR-036). The other UIs are not touched.
@@ -91,9 +91,9 @@ core/
 │   ├── c_api_jobs*.cpp                       loomora_jobs_validate passes the new members through
 │   ├── c_api_composition.cpp            NEW  loomora_composition_fit_check
 │   ├── composition/fit.cpp, fit.hpp     NEW  nails + offset inside the support outline
-│   ├── placement/params.cpp                  params_json "composition_offset_mm", outline and raster shifted
+│   ├── placement/params.cpp                  outline and raster shifted by the layout offset
 │   └── path/request.hpp, check.hpp/.cpp,
-│       job.hpp/.cpp                          "composition" member: frame, layout, image, offset, adjustments
+│       job.hpp/.cpp                          "composition" member: frame, layout, image, adjustments
 └── tests/
     ├── jobs/test_jobs.cpp                    NEW cases: compositions, next id, refs, incomplete state
     ├── composition/test_c_api_composition.cpp NEW  fit check, boundary cases, offset

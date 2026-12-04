@@ -13,7 +13,7 @@
 ## Reading of the request and owner decisions
 
 - The default-shape change is a UI default: a new support starts as a rectangle. It changes no stored value.
-- The file-format change is an **additive** storage of what the new tab decides: the layout position on the support, the image geometry and the image adjustments of a job. Today the job edit lives only in memory, and compute.json has no place for a layout position.
+- The file-format change is an **additive** storage of what the new tab decides: the layout position on the support (stored with the nail layout), the image geometry and the image adjustments of a job. Today the job edit lives only in memory, and no file member holds a layout position.
 - The new tab is named **Composition**. A composition is a named project item, like images, supports, nail layouts and spools: several can exist, each reusable by any number of results.
 - **Decided**: Compute nails takes a composition as its input (instead of its own image, support and nail layout).
 - **Decided**: the image adjustments are edited in the Composition tab.
@@ -197,7 +197,7 @@ When the person adds a support, the shape selected by default is a rectangle, no
 
 **File format**
 
-- **FR-032**: The compositions (layout position, image geometry, image adjustments) MUST be stored in the project file as an **additive** addition: optional members, no change of the format version. A project without compositions is valid and unchanged.
+- **FR-032**: The compositions (image geometry, image adjustments) and the layout offsets (the position (x, y) of FR-008) MUST be stored in the project file as an **additive** addition: new members with defaults (a layout offset reads as 0 when absent), no change of the format version. A project without compositions is valid and unchanged.
 - **FR-033**: A project that contains compositions MUST open in a reader that does not know them, without error, and MUST keep them when that reader rewrites the file (§9.1, minor version rule).
 - **FR-034**: The format addition MUST be recorded in an architecture decision (an amendment of the compute parameters decisions) and in the official schema, before the implementation is merged.
 - **FR-035**: A composition that refers to a support, a layout or an image that does not exist MUST be opened with a warning naming the missing item; the composition is kept and marked as incomplete.

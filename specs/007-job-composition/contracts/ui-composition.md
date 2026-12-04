@@ -56,7 +56,7 @@ Buttons name the action (no "Submit", no "OK" for a deletion).
 - Stage empty state text: `composition.empty-text`.
 - Tab order: the rail comes first (steps 1 to 4 in order), then the stage.
 - Composition list and actions: `composition.list`, `composition.status-text`, `composition.rename-button`, `composition.delete-button`.
-- Y axis (decided 2026-11-27): the offset keeps the sign of the nails stored in the project file, as the layout editor and the stage draw them (Y down), so no conversion is made. The wording "Y up" of data-model.md and requirements §9.1 is to be corrected when the spec is closed.
+- Y axis (decided 2026-11-27): the offset keeps the sign of the nails stored in the project file, as the layout editor and the stage draw them (Y down), so no conversion is made. The wording "Y up" of requirements §9.1 is to be corrected when the spec is closed.
 
 ## Accessibility floor
 
