@@ -93,13 +93,15 @@ int64_t loomora_path_job_read_steps(const loomora_path_job *job, uint64_t first,
                                     loomora_step *out);
 
 /* Drawing of the sequence as RGBA8 on white, the longer side at most max_side pixels, for the
-   page preview (at most 256 px); the thumbnail PNG is built by `loomora_path_job_thumbnail_png`. With rgba == NULL returns the byte count needed
+   page preview (at most 256 px). Each pixel is the mean of the job's canvas pixels it covers (the strings are
+   drawn on the canvas, not stacked on the smaller pixel); a canvas no larger than max_side gives the drawing at its
+   own size. The thumbnail PNG is built by `loomora_path_job_thumbnail_png`. With rgba == NULL returns the byte count needed
    and writes the size; otherwise fills rgba (cap bytes) and returns the byte count written, or LOOMORA_ERR_CAPACITY when cap is smaller than that count. */
 int64_t loomora_path_job_preview(const loomora_path_job *job, uint32_t max_side,
                                  uint8_t *rgba, size_t cap, uint32_t *w, uint32_t *h);
 
-/* The thumbnail of the drawing as a PNG encoded by the backend with zlib (research D10): drawn at 256 px,
-   then 128 px, then 64 px, while the PNG is larger than 64 KiB. With buf == NULL returns the length needed;
+/* The thumbnail of the drawing as a PNG encoded by the backend with zlib (research D10): averaged over the
+   canvas as the preview is, drawn at 256 px, then 128 px, then 64 px, while the PNG is larger than 64 KiB. With buf == NULL returns the length needed;
    otherwise writes the PNG to buf (cap bytes) and returns its length, LOOMORA_ERR_CAPACITY when cap is too
    small, or LOOMORA_ERR_INVALID_ITEM when even the 64 px drawing is larger than 64 KiB. The same job gives the
    same bytes. */
