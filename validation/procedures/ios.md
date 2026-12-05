@@ -43,7 +43,7 @@ The iOS 15 floor and the iOS 5 floor have no platform record of their own; they 
 
    The last lines give `udid=<UDID>` and `platform_id=ios-<major.minor>-arm64-simulator`.
 
-3. Run the vectors (install and launch with `xcrun simctl`, read the probe line from the console and from `log show`):
+3. Run the vectors (install and launch with `xcrun simctl`; the launcher reads the probe line from the probe output file given by `-probe_out`, with the stdout and stderr files and `log show` as fallbacks):
 
    ```
    python tools/run_vectors.py "$PLATFORM_ID" modern --udid "$UDID" --jobs 1 --evidence-dir <dir>
