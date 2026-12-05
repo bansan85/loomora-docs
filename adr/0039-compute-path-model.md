@@ -9,7 +9,7 @@
 
 ADR 0026 point 1 keeps `string_diameter_mm` and `contrast` as members of `compute_path`, with the ranges of ADR 0025. The Compute path page does not offer `contrast`, and the computation does not use it. The string diameter does not belong to the job either: each step runs on a spool, and the string of that step has the diameter of its spool.
 
-The owner has also decided the model of the path computation. The strings are transparent layers laid over the support. Each pixel of the picture must reach a target transmittance, which comes from its adjusted luma, and the number of layers a pixel receives follows from that target. The preview shows the strings over the support colour, and the picture is shown only in the high-resolution view.
+The owner has also decided the model of the path computation. The strings are transparent layers laid over the support. Each pixel of the picture must reach a target transmittance, which comes from its adjusted luma, and the number of layers a pixel receives follows from that target. The preview shows the strings over the support colour, and the picture is not drawn on the Compute path.
 
 This record gives that model and the changes of `compute_path` that follow from it. The old and the new files both stay valid.
 
@@ -27,7 +27,7 @@ This record gives that model and the changes of `compute_path` that follow from 
 6. **Support colour.** The support colour is the paper: the canvas starts in the support colour, and the result is the paper seen through the layers.
 7. **String diameter.** The string diameter of each step is the diameter of its spool. `compute_path.string_diameter_mm` is no longer required. A file that still has it is accepted and ignored.
 8. **Contrast.** The member `compute_path.contrast` is removed from the Compute path: the page does not offer it and the computation does not use it. A file that still has it is accepted and ignored. The contrast of the composition is unchanged.
-9. **Preview.** The Compute path preview shows the support colour with the strings over it. The picture is shown only in the high-resolution view, on the job's canvas grid.
+9. **Preview.** The Compute path preview shows the support colour with the strings over it, and the picture is not drawn there. A click on the drawing of a finished job opens it at the computation size (the canvas of the job at its resolution level, 0.5, 1 or 2 px per string, one pixel per canvas pixel) in a viewer over the window, 90 % of its size, centred, which the pointer pans near its edges.
 10. **Last known docs commit.** This record is written on the docs repository branch `docs/adr-0039-compute-path-model`, stacked on `docs/adr-0038-layout-offset` at commit `0373f1a`, the last known docs commit. The submodule pointer of the main repository is fixed later, after the owner validates this record.
 
 ## Consequences
