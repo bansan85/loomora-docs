@@ -36,8 +36,179 @@
         "y_mm": {
           "type": "number",
           "description": "Offset of the layout on its support, in millimetres, in the sign convention of the nails. Absent: 0."
+        },
+        "motif": {
+          "$ref": "#/definitions/motif"
         }
       }
+    },
+    "motif": {
+      "type": "object",
+      "description": "Motif placement of the layout (spec 010, ADR 0042): the fill pattern and every parameter of it, written out. Absent for a contour layout. The nails are in nails.json. The reader checks the three-decimal rule and the layout minimum distance, which a schema cannot express.",
+      "required": [
+        "pattern"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pattern": {
+          "enum": [
+            "hatching",
+            "triangulation",
+            "polygonal_patterns"
+          ]
+        },
+        "hatching": {
+          "type": "object",
+          "required": [
+            "angle_deg",
+            "step_mm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "angle_deg": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 180
+            },
+            "step_mm": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        },
+        "triangulation": {
+          "type": "object",
+          "required": [
+            "spacing_mm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "spacing_mm": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        },
+        "polygonal_patterns": {
+          "type": "object",
+          "required": [
+            "shape",
+            "cell_size_mm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "shape": {
+              "enum": [
+                "squares",
+                "diamonds",
+                "honeycomb"
+              ]
+            },
+            "cell_size_mm": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "pattern"
+            ],
+            "properties": {
+              "pattern": {
+                "const": "hatching"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "hatching"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "triangulation"
+                  ]
+                },
+                {
+                  "required": [
+                    "polygonal_patterns"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "pattern"
+            ],
+            "properties": {
+              "pattern": {
+                "const": "triangulation"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "triangulation"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "hatching"
+                  ]
+                },
+                {
+                  "required": [
+                    "polygonal_patterns"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "pattern"
+            ],
+            "properties": {
+              "pattern": {
+                "const": "polygonal_patterns"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "polygonal_patterns"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "hatching"
+                  ]
+                },
+                {
+                  "required": [
+                    "triangulation"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
     },
     "nails": {
       "type": "object",
