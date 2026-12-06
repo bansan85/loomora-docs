@@ -511,5 +511,27 @@
       "android-2.3-arm"
     ],
     "reason": "<future> of the gnustl of the NDK r15c defines std::future only when _GLIBCXX_HAS_GTHREADS, _GLIBCXX_USE_C99_STDINT_TR1 and ATOMIC_INT_LOCK_FREE > 1 hold (sources/cxx-stl/gnu-libstdc++/4.9/include/future line 178); ARMv5TE has no ldrex / strex and the r15c Clang gives ATOMIC_INT_LOCK_FREE 1 for armeabi, so std::future is only forward-declared there (measured with the r15c Clang: std::future<int> fails for armeabi and compiles for armeabi-v7a, x86, arm64-v8a and x86_64). Found by the same runs 46442044415 and 46450512088 of the Android workflow, job 'build Legacy (NDK r15c)': nanoflann.hpp:1302 (\"implicit instantiation of undefined template 'std::future<...>'\"), instantiated from buildIndex (line 1733) by core/src/path/admissibility.cpp, armeabi, API 9. The submodule is not edited. Measured 2026-11-30 under WSL with the NDK r15c of the workflow: the four ABIs build with no compiler warning and only armeabi takes it; the Android Modern build (NDK r30) does not. NOT run: no armeabi system exists in this project (android-2.3-arm is not_tested), so the armeabi library was built and linked (--no-undefined against the API 9 libraries) but never executed."
+  },
+  {
+    "id": "gpu-engine",
+    "description": "GPU engine of the path computation (spec 009, ADR 0041): the Direct3D 12 engine (GpuSearch) computes the string path on the graphics processor. On the platforms that cannot have it, the engine is compiled out and the CPU engine (GreedySearch) is the only one. On windows-11-x64 and windows-arm64 the Windows Modern deliverable (MSVC) compiles the engine in, and the capability report (loomora_path_gpu_info) decides at run time. When it says unusable, Auto uses the CPU engine and a forced GPU is refused with the reason. The fallback applies only to that case.",
+    "macro": "LOOMORA_HAS_GPU_ENGINE",
+    "min_compiler": "not a compiler feature: the CMake option LOOMORA_GPU_ENGINE sets the macro, on for the MSVC presets host-msvc and host-msvc-arm64 and off for every other toolchain (research D13). The Direct3D DLLs are looked up at run time, any compiler",
+    "platform_ids": [
+      "android-2.3-arm",
+      "android-4.1.2-x86",
+      "android-5.0-arm64",
+      "android-7.0-x86_64",
+      "ios-26-arm64-simulator",
+      "linux-centos-5.11-x86_64",
+      "linux-centos-6.10-x86_64",
+      "linux-i686",
+      "linux-ubuntu-24.04-x86_64",
+      "macos-26-arm64",
+      "web-chrome-157-windows-11-x64",
+      "web-firefox-10-windows-2000-x86",
+      "windows-2000-x86"
+    ],
+    "reason": "Direct3D 12 at feature level 11_0 is part of Windows 10 (1809 or later) and Windows 11, the only systems that run the WinUI 3 application (owner decision, 2026-12-06). The other platforms of validation/platforms/ build without the engine, so the engine choice gpu is refused with the reason \"This build has no GPU engine.\" and no run takes the fallback there. windows-11-x64 and windows-arm64 are not listed in platform_ids: they take the fallback only on a machine whose capability report says unusable (no adapter, no Direct3D 12 at feature level 11_0, shader compile error, not enough video memory, research D8). No run has taken it yet, and no ARM64 run is verified (FR-013 of spec 009). The Windows Legacy deliverable of windows-11-x64 is built by MinGW-w64 and has the engine compiled out. This has no effect, because the Legacy UI does not offer the path computation (requirements §2.3)."
   }
 ]
