@@ -27,9 +27,11 @@ JSON with `name`, `files` (optional: fixtures) and `steps`; the runner ignores t
 | `{"set": "<automation id>", "value": v}` | type into a text box, choose in a combo box, toggle, select a radio |
 | `{"invoke": "<automation id>"}` | press a button through its invoke peer; fails if disabled |
 | `{"expect": "<automation id>", "value": v}` | read the control back and compare; on an InfoBar the value read is its Message text (`"contains": "<text>"` instead of `value` compares a part of the text) |
+| `{"expect": "<automation id>"}` | without `value` and `contains`: passes when the control is found and shown (it and its ancestors are not collapsed) within the step timeout |
 | `{"expect_disabled": "<automation id>", "reason": "..."}` | disabled, named, reason in the help text, and an invoke is refused |
 | `{"expect_enabled": "<automation id>"[, "help": "<text>"]}` | the control is found, then passes when it is enabled (and, with `help`, when its help text contains the text): its enabled state is read every 50 ms until it is enabled or the step timeout ends (a control enabled a moment after it is shown passes); fails with `expected enabled, read disabled` |
-| `{"expect_absent": "<automation id>"}` | passes when the control is not found within the step timeout (it is looked up until the timeout ends); fails with `expected absent, read present` when it is found |
+| `{"expect_absent": "<automation id>"}` | passes when the control is not found, or is found only collapsed (it or an ancestor, as a UI Automation client does not see it), within the step timeout (it is looked up until the timeout ends); fails with `expected absent, read present` when it is found |
+| `{"tap": "<automation id>"[, "at": {"x": fx, "y": fy}]}` | a tap on a job stage (`compute.path-preview`) at a point given as fractions of the stage's width and height (the centre without `at`): the step gives the point to the handler that the stage's own `Tapped` event calls (`JobStage.TapAt`), since the system pointer cannot be sent to a window that may not be in front, as `drop` does when no OLE target is reachable; fails when the control is not found shown or is not a stage |
 | `{"pick": "<path>"}` | answer the next file or folder picker with this path, relative to the work directory |
 | `{"answer": "<dialog button>"}` | answer the next dialog |
 | `{"expect_list": "<automation id>", "rows": [...]}` | rows in order, cell by cell |
