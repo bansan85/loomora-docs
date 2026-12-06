@@ -10,7 +10,7 @@ Speed-up record of spec 009 (quickstart section 9, spike S-G1 of research D8), o
 - Processor, memory and Windows build of the machine: development PC, Intel Core i5-8300H (4 cores, 8 threads), memory not recorded, Windows 11 Pro 10.0.26300
 - Graphics adapter: name, driver version, Direct3D feature level, dedicated video memory (from the capability report): NVIDIA GeForce GTX 1050 Ti, driver 32.0.15.8266, feature level not recorded, 4007 MB dedicated video memory
 - Command and arguments, with the `gpu_adapter` value (`hardware` or `software`): `loomora_tests.exe "[.gpu-hardware]"`. The GPU requests of the reference case name `gpu_adapter` `hardware`, and the CPU requests carry no adapter field. The same tag also runs the Stop test on the GPU.
-- Repetitions, and how each time was taken: one hardware run of the tag (81 assertions, all pass). In the reference case, each engine is timed once, from after job creation to the end of `loomora_path_job_advance`, with the steady clock. The test reads the capability report before the timer starts. The Stop test requests a Stop after about 500 lines and measures the time from that request to the return of `loomora_path_job_advance`. Spike S-G1 ran once at each canvas size, plus one earlier run at 5000 px with 250 nails. Each spike configuration has one warm-up batch of 256 lines, then three measured batches of 256 lines. Ms per line is the mean over the 768 measured lines (research.md). The GPU batch time includes recording, submission, wait and readback, and the CPU time covers `GreedySearch::run` only.
+- Repetitions, and how each time was taken: one hardware run of the tag (81 assertions, all pass). In the reference case, each engine is timed once, from after job creation to the end of `loomora_path_job_advance`, with the steady clock. The test reads the capability report before the timer starts. The Stop test requests a Stop after about 500 lines and measures the time from that request to the return of `loomora_path_job_advance`. Spike S-G1 ran once at each canvas size in this campaign. The spike run of T021 (research D8, same machine and driver) gives the 5000 px rows for 50, 250 and 1000 nails. Each spike configuration has one warm-up batch of 256 lines, then three measured batches of 256 lines. Ms per line is the mean over the 768 measured lines (research.md). The GPU batch time includes recording, submission, wait and readback, and the CPU time covers `GreedySearch::run` only.
 
 ## Results
 
@@ -39,10 +39,12 @@ Spike S-G1 loop: time per line of the loop only, the GPU loop against the CPU lo
 | Canvas | Nails | CPU ms per line | GPU ms per line | Ratio (CPU / GPU) |
 |---|---|---|---|---|
 | 5000 px | 50 | 8.6086 | 2.6185 | 3.3 |
+| 5000 px | 50 (spike run of T021, research D8) | 8.90 | 2.62 | 3.4 |
 | 5000 px | 250 | 24.3705 | 3.1851 | 7.7 |
-| 5000 px | 250 (earlier run) | 25.39 | 3.19 | 8.0 |
-| 5000 px | 1000 | not run | 4.3024 | not run |
-| 5000 px | 4000 | not run | 6.1830 | not run |
+| 5000 px | 250 (spike run of T021, research D8) | 25.39 | 3.19 | 8.0 |
+| 5000 px | 1000 (spike run of T021, research D8) | 117.41 | 4.31 | 27.3 (as printed) |
+| 5000 px | 1000 (this campaign, GPU only) | not run | 4.3024 | not run |
+| 5000 px | 4000 (this campaign, GPU only) | not run | 6.1830 | not run |
 | 512 px | 50 | 0.7291 | 0.2860 | 2.5 |
 | 512 px | 250 | 1.8254 | 0.2791 | 6.5 |
 
@@ -57,7 +59,7 @@ The reference project of spec 006 (250 nails, 512 x 512 target, photo mode, gree
   - WARP (software device), 100-line limit: identical results. Lines, stop reason, length and error are not recorded.
 - Differences between the two engines, reported as they are (the GPU results may differ, owner decision of 2026-12-06): none on the measured runs, on the hardware adapter or on WARP.
 - Speed on WARP: CPU 4.6 s, GPU 10.9 s at 100 lines. The GPU is slower on WARP. WARP is the software device, so this result says nothing about the hardware adapter.
-- Spec 006 benchmark: the spec 006 record gives 23.387 s (preparation plus run) for the capped 300 m run of this reference project, but it was made on commit d9597f3 with 747 lines and an error of 80.004 %, so its time does not compare directly with the 9.307 s above.
+- Spec 006 benchmark: the bench record gives 747 lines, a final error of 80.004 % and 23.387 s (preparation plus run) for the capped 300 m run, while this record gives 659 lines, a final error of 35.034079 % and 9.307 s on the CPU engine. The current `bench_path.cpp` differs from the hardware test in its target (grey gradient against RGB gradient), its budget (512 MiB against 1 GiB), its engine (`auto` against `cpu`) and its length cap (100000 m against 300 m). The 300 m run came from commit d9597f3, whose bench file is not checked here, so the owner must check that setup. The CPU and GPU engines agree inside this run (659 lines and error 35.034079 % on both), so the gap does not come from the GPU path.
 
 ## Auto threshold
 
@@ -68,7 +70,10 @@ Research D8 adds a threshold to "Auto" only where the GPU is slower than the CPU
 
 ## Status against the criteria
 
-- SC-001 (5 times faster): reached on the GPU loop at 250 nails (7.7 times at 5000 px, 6.5 times at 512 px). Not reached at 50 nails (3.3 times at 5000 px, 2.5 times at 512 px). On the whole job at the reference project it is not reached: 2.10 times (9.307 s against 4.423 s), because the CPU preparation is the same for both engines. Open for the owner (question Q27 of spec 009).
+- SC-001 (the target: 5 times faster), per nail count on the GPU loop:
+  - 250 nails and above, where a CPU value exists: reached (7.7 times at 5000 px and 6.5 times at 512 px at 250 nails, 27.3 times at 1000 nails in the T021 run).
+  - 50 nails: below the target (3.3 times at 5000 px, 2.5 times at 512 px).
+  - Whole job at the reference project: not reached, 2.10 times (9.307 s against 4.423 s), because the CPU preparation is the same for both engines. Open for the owner (question Q27 of spec 009).
 - SC-007 (one CPU wait per 10 lines): met, 9 waits for 659 lines.
 - SC-004 (stop within 1 s): met, 88.2 ms.
 
@@ -82,5 +87,5 @@ Research D8 adds a threshold to "Auto" only where the GPU is slower than the CPU
 - MinGW Windows 2000 build: not built, owner decision needed on the Windows 2000 build of the lock (question Q26 of spec 009).
 - Final residual: not recorded, the hardware test prints the final error only.
 - One-time costs (capability report, shader compile) inside the GPU time: not recorded.
-- CPU at 1000 and 4000 nails: not run in this campaign. research.md (Spike S-G1 result) lists a CPU value of 117.41 ms per line at 1000 nails from the T021 spike run, which this campaign did not measure. To be reconciled by the owner.
-- Repetitions: one hardware run and one spike run per canvas size, so no variance is measured.
+- CPU at 1000 nails in this campaign: not run. The 1000 nails CPU value comes from the T021 spike run only (research D8). CPU at 4000 nails: not run, in this campaign and in the T021 run.
+- Repetitions: one hardware run. Each spike size has one campaign run, and the 5000 px rows also have the T021 run, so no further variance is measured.
