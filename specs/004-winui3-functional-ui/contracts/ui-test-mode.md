@@ -28,7 +28,7 @@ JSON with `name`, `files` (optional: fixtures) and `steps`; the runner ignores t
 | `{"invoke": "<automation id>"}` | press a button through its invoke peer; fails if disabled |
 | `{"expect": "<automation id>", "value": v}` | read the control back and compare; on an InfoBar the value read is its Message text (`"contains": "<text>"` instead of `value` compares a part of the text) |
 | `{"expect_disabled": "<automation id>", "reason": "..."}` | disabled, named, reason in the help text, and an invoke is refused |
-| `{"expect_enabled": "<automation id>"}` | the control is found, then passes when it is enabled: its enabled state is read every 50 ms until it is enabled or the step timeout ends (a control enabled a moment after it is shown passes); fails with `expected enabled, read disabled` |
+| `{"expect_enabled": "<automation id>"[, "help": "<text>"]}` | the control is found, then passes when it is enabled (and, with `help`, when its help text contains the text): its enabled state is read every 50 ms until it is enabled or the step timeout ends (a control enabled a moment after it is shown passes); fails with `expected enabled, read disabled` |
 | `{"expect_absent": "<automation id>"}` | passes when the control is not found within the step timeout (it is looked up until the timeout ends); fails with `expected absent, read present` when it is found |
 | `{"pick": "<path>"}` | answer the next file or folder picker with this path, relative to the work directory |
 | `{"answer": "<dialog button>"}` | answer the next dialog |
