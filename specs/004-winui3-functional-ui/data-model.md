@@ -49,7 +49,7 @@ One small file per (project id, result id), named from both identifiers, in `<ap
 
 ## Application settings file
 
-`<appdata>/settings.json`: `theme` (`system|light|dark`), `winding` (`travel|dial|technical`), `pace_beep`, `visual_pulse`, `recent` (array of `{ path, title, opened_at }`, at most 10). Defaults when missing or corrupt. The Voice and Language options are shown disabled and are not stored (always off, English).
+`<appdata>/settings.json`: `theme` (`system|light|dark`), `winding` (`travel|dial|technical`), `pace_beep`, `visual_pulse`, `tip` (the index of the last tip the Tips dialog showed, absent until one was shown), `recent` (array of `{ path, title, opened_at }`, at most 10). Defaults when missing or corrupt. The Voice and Language options are shown disabled and are not stored (always off, English).
 
 ## Session (in memory)
 
