@@ -7,6 +7,7 @@ This page describes how Loomora is built: the engine (the backend), the code lay
 - One backend, written in strict C++11 (namespace `loomora`), in `core/`. Every interface uses it and none of them computes anything.
 - The only way in is a handwritten C API, `core/include/loomora.h`. The backend is the static library `libloomora.a`. Interfaces never include anything from `core/src`.
 - The backend is always compiled as C++11 (`CXX_STANDARD 11`, `CXX_STANDARD_REQUIRED ON`, `CXX_EXTENSIONS OFF`), set as a target property and never globally, so the standard of an interface never leaks into it.
+- The HLSL kernels of the GPU engine are the exception: they implement the greedy search a second time, on the GPU (ADR 0041).
 - Tests are in `core/tests/`: Catch2, `selftest` and the reference vectors in `vectors.json`.
 - At this stage the engine only builds the probe record and the greeting "Bonjour " followed by the input.
 
@@ -84,3 +85,4 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0038 | amendment of 0029 and 0033: optional `offset_mm` member of the `layouts` entries of `compute.json`, no version bump (proposed, pending owner validation) |
 | 0039 | amendment of 0026: Compute path transparency layers over the support colour, spool diameter per step, `compute_path.string_diameter_mm` and `compute_path.contrast` not required and ignored when present, no version bump (proposed, pending owner validation) |
 | 0040 | amendment of 0039: the transparency of a Compute path job is the spool's opacity, `compute_path.transparency` removed from `compute.json` and from the path request, the job result reports `opacity` (accepted) |
+| 0041 | GPU compute with Direct3D 12 and HLSL kernels loaded at run time, the exception to principle I for the kernels (accepted) |
