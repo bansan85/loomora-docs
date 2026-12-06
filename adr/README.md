@@ -86,3 +86,4 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0039 | amendment of 0026: Compute path transparency layers over the support colour, spool diameter per step, `compute_path.string_diameter_mm` and `compute_path.contrast` not required and ignored when present, no version bump (proposed, pending owner validation) |
 | 0040 | amendment of 0039: the transparency of a Compute path job is the spool's opacity, `compute_path.transparency` removed from `compute.json` and from the path request, the job result reports `opacity` (accepted) |
 | 0041 | GPU compute with Direct3D 12 and HLSL kernels loaded at run time, the exception to principle I for the kernels (accepted) |
+| 0042 | vector mode: Motif placement, optional layout member `motif`, result counts and stop reason 6, format stays 1.0, amends 0037 point 3, 0028 point 2 and spec 006 FR-018 (proposed, pending owner validation) |
