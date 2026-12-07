@@ -81,7 +81,7 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0034 | deterministic nail placement: integer micrometres, own generator, no transcendental function (accepted) |
 | 0035 | compositions in `compute.json`: stored fit and centring (amends 0025), kept when incomplete (exception to 0026), result snapshot, `loomora_composition_fit_check`; `LOOMORA_ABI_VERSION` stays 1 (accepted) |
 | 0036 | singular-point nails: the `targets` member removed (point 1 of 0028, fixed zones per placement), `edge.black_white_threshold` added (accepted) |
-| 0037 | amendment of 0026: `compute_path.mode` follows the picture of the composition (`vector` for solid shapes once delivered, `photo` until then), no picture type control on the Compute path page (accepted) |
+| 0037 | amendment of 0026: `compute_path.mode` follows the picture of the composition (`vector` for solid shapes), no picture type control on the Compute path page (accepted) |
 | 0038 | amendment of 0029 and 0033: optional `offset_mm` member of the `layouts` entries of `compute.json`, no version bump (proposed, pending owner validation) |
 | 0039 | amendment of 0026: Compute path transparency layers over the support colour, spool diameter per step, `compute_path.string_diameter_mm` and `compute_path.contrast` not required and ignored when present, no version bump (proposed, pending owner validation) |
 | 0040 | amendment of 0039: the transparency of a Compute path job is the spool's opacity, `compute_path.transparency` removed from `compute.json` and from the path request, the job result reports `opacity` (accepted) |

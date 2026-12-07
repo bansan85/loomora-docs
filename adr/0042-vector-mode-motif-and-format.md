@@ -29,8 +29,8 @@ The format needs three additions: the motif of a layout, the counts of a vector 
 
 ## Amendments
 
-- **ADR 0037 point 3.** The engine computes vector runs on the CPU for the engine choices `auto` and `cpu`. The choice `gpu` is refused with the reason "vector runs on the CPU only" (FR-014). The Compute path page keeps `VectorDelivered` false, so a solid-shapes composition is still computed as a photograph on that page.
-- **Spec 006 FR-018.** The vector picture type is delivered by spec 010. The Compute path page keeps it switched off until a later change sets `VectorDelivered`.
+- **ADR 0037 point 3.** The engine computes vector runs on the CPU for the engine choices `auto` and `cpu`. The choice `gpu` is refused with the reason "vector runs on the CPU only" (FR-014). The Compute path page sets `VectorDelivered` to true, so a solid-shapes composition is computed in the `vector` mode on that page.
+- **Spec 006 FR-018.** The vector picture type is delivered by spec 010. The Compute path page shows it as on (`VectorDelivered` true).
 - **ADR 0028 point 2.** Triangulation takes the object `triangulation` with the member `spacing_mm` (default 10). Spec 010 gives triangulation this parameter (spec 010, Fill Pattern Parameters). The rule that triangulation takes no object no longer holds.
 
 ## Consequences

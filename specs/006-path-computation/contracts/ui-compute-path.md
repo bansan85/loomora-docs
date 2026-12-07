@@ -14,7 +14,7 @@ Other UIs (Legacy, Android, web, Linux, Apple, Windows MAUI) are out of scope: t
 | Nail layout (picker) | project editable and no run | the layout's nail count is shown; "At least 2 nails" |
 | Start nail (picker, default: first nail of the layout) | project editable, no run, layout chosen | "Choose a nail of the layout" |
 | Spools (list `compute.spool-list`, multi-select on the prototype; exactly one is allowed) | project editable and no run | "Add a spool first" when the project has none; "Select one spool" when the selection is not exactly one |
-| Picture type: no control (ADR 0037). The mode of the job is `photo`; a solid-shapes picture is computed as a photograph while `vector` is planned (`VectorDelivered` false) | never changed in this feature; the picture type is changed on the Images page | none: the job text says "solid shapes, computed as a photograph" |
+| Picture type: no control (ADR 0037). The mode of the job is `vector` for a solid-shapes picture and `photo` otherwise (`VectorDelivered` true, ADR 0042) | never changed in this feature; the picture type is changed on the Images page | none: the job text says "solid shapes" for a vector job |
 | Algorithm ("Greedy line search" only; LSQR and metaheuristic disabled) | never changed in this feature | "Least squares: planned", "Metaheuristic: planned" |
 | Number of lines, Maximum string length (m), Error threshold (%), Transparency, String diameter (mm), Contrast, Resolution, Engine (auto, CPU; GPU disabled) | no run | the field's allowed range from `loomora_path_validate` |
 | Weaving strategy (sequential only; interleaved disabled) | never changed in this feature | "Interleaved weaving: planned (several spools)" |
