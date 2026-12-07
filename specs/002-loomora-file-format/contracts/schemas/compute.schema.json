@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "loomora compute.json",
-  "description": "Compute parameters of the project (ADR 0029; members, closed lists and ranges of ADR 0025, 0026, 0028, 0033, 0035, 0036, 0038 and 0039). The reader also checks what a schema cannot express: high_threshold not below low_threshold; the identifiers, which name items of the project and are pruned with a warning, except the references of a composition, which are kept with the warning jobs.composition_incomplete (ADR 0035); the byte length of computed_name, result_name and the composition name (UTF-8 bytes, as the other names); the value of each identifier key of layouts, images and compositions (at most 4294967295). A schema maxLength counts characters and only bounds the byte length.",
+  "description": "Compute parameters of the project (ADR 0029; members, closed lists and ranges of ADR 0025, 0026, 0028, 0033, 0035, 0036, 0038, 0039 and 0042). The reader also checks what a schema cannot express: high_threshold not below low_threshold; the identifiers, which name items of the project and are pruned with a warning, except the references of a composition, which are kept with the warning jobs.composition_incomplete (ADR 0035); the byte length of computed_name, result_name and the composition name (UTF-8 bytes, as the other names); the value of each identifier key of layouts, images and compositions (at most 4294967295). A schema maxLength counts characters and only bounds the byte length.",
   "type": "object",
   "required": [
     "version"
@@ -706,6 +706,27 @@
         "compare_strategies": {
           "type": "boolean"
         },
+        "pairing": {
+          "enum": [
+            "greedy_local",
+            "exact"
+          ],
+          "default": "greedy_local",
+          "description": "Pairing of the doubled strings of a vector run (spec 010, FR-021, research R-09). Allowed for triangulation and polygonal_patterns only. exact uses LEMON. Absent: greedy_local."
+        },
+        "triangulation": {
+          "type": "object",
+          "description": "Parameters of the triangulation pattern (spec 010). Allowed only when fill_pattern is triangulation. Absent: the default of each member.",
+          "additionalProperties": false,
+          "properties": {
+            "spacing_mm": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10
+            }
+          }
+        },
         "hatching": {
           "type": "object",
           "required": [
@@ -916,6 +937,47 @@
               "required": [
                 "metaheuristic"
               ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "fill_pattern"
+            ],
+            "properties": {
+              "fill_pattern": {
+                "not": {
+                  "const": "triangulation"
+                }
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "triangulation"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "pairing"
+            ]
+          },
+          "then": {
+            "required": [
+              "fill_pattern"
+            ],
+            "properties": {
+              "fill_pattern": {
+                "enum": [
+                  "triangulation",
+                  "polygonal_patterns"
+                ]
+              }
             }
           }
         }
