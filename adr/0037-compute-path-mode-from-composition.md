@@ -14,7 +14,7 @@ The picture type of an image is already stored for each image, in `images.<id>.a
 
 1. The Compute path page has no picture type control. `compute_path.mode` is `vector` when the picture of the chosen composition has the type `solid_shapes`, and `photo` otherwise (a photograph, or a picture with no type saved). The page sets the mode from the composition each time it saves its parameters.
 2. The fill pattern section is shown for `vector`, and the algorithm sections for `photo`.
-3. `vector` stays planned (spec 006, FR-018), and the engine refuses it (`core/src/path/request.cpp`). Until the vector mode is delivered, a composition whose picture is `solid_shapes` is computed in the `photo` mode, as the page did before this decision for any picture with a saved type. The job text says "solid shapes, computed as a photograph". The page constant `VectorDelivered` (false) switches the mode back to `vector` when the engine delivers it.
+3. A composition whose picture is `solid_shapes` is computed in the `vector` mode, which spec 010 delivers (ADR 0042). The page constant `VectorDelivered` (true) selects this mode. Set it to false to compute such a picture in the `photo` mode again, with the job text "solid shapes, computed as a photograph".
 4. The picture type stays on the Images page, per image (spec 007, FR-017). Changing it changes the mode of each job whose composition uses that picture, at the next save of the job's parameters.
 
 ## Rejected alternatives
@@ -24,6 +24,6 @@ The picture type of an image is already stored for each image, in `images.<id>.a
 
 ## Consequences
 
-- The engine is unchanged. It still accepts `photo` and `vector` as ADR 0026 defines them, and refuses `vector` until it is delivered.
+- The engine is unchanged by this record. It accepts `photo` and `vector` as ADR 0026 defines them (`vector` since spec 010, ADR 0042).
 - The UI contract of spec 006 (`contracts/ui-compute-path.md`) and FR-018 of its spec follow the new behaviour.
 - Implementation: branch `feat/compute-path-picture-from-image` in the main repository (tests first, then the page and the icon). The scenario tests `tests/ui/scenarios/compute-path.json` and `tests/ui/scenarios/disabled-features.json` now check that the control is absent. They are written, not run. A solid-shapes fallback has no scenario yet: no fixture holds a solid-shapes picture (open point in `compute-path.json`).
