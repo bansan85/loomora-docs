@@ -1,6 +1,6 @@
 # ADR 0043: Motif corner nails and the vector run
 
-- **Status**: proposed (pending owner validation)
+- **Status**: accepted (owner decision, 2026-12-08)
 - **Date**: 2026-12-08
 - **Amends**: ADR 0042 point 2 (layout member `motif`, the nails of a motif layout) and ADR 0028
 - **Spike / requirement**: spec `specs/010-vector-path-cpu` (in the main repository), FR-019, and the owner decision of 2026-12-08
