@@ -107,7 +107,7 @@ A mesh has at least 3 `vertices` and at least 1 `triangles`. `source.name` is at
 
 `layout.json`: `{ "id": 1, "name": "Circle 200", "frame": 1, "nail_count": 200, "x_mm": 0, "y_mm": 0 }`. `x_mm` and `y_mm` are numbers in millimetres, the offset of the layout on its support, in the sign convention of the nails; they are always written, and read as 0 when absent.
 
-`nails.json`: `{ "nails": [ {"id":0,"x":250,"y":0,"diameter":2,"kind":"boundary"}, … ] }`. A 3D nail adds `z`, `axis` `[x,y,z]`, `length`, `side`, `face` `{ "triangle": n, "u": f, "v": f }`; `label` is optional. One nail per array element, written on the same line as the array (no line break between nails).
+`nails.json`: `{ "nails": [ {"id":0,"x":250,"y":0,"diameter":2,"kind":"boundary"}, … ] }`. A 3D nail adds `z`, `axis` `[x,y,z]`, `length`, `side`, `face` `{ "triangle": n, "u": f, "v": f }`; `label` is optional. `corner` is optional and written only when `true`. One nail per array element, written on the same line as the array (no line break between nails).
 
 ### 4.4 `image.json`
 
