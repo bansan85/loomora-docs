@@ -253,6 +253,10 @@
                   "interior"
                 ]
               },
+              "corner": {
+                "type": "boolean",
+                "description": "Sharp corner of the picture contour, placed by a motif placement (spec 010, ADR 0043). Written only when true. Absent: false."
+              },
               "label": {
                 "type": "string",
                 "maxLength": 64
