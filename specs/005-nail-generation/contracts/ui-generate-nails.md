@@ -1,3 +1,4 @@
+Superseded by spec 011 (ADR 0044) for the nail pages.
 # Contract: Compute nails page, Generate nails
 
 **Scope**: the WinUI 3 prototype page `ui/modern/windows-winui3/Prototype/Pages/ComputeNailsPage.xaml` and its code-behind, as bound by spec 004 (`ProjectSession`). The UI holds no rule (principle II): it reads the controls, calls the backend (`contracts/c-api-placement.md`), shows the messages and the result, and writes the parameters and the layout through the editor.
