@@ -131,7 +131,7 @@ Rules V1 to V6 come from the owner's notes. Texts with `<...>` are filled in at 
 | `gpu_engine` | Engine GPU is refused for a vector request (FR-014). | Run | vector runs on the CPU only |
 | `not_solid_shapes` | The picture is a photograph (FR-013, ADR 0037). | Compute nails, run | the picture is not solid shapes |
 | `no_solid_shape` | The layout has no outline inside it. | Run | no solid shape lies in the layout |
-| `no_nail_in_shape` | No nail of the layout lies in the shape (contour layout). | Run | no nail of the layout lies in the shape |
+| `no_nail_in_shape` | No nail of the job lies in the shape. The nails are those of the layout, or those of the `nails` member of the request when it gives one. | Run | no nail of the layout lies in the shape |
 | `pattern_not_vector` | `fill_pattern` is `none`. | Run | fill_pattern `<token>` is not a vector pattern: choose hatching, triangulation, polygonal_patterns or eulerian_path |
 | `parameter_out_of_range` | A value is outside its range in section 2 (FR-013). | Compute nails, run | `<member>` (`<value>` `<unit>`) is outside the range `<min>` to `<max>` `<unit>` |
 | `too_many_decimals` | A value has more than 3 decimals. | Compute nails, run | `<member>` has more than 3 decimals |
