@@ -363,7 +363,8 @@
             "outline",
             "edge",
             "density",
-            "mesh"
+            "mesh",
+            "motif"
           ]
         },
         "computed_name": {
@@ -587,7 +588,8 @@
                 "enum": [
                   "edge",
                   "density",
-                  "mesh"
+                  "mesh",
+                  "motif"
                 ]
               }
             }
@@ -596,6 +598,58 @@
             "required": [
               "image"
             ]
+          }
+        },
+        {
+          "description": "A picture-dependent fill (ADR 0044) reads the picture of its composition, so the entry stores no nails for it.",
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "placement"
+                ],
+                "properties": {
+                  "placement": {
+                    "enum": [
+                      "edge",
+                      "density",
+                      "motif"
+                    ]
+                  }
+                }
+              },
+              {
+                "required": [
+                  "placement",
+                  "mesh"
+                ],
+                "properties": {
+                  "placement": {
+                    "const": "mesh"
+                  },
+                  "mesh": {
+                    "required": [
+                      "contours"
+                    ],
+                    "properties": {
+                      "contours": {
+                        "const": true
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "composition"
+            ],
+            "properties": {
+              "nails": {
+                "not": {}
+              }
+            }
           }
         }
       ]
