@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "loomora compute.json",
-  "description": "Compute parameters of the project (ADR 0029; members, closed lists and ranges of ADR 0025, 0026, 0028, 0033, 0035, 0036, 0038, 0039 and 0042). The reader also checks what a schema cannot express: high_threshold not below low_threshold; the identifiers, which name items of the project and are pruned with a warning, except the references of a composition, which are kept with the warning jobs.composition_incomplete (ADR 0035); the byte length of computed_name, result_name and the composition name (UTF-8 bytes, as the other names); the value of each identifier key of layouts, images and compositions (at most 4294967295). A schema maxLength counts characters and only bounds the byte length.",
+  "description": "Compute parameters of the project (ADR 0029; members, closed lists and ranges of ADR 0025, 0026, 0028, 0033, 0035, 0036, 0038, 0039, 0042 and 0044). The reader also checks what a schema cannot express: high_threshold not below low_threshold; the identifiers, which name items of the project and are pruned with a warning, except the references of a composition, which are kept with the warning jobs.composition_incomplete (ADR 0035); the byte length of computed_name, result_name and the composition name (UTF-8 bytes, as the other names); the value of each identifier key of layouts, images and compositions (at most 4294967295). A schema maxLength counts characters and only bounds the byte length.",
   "type": "object",
   "required": [
     "version"
@@ -314,345 +314,354 @@
                 ]
               }
             }
-          }
-        }
-      }
-    },
-    "compute_nails": {
-      "type": "object",
-      "required": [
-        "frame",
-        "layout",
-        "placement",
-        "computed_name",
-        "count",
-        "seed"
-      ],
-      "properties": {
-        "frame": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 4294967295
-        },
-        "layout": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 4294967295
-        },
-        "image": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 4294967295
-        },
-        "composition": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 4294967295
-        },
-        "count": {
-          "type": "integer",
-          "minimum": 5,
-          "maximum": 100000
-        },
-        "seed": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{16}$"
-        },
-        "placement": {
-          "enum": [
-            "outline",
-            "edge",
-            "density",
-            "mesh",
-            "motif"
-          ]
-        },
-        "computed_name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 256
-        },
-        "edge": {
-          "type": "object",
-          "required": [
-            "detector",
-            "low_threshold",
-            "high_threshold"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "detector": {
-              "enum": [
-                "canny",
-                "sobel"
-              ]
-            },
-            "low_threshold": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 255
-            },
-            "high_threshold": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 255
-            },
-            "black_white_threshold": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 255
-            }
-          }
-        },
-        "density": {
-          "type": "object",
-          "required": [
-            "method",
-            "percent"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "method": {
-              "enum": [
-                "blue_noise",
-                "voronoi_halftoning",
-                "poisson_disk_sampling"
-              ]
-            },
-            "percent": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            }
-          }
-        },
-        "mesh": {
-          "type": "object",
-          "required": [
-            "method",
-            "grid_spacing_mm"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "method": {
-              "enum": [
-                "adaptive_grid",
-                "delaunay_triangulation"
-              ]
-            },
-            "grid_spacing_mm": {
-              "type": "number",
-              "minimum": 1,
-              "maximum": 100
-            },
-            "contours": {
-              "type": "boolean"
-            }
-          }
-        }
-      },
-      "allOf": [
-        {
-          "if": {
-            "required": [
-              "placement"
-            ],
-            "properties": {
-              "placement": {
-                "const": "outline"
-              }
-            }
           },
-          "then": {
-            "not": {
-              "anyOf": [
-                {
-                  "required": [
-                    "edge"
-                  ]
-                },
-                {
-                  "required": [
-                    "density"
-                  ]
-                },
-                {
-                  "required": [
-                    "mesh"
-                  ]
-                }
-              ]
-            }
-          }
-        },
-        {
-          "if": {
+          "fill": {
+            "description": "The fill of a composition (ADR 0044): the placement, its count and seed, and the object of the placement. A fill that reads the picture is a dependent fill. A fill never stores a nail list.",
+            "type": "object",
             "required": [
-              "placement"
-            ],
-            "properties": {
-              "placement": {
-                "const": "edge"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "edge"
-            ],
-            "not": {
-              "anyOf": [
-                {
-                  "required": [
-                    "density"
-                  ]
-                },
-                {
-                  "required": [
-                    "mesh"
-                  ]
-                }
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "placement"
-            ],
-            "properties": {
-              "placement": {
-                "const": "density"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "density"
-            ],
-            "not": {
-              "anyOf": [
-                {
-                  "required": [
-                    "edge"
-                  ]
-                },
-                {
-                  "required": [
-                    "mesh"
-                  ]
-                }
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "placement"
-            ],
-            "properties": {
-              "placement": {
-                "const": "mesh"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "mesh"
-            ],
-            "not": {
-              "anyOf": [
-                {
-                  "required": [
-                    "edge"
-                  ]
-                },
-                {
-                  "required": [
-                    "density"
-                  ]
-                }
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "placement"
+              "placement",
+              "count"
             ],
             "properties": {
               "placement": {
                 "enum": [
+                  "outline",
                   "edge",
                   "density",
                   "mesh",
                   "motif"
                 ]
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "image"
-            ]
-          }
-        },
-        {
-          "description": "A picture-dependent fill (ADR 0044) reads the picture of its composition, so the entry stores no nails for it.",
-          "if": {
-            "anyOf": [
-              {
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 100000
+              },
+              "seed": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{16}$"
+              },
+              "edge": {
+                "type": "object",
                 "required": [
-                  "placement"
+                  "detector",
+                  "low_threshold",
+                  "high_threshold"
                 ],
+                "additionalProperties": false,
                 "properties": {
-                  "placement": {
+                  "detector": {
                     "enum": [
-                      "edge",
-                      "density",
-                      "motif"
+                      "canny",
+                      "sobel"
+                    ]
+                  },
+                  "low_threshold": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "high_threshold": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "black_white_threshold": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 255
+                  }
+                }
+              },
+              "density": {
+                "type": "object",
+                "required": [
+                  "method",
+                  "percent"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "method": {
+                    "enum": [
+                      "blue_noise",
+                      "voronoi_halftoning",
+                      "poisson_disk_sampling"
+                    ]
+                  },
+                  "percent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                }
+              },
+              "mesh": {
+                "type": "object",
+                "required": [
+                  "method",
+                  "grid_spacing_mm"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "method": {
+                    "enum": [
+                      "adaptive_grid",
+                      "delaunay_triangulation"
+                    ]
+                  },
+                  "grid_spacing_mm": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "contours": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "motif": {
+                "type": "object",
+                "description": "The motif object of the motif placement (spec 010). Its members are checked by the placement parser."
+              },
+              "nails": {
+                "not": {},
+                "description": "Not allowed on any fill (ADR 0044, point 5)."
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "required": [
+                    "placement"
+                  ],
+                  "properties": {
+                    "placement": {
+                      "const": "outline"
+                    }
+                  }
+                },
+                "then": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "edge"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "density"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "mesh"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "motif"
+                        ]
+                      }
                     ]
                   }
                 }
               },
               {
-                "required": [
-                  "placement",
-                  "mesh"
-                ],
-                "properties": {
-                  "placement": {
-                    "const": "mesh"
-                  },
-                  "mesh": {
-                    "required": [
-                      "contours"
-                    ],
-                    "properties": {
-                      "contours": {
-                        "const": true
-                      }
+                "if": {
+                  "required": [
+                    "placement"
+                  ],
+                  "properties": {
+                    "placement": {
+                      "const": "edge"
                     }
                   }
+                },
+                "then": {
+                  "required": [
+                    "edge"
+                  ],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "density"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "mesh"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "motif"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "placement"
+                  ],
+                  "properties": {
+                    "placement": {
+                      "const": "density"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "density"
+                  ],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "edge"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "mesh"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "motif"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "placement"
+                  ],
+                  "properties": {
+                    "placement": {
+                      "const": "mesh"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "mesh"
+                  ],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "edge"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "density"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "motif"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "placement"
+                  ],
+                  "properties": {
+                    "placement": {
+                      "const": "motif"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "motif"
+                  ],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "edge"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "density"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "mesh"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "description": "A dependent fill (ADR 0044) reads the picture of its composition, so its seed fixes its nails (ADR 0034).",
+                "if": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "placement"
+                      ],
+                      "properties": {
+                        "placement": {
+                          "enum": [
+                            "edge",
+                            "density",
+                            "motif"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "required": [
+                        "placement",
+                        "mesh"
+                      ],
+                      "properties": {
+                        "placement": {
+                          "const": "mesh"
+                        },
+                        "mesh": {
+                          "required": [
+                            "contours"
+                          ],
+                          "properties": {
+                            "contours": {
+                              "const": true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "seed"
+                  ]
                 }
               }
             ]
-          },
-          "then": {
-            "required": [
-              "composition"
-            ],
-            "properties": {
-              "nails": {
-                "not": {}
-              }
-            }
           }
         }
-      ]
+      }
     },
     "compute_path": {
       "type": "object",
