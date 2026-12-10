@@ -88,3 +88,4 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0041 | GPU compute with Direct3D 12 and HLSL kernels loaded at run time, the exception to principle I for the kernels (accepted) |
 | 0042 | vector mode: Motif placement, optional layout member `motif`, result counts and stop reason 6, format stays 1.0, amends 0037 point 3, 0028 point 2 and spec 006 FR-018 (proposed, pending owner validation) |
 | 0043 | motif corner nails: optional nail member `corner` in `nails.json`, never paired by a vector run, amends 0042 point 2 and 0028 (accepted) |
+| 0044 | nail zones shared, picture-dependent nails per composition and recomputed on use, one Nails page, amends 0033 points 1 to 3 and 6 and 0035 points 1 and 4, format stays 1.0, files saved before are not converted (accepted) |
