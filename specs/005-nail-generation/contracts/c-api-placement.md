@@ -100,6 +100,17 @@ LOOMORA_API void loomora_placement_free(loomora_placement *p);
 - `free` accepts `NULL`.
 - Records returned by `read`: `id` 1..N, `kind` 1, 2 or 3, `flags` 0, 2D fields zero, `axis` included (the reader's default for a 2D nail: (0, 0, 0)), positions quantised to 0.001 mm.
 
+### Fill check
+
+```c
+LOOMORA_API int loomora_fill_check(const char *picture_type, const char *fill, char *reason, size_t reason_size);
+```
+
+- Tells whether a fill is allowed on a picture type, by the fill table of spec 011 (`contracts/nails-format.md`, section 2). The names are case-sensitive: `picture_type` is `photograph`, `solid_shapes` or `none`, and `fill` is `outline`, `grid`, `edge`, `density`, `motif` or `mesh`.
+- Returns 1 when the fill is allowed and 0 when it is refused. A refusal writes its reason to `reason`, NUL-terminated and truncated to `reason_size`: `a fill needs a picture` for the picture `none`, `the picture is not solid shapes` for the others. With `reason_size` 0, nothing is written. An allowed fill writes nothing.
+- Returns -1 for a NULL `picture_type`, `fill` or `reason`, or for an unknown name, and writes nothing.
+- Allocates nothing and reads no state. It needs no editor, and no exception leaves it.
+
 ## Behaviour contract
 
 | Case | Result |
@@ -131,4 +142,5 @@ LOOMORA_API void loomora_placement_free(loomora_placement *p);
 
 - `core/tests/format/header_c89.c` and `header_cpp98.cpp` include the new header, with its seven functions.
 - `core/tests/placement/test_c_api.cpp`: each row of the behaviour table; the `validate` rows (tag `[validate]`): a valid input gives 0 with no output, the outline, the 4096-cell grid cap on the requested spacing, the bow-tie in each mode, the NULL pointers, and the agreement with `run` on each refusal; buffer sizing (`read` with a short buffer, `report` with `buf = NULL`); the handle is `NULL` after a failure; `free(NULL)`; `check` on an editor with a layout named "Taken" refuses the name "Taken" and accepts a new name, with the editor's layouts unchanged; `check` with a NULL editor is refused; `run` with the name "Taken" is refused before any progress callback is called.
+- `core/tests/placement/test_c_api_fill.cpp`: the allowed and refused fills of each picture type, the NULL and unknown names, and the reason written into buffers of sizes 0, 1, 9 and the reason length plus one.
 - `tools/check_std.py` stays green (no C++14 construct in the new sources).
