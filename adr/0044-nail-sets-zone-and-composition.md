@@ -19,8 +19,8 @@ Motif and grid following the contours are picture dependent because the geometry
 ## Decision
 
 1. **One Nails page** holds the wizard of five steps: source, zone and picture, fill, options, generate. It replaces the three pages.
-2. **Zone-only nails** are stored in the layout, which is the zone. The layout keeps its zone, its number of nails, its minimum distance, its diameter and its offset. Every composition that uses the zone shares its nails, shifted by the offset of the composition.
-3. **Picture-dependent nails** are not stored. A composition holds the settings of its fill (the placement and its parameters, as ADR 0028 defines them). The nails are recomputed from the picture as edited, the offset, the settings and the seed. ADR 0034 guarantees that the same inputs give the same nails.
+2. **Zone-only nails** are stored in the layout, which is the zone. The layout keeps its zone, its number of nails, its minimum distance, its diameter and its offset. Every composition that uses the zone shares its nails, shifted by the zone offset of ADR 0038.
+3. **Picture-dependent nails** are not stored. A composition holds the settings of its fill (the placement and its parameters, as ADR 0028 defines them). The nails are recomputed from the picture as edited, the zone offset, the settings and the seed. ADR 0034 guarantees that the same inputs give the same nails.
 4. **Picture types** limit the fills:
    - Photograph: outline, grid, along the contour of the picture, density.
    - Solid shapes: all six fills.
