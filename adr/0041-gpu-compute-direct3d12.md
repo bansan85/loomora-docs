@@ -2,7 +2,7 @@
 
 - **Status**: accepted (owner decisions, 2026-12-06)
 - **Date**: 2026-12-06
-- **Spike / requirement**: spec `specs/009-gpu-path-computation` (in the main repository), research D1, D8 and D13, FR-001 to FR-017. Requirements §2.3 and §2.4
+- **Spike / requirement**: spec `specs/009-gpu-path-computation` (in this repository), research D1, D8 and D13, FR-001 to FR-017. Requirements §2.3 and §2.4
 
 ## Context
 
