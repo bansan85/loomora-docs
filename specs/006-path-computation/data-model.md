@@ -41,6 +41,7 @@ The names are those of `compute.json` `compute_path` (contract `project-format.m
 | `image` | id | required | exists, has a target |
 | `spools` | array of one id | required | exactly one id, and it exists (the page's list is multi-select; none or several is refused with the field `spools`, research D15) |
 | `start_nail` | nail id or `null` | `null` = first nail of the layout | stored as a number in `compute.json`; checked against the chosen layout when a computation starts (field `start_nail`), never pruned on save |
+| `nails` | array of nail objects, in the layout form of `nails.json` (project-format §4.3) | absent = the nails of the layout | replaces the nails of the layout in the job, without the composition offset (spec 011, Q5). Each nail follows the rules of a layout nail, the count is at least 2 and each centre lies inside the frame. Not an array, or a refused nail: field `nails` |
 | `mode` | `photo` | `photo` | `vector` refused: field `mode` |
 | `algorithm` | `greedy` | `greedy` | `least_squares`, `metaheuristic` refused: field `algorithm` |
 | `line_count` | integer | 3000 | 1 to 100,000 |
