@@ -1,3 +1,4 @@
+Superseded by spec 011 (ADR 0044) for the nail pages.
 # Contract: Composition tab (WinUI 3)
 
 Follows the spec's "Interface direction" (colour tokens, type scale, wide and narrow layouts, copy). This file fixes what the code must expose: sections, states, automation ids and keyboard. Names follow the existing automation ids (`compute.support-combo`, and so on).
