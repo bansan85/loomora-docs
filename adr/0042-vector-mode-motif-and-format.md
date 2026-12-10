@@ -3,7 +3,7 @@
 - **Status**: proposed (pending owner validation)
 - **Date**: 2026-12-07
 - **Amends**: ADR 0037 point 3, spec 006 FR-018 and point 2 of ADR 0028 (triangulation takes an object, see Amendments)
-- **Spike / requirement**: spec `specs/010-vector-path-cpu` (in the main repository), FR-002, FR-003, FR-009, FR-010, FR-012, FR-016, FR-019 to FR-021, and the owner decisions of 2026-12-06
+- **Spike / requirement**: spec `specs/010-vector-path-cpu` (in this repository), FR-002, FR-003, FR-009, FR-010, FR-012, FR-016, FR-019 to FR-021, and the owner decisions of 2026-12-06
 
 ## Context
 
@@ -71,8 +71,8 @@ No validator, build or test was run for the schema changes. The schemas were wri
 
 ## Sources
 
-- `specs/010-vector-path-cpu/` in the main repository: spec.md, plan.md (ADR 0042 Outline), research.md (R-03 to R-17, C-4, C-7, C-9, C-10, O-2, O-5, O-6, O-7), data-model.md (sections 1 to 3), contracts/motif-layout.md and contracts/vector-run.md.
-- `specs/006-path-computation/` in the main repository: spec.md FR-018, research.md D14.
+- `specs/010-vector-path-cpu/` in this repository: spec.md, plan.md (ADR 0042 Outline), research.md (R-03 to R-17, C-4, C-7, C-9, C-10, O-2, O-5, O-6, O-7), data-model.md (sections 1 to 3), contracts/motif-layout.md and contracts/vector-run.md.
+- `specs/006-path-computation/` in this repository: spec.md FR-018, research.md D14.
 - ADR 0028, 0031, 0034, 0037, 0039 and 0040.
 - `specs/002-loomora-file-format/contracts/project-format.md` sections 4.5 and 5.1, and the schemas of `contracts/schemas/`.
 - `LICENSE`, `lemon/random.h` and `lemon/matching.h` of LEMON at commit `38f64dd324c7a6c4d08fca0f75e54700e5e56329`, read on 2026-12-07.
