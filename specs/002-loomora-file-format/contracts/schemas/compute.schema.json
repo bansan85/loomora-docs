@@ -63,18 +63,6 @@
         "properties": {
           "adjustments": {
             "type": "object",
-            "required": [
-              "brightness",
-              "contrast",
-              "gamma",
-              "blur",
-              "threshold",
-              "grayscale",
-              "invert",
-              "invert_mode",
-              "type",
-              "mode"
-            ],
             "properties": {
               "brightness": {
                 "type": "number",
@@ -197,8 +185,8 @@
               },
               "zoom": {
                 "type": "number",
-                "minimum": 50,
-                "maximum": 200
+                "minimum": 5,
+                "maximum": 2000
               },
               "pan": {
                 "type": "object",
@@ -228,23 +216,23 @@
                 "properties": {
                   "left": {
                     "type": "number",
-                    "minimum": 0,
-                    "maximum": 1
+                    "minimum": -10,
+                    "maximum": 10
                   },
                   "top": {
                     "type": "number",
-                    "minimum": 0,
-                    "maximum": 1
+                    "minimum": -10,
+                    "maximum": 10
                   },
                   "width": {
                     "type": "number",
                     "exclusiveMinimum": 0,
-                    "maximum": 1
+                    "maximum": 10
                   },
                   "height": {
                     "type": "number",
                     "exclusiveMinimum": 0,
-                    "maximum": 1
+                    "maximum": 10
                   }
                 }
               },
