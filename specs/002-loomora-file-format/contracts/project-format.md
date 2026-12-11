@@ -149,13 +149,15 @@ All integers are little-endian; floats are IEEE 754 binary32 (little-endian byte
 ### 5.1 `sequence.bin`
 
 ```text
-"LMSQ" | version u8 (=1) | header flags u8 (bit 0: levels present) | count varint (LEB128) | records… | CRC32 u32
-record: nail_id varint | flags u8 | level u8 (only if header bit 0; pass height, 0 = base)
+"LMSQ" | version u8 (=1) | header flags u8 (bit 0: levels present, bit 2: kinds present, bit 1 is reserved) | count varint (LEB128) | records… | CRC32 u32
+record: nail_id varint | flags u8 | level u8 (only if header bit 0; pass height, 0 = base) | kind u8 (only if header bit 2)
 flags:  bit 0     = rotation at this nail (0 = CW, 1 = CCW)
         bits 1–2  = type (0 segment, 1 start, 2 end, 3 reserved: rejected)
         bits 3–7  = spool index 0–30 into result.json "spools"; 31 = escape, followed by a varint index
+kind:   the string a record stands for in a vector run: 0 pattern, 1 duplicated, 2 joining
 ```
 
+- Header bit 2 adds one kind byte after each record. A vector run writes it (spec 010, [research R-17](../../010-vector-path-cpu/research.md)). A photographic run has no kind byte, and every record reads back as kind 0. A kind above 2 is rejected. A reader also rejects a header with bit 1 or bits 3–7 set.
 - The CRC-32 (zlib polynomial) covers every preceding byte of the entry. A varint is at most 5 bytes for a `u32` value; a longer or non-minimal encoding is rejected.
 - `count` MUST equal `result.steps` and the number of records; `nail_id` MUST be a nail of the result's layout; the spool index MUST be below the length of the selection.
 - Semantics are those of the requirements document §9.1: records are in weaving order; `start` attaches the spool's string to the nail; `segment` goes from the nail of the spool's previous record to `nail_id`, winding direction as indicated at `nail_id`, the rotation at the starting nail being that of the spool's previous record; `end` cuts or fixes the string. The step list of the machine export (§8.3 of the requirements) is rebuilt from it without loss.

@@ -308,7 +308,8 @@
             "type": "object",
             "required": [
               "placement",
-              "count"
+              "count",
+              "seed"
             ],
             "properties": {
               "placement": {
