@@ -117,7 +117,7 @@ A person runs Compute path on a composition. For a picture-dependent fill, the p
 
 ### Edge Cases
 
-- Changing the support shows the stored zone of the new support.
+- Changing the support lists the stored zones of the new support.
 - A picture-dependent fill finds no contour in the picture: the page refuses it with the reason, and nothing is stored.
 - A count larger than the zone can hold: the report gives the number placed and the number missing, with the reason. This is the behaviour of spec 005.
 - A circle zone with a diameter of 0 or less: refused.
@@ -130,8 +130,8 @@ A person runs Compute path on a composition. For a picture-dependent fill, the p
 
 - **FR-001**: The Nails page replaces the Nail layouts, Composition and Compute nails pages in the navigation. Those three pages are removed.
 - **FR-002**: The wizard has five steps in this order: support, zone and picture, fill, options, generate. A step can be reached with its label. Back and Next move one step.
-- **FR-003**: The stage shows the support, the picture as edited, the zone and the nails on every step. A zone is read only in the wizard. Zones are created on the Supports page.
-- **FR-004**: The support step chooses a support of the project. The zone and picture step shows the stored zone of that support, read only, and chooses an image of the project or none. The picture type comes from the Images page and is read only on the Nails page.
+- **FR-003**: The stage shows the support, the picture as edited, the zone and the nails on every step. Zones are created on the Supports page.
+- **FR-004**: The support step chooses a support of the project. The zone and picture step chooses one of the stored zones of that support, and an image of the project or none. The picture type comes from the Images page and is read only on the Nails page.
 - **FR-005**: A zone has a shape (rectangle, circle or a shape from a file), a size in millimetres, an offset x and y in millimetres (ADR 0038) and a minimum distance between nails.
 - **FR-006**: Six fills are defined: outline, grid, motif (hatching or triangulation), along the contour of the picture, density, and grid following the contours.
 - **FR-007**: The availability of a fill follows the picture type: outline and grid are always available; along the contour and density need a picture; motif and grid following the contours need solid shapes. An unavailable fill is disabled and shows its reason.
