@@ -24,7 +24,7 @@
 
 ## 3. Sharing of zone-only nails (spec US1)
 
-1. Create a zone with a grid fill. Generate and save.
+1. On the Supports page, create a zone. On the Nails page, choose it with a grid fill, generate and save.
 2. Set the zone offset to 10 mm on x, then add a composition on the same support that uses the zone.
 3. Expected: its nails are the zone's nails shifted by the zone offset.
 4. Try to delete the zone. Expected: refused, and the refusal names both compositions.

@@ -57,4 +57,4 @@ Not changed by this spec. Its type limits the fills (table in `contracts/nails-f
 
 ## State transitions
 
-None stored. The page holds the step of the wizard and the draft values until Save. Save writes the zone when it is new or changed, the composition and the fill settings. Generate computes the nails and reports them. Only a zone-only fill writes nails (to its zone).
+None stored. The page holds the step of the wizard and the draft values until Save. Save writes the composition and the fill settings. Generate computes the nails and reports them. Only a zone-only fill writes nails (to its zone).
