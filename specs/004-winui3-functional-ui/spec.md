@@ -110,7 +110,7 @@ A person imports a picture, crops and adjusts it, picks the support shape and it
 2. **Given** an imported picture, **When** the person crops, rotates and adjusts brightness, contrast, gamma, blur, grayscale, threshold and inversion, **Then** the preview and the stored target image follow, and the source picture is kept unchanged.
 3. **Given** a support shape of any listed type and its parameters, **When** the person edits them, **Then** the outline and the resolved polyline stored in the project match the preview.
 4. **Given** a layout, **When** the person adds, moves, relabels, removes or lists nails, or imports a CSV, TSV, JSON, SVG or DXF table, **Then** the layout holds exactly those nails; invalid rows are reported with their line and nothing is half-imported.
-5. **Given** the spools page, **When** the person adds, edits, reorders or removes a spool or chooses a palette (up to 12 colours), **Then** each spool keeps its name, colour, opacity, diameter and available length; colours always have a text name.
+5. **Given** the spools page, **When** the person adds, edits, reorders or removes a spool or chooses a palette (up to 12 colours), **Then** each spool keeps its name, colour, diameter and available length. Colours always have a text name. The opacity of a spool is set on the Compute path page.
 6. **Given** an input used by results, **When** the person modifies or removes it, **Then** the application lists the results that depend on it and asks for confirmation before deleting them; cancel changes nothing.
 
 ---
