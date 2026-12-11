@@ -9,8 +9,8 @@ Superseded by spec 011 (ADR 0044) for the nail pages.
 |---|---|---|
 | Support | always | the layout list is filtered to the frame |
 | Nail layout | always | the min distance and the diameter shown are the layout's |
-| Placement (4 radio buttons) | always | shows the panel of the placement; enables Image for edge, density, mesh |
-| Image | edge, density, mesh | the picture used; not required for outline. With no picture for edge, density or mesh, Generate nails is disabled and the refusal of `loomora_placement_validate` is shown beside it: `image: is required for edge, density and mesh`, with this control marked (field `image`) |
+| Placement (4 radio buttons) | always | shows the panel of the placement; enables Image for edge, density, mesh with contours |
+| Image | edge, density, mesh with contours | the picture used; not required for outline or for the grid (mesh without contours, ADR 0044). With no picture for edge, density or mesh with contours, Generate nails is disabled and the refusal of `loomora_placement_validate` is shown beside it: `image: is required for edge, density and mesh`, with this control marked (field `image`) |
 | Edge detector, Low threshold, High threshold | edge | Canny: both thresholds enabled; Sobel: thresholds disabled, with the reason, their values kept and valid (high not below low, either detector) |
 | Density method, Density (%) | density | |
 | Mesh, Grid spacing (mm) | mesh | |
