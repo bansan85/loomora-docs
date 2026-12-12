@@ -6,7 +6,7 @@
 
 ## Context
 
-A nail layout is an entry of `layouts` in `compute.json` (ADR 0029). Its members are `min_distance_mm` and `nail_diameter_mm` (ADR 0033, point 5 for the minimum distance). The official schema has no member that gives the position of a layout on its support. The Layouts page lets the person drag a layout, and the position reached has nowhere to be kept.
+A nail layout is an entry of `layouts` in `compute.json` (ADR 0029). Its members are `min_distance_mm` and `nail_diameter_mm` (ADR 0033, point 5 for the minimum distance). The official schema has no member that gives the position of a layout on its support. The Nails page does not move a stored zone: it is read only there. The offset of a new zone is set in the Nails wizard, before the zone is stored (specs/011-nails-wizard, FR-003 and FR-005).
 
 ADR 0035 stores the offset of a composition, which places a layout on its support. Its point 4 and its context also say that the nails of a layout keep their coordinates relative to the support centre. The owner decides that the position of the layout belongs to the layout itself: the position of its centre in the support frame, where the support centre is always (0, 0). Both offsets are therefore measured in the support frame. This record gives the rule and leaves the open point of Consequences to the owner.
 
@@ -41,7 +41,7 @@ Example of an entry, values in millimetres in the support frame:
 ## Consequences
 
 - The official schema `specs/002-loomora-file-format/contracts/schemas/compute.schema.json` gets `offset_mm` in the `layouts` entries: an object with the two required numbers `x` and `y`, the member itself not required. Its description says it is the centre of the layout in the support frame and cites this record. The schema edit is its own commit on the branch.
-- **Open point, default until the owner validates: do the layout offset and the composition offset add up?** ADR 0035 point 4 says the nails of a layout keep their coordinates relative to the support centre, and that the composition offset is applied when they are used. This record places the centre of the layout in the support frame. The default is that both apply: the layout offset places the layout centre in the support frame, and the composition offset (ADR 0035) is unchanged and applies on top. The core is not changed before the owner validates this record.
+- **Open point, decided: do the layout offset and the composition offset add up?** ADR 0035 point 4 says the nails of a layout keep their coordinates relative to the support centre, and that the composition offset is applied when they are used. This record places the centre of the layout in the support frame. The decision is that the offset belongs to the zone only, and a composition has no offset of its own. The core applies the layout offset only (specs/011-nails-wizard/question.md, Q6, line 77: "Decision applied: A").
 - The file shapes now match: `offset_mm` and the composition `offset` are both objects `{x, y}`. `composition_offset_mm` in `params_json` (ADR 0035, point 7) stays an array `[x, y]`; it is a parameter of the C API, not a member of the file, and this record does not change it.
 - A move does not regenerate the nails of the layout, as ADR 0035 point 4 says for the composition: the person regenerates them.
 - The implementation (the core, the Layouts page and the tests) is not in this record. Its tests are written first, as the project rule requires, and this record declares no fallback.
