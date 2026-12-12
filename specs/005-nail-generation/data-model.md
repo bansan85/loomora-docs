@@ -33,7 +33,7 @@ Member of `compute.json` (`"version": 1`, ADR 0029). Its member rules are those 
 | `targets.outer` | bool | Outer edge | `outline`, `edge`, `density`; must be `false` for `mesh` |
 | `targets.exclusions` | bool | Inner edges (exclusion zones) | `outline`, `edge`, `density`; must be `false` for `mesh` |
 | `targets.interior` | bool; `true` only for `density` and `mesh` (schema; FR-012) | Interior | `density`; required (`true`) for `mesh` |
-| `computed_name` | string, 1 to 256 bytes of UTF-8, unique among the layouts of the frame | Computed nails | creation |
+| `computed_name` | string, 1 to 256 bytes of UTF-8, unique among the layouts of the project | Computed nails | creation |
 | `edge.detector` | `canny` \| `sobel` | Edge detector | `edge` |
 | `edge.low_threshold`, `edge.high_threshold` | integers 0 to 255; both required with `edge`, whatever the detector; `high_threshold` at least `low_threshold` for both detectors (open point 6) | Low / High threshold | `edge` (the thresholds take effect for `canny` only) |
 | `density.method` | `blue_noise` \| `voronoi_halftoning` \| `poisson_disk_sampling` | Density method | `density` |
@@ -71,7 +71,7 @@ Assembled by the UI from the page and from the spec 004 shape and image modules;
 | `exclusions` | resolved exclusion polygons | each inside the outline (checked by the frame validator, spec 002), each coordinate at most 1,000,000 mm in absolute value (research R5; `field = "exclusions"` beyond) |
 | `gray` | adjusted picture as 8-bit luminance, row 0 at the top | present for `edge`, `density`, `mesh`; side at most 4096; `NULL` for `outline` |
 
-A refusal of `loomora_placement_check` has the message `<field>: <why>`: the JSON name of the first refused member (also written to `field`), then `": "`, then the reason in English, for example `computed_name: a layout of the frame already has this name`.
+A refusal of `loomora_placement_check` has the message `<field>: <why>`: the JSON name of the first refused member (also written to `field`), then `": "`, then the reason in English, for example `computed_name: a layout of the project already has this name`.
 
 ## 4. Placement output
 
