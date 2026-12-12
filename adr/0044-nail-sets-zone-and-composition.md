@@ -7,7 +7,7 @@
 
 ## Context
 
-Three pages hold one job: Nail layouts, Composition and Compute nails. A layout stores its zone and its nails. Generate nails replaces the nails of the layout, so a layout shared by two compositions cannot hold nails that depend on their pictures.
+The Nails page holds that job. It replaces the three pages: Nail layouts, Composition and Compute nails. A layout stores its zone and its nails. Generate nails replaces the nails of the layout, so a layout shared by two compositions cannot hold nails that depend on their pictures.
 
 The placements fall into two groups:
 
