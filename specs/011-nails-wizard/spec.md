@@ -117,7 +117,7 @@ A person runs Compute path on a composition. For a picture-dependent fill, the p
 
 ### Edge Cases
 
-- Changing the support resets the zone (rule in `contracts/nails-page.md`, section 5).
+- A change of support selects New zone (rule in `contracts/nails-page.md`, section 5).
 - A picture-dependent fill finds no contour in the picture: the page refuses it with the reason, and nothing is stored.
 - A count larger than the zone can hold: the report gives the number placed and the number missing, with the reason. This is the behaviour of spec 005.
 - A circle zone with a diameter of 0 or less: refused.
@@ -137,7 +137,7 @@ A person runs Compute path on a composition. For a picture-dependent fill, the p
 - **FR-007**: The availability of a fill follows the picture type: outline and grid are always available; along the contour and density need a picture; motif and grid following the contours need solid shapes. An unavailable fill is disabled and shows its reason.
 - **FR-008**: A zone-only fill (outline, grid) stores its nails in the zone when the nails are generated. Every composition that uses the zone shares them.
 - **FR-009**: A picture-dependent fill (along the contour of the picture, density, motif, grid following the contours) is computed from its composition: the picture as edited, the zone offset, the fill settings and the seed. Its nails are not written to any stored zone.
-- **FR-010**: A change to the picture or its adjustments changes the picture-dependent nails of that composition only. A change of the zone offset moves the zone nails of every composition on that zone and recomputes their picture-dependent nails. Stored zone nails keep their position relative to the zone.
+- **FR-010**: A change to the picture or its adjustments changes the picture-dependent nails of that composition only. Stored zones cannot change their offset on the Nails page (FR-003), so their nails keep their position relative to the zone. New zones get their offset in the wizard, before they are stored (FR-005).
 - **FR-011**: The same inputs (picture, adjustments, zone, zone offset, fill, parameters and seed) give the same nails (ADR 0034).
 - **FR-012**: The options are the number of nails (5 to 100,000, default 500), the nail diameter, and the minimum distance. Each fill adds only its own parameters: the density method (blue noise, Voronoi halftoning, Poisson disk sampling), the motif pattern and its parameters (spec 010), and the grid spacing for the grid and for the grid following the contours.
 - **FR-013**: Generate nails computes the nails and shows a report with the number placed and, when it is lower, the number missing and its reason. For a zone-only fill, the nails are stored in the zone. For a picture-dependent fill, no nail is stored.
