@@ -6,7 +6,7 @@
 
 ## Context
 
-Spec 007 adds a Composition tab (WinUI 3 only, FR-036). A composition is a named project item that combines a support, a nail layout placed on that support, and an image with its geometry and adjustments. The Nails page and Compute path take a composition as their input, and a result records the composition it was computed with (FR-030), so that editing a composition never silently changes an existing result.
+Spec 007 adds a Composition tab (WinUI 3 only, FR-036). The Composition tab was merged into the Nails page by spec 011 (ADR 0044), and the composition rules of this ADR still hold. A composition is a named project item that combines a support, a nail layout placed on that support, and an image with its geometry and adjustments. The Nails page and Compute path take a composition as their input, and a result records the composition it was computed with (FR-030), so that editing a composition never silently changes an existing result.
 
 Four forces shape the storage:
 
@@ -38,7 +38,7 @@ Four forces shape the storage:
 
 - The official schema `docs/implementation/specs/002-loomora-file-format/contracts/schemas/compute.schema.json` must be updated with these members before the format change is merged (FR-034). `next_composition_id` is required when `compositions` is present.
 - The amendment notes are added to ADR 0025 (decision 7, rule 7 in spec 007) and to ADR 0026 (point 2, pruning) when the owner accepts this record. Until then both records keep their text.
-- The containment check is never stored. It runs when a composition is saved in the tab, when a run starts and when a path is checked (data-model, validation rule 6).
+- The containment check is never stored. It runs when a composition is saved on the Nails page, when a run starts and when a path is checked (data-model, validation rule 6).
 - The new function is exported like the other `loomora_*` functions: the export lists (`loomora.exp`, `loomora.map`, the JNI and Emscripten lists) are extended, as ADR 0023 requires.
 - This record declares no fallback.
 - To verify, with the tests named in `specs/007-job-composition/contracts/c-api.md`: `core/tests/composition/` (the new function), the placement regression (the same parameters without an offset give the same nails), the path tests (the `composition` request and the disagreeing ids), `core/tests/jobs/`, the format compatibility test (a file with compositions opens in the previous reader and keeps them), and `run_vectors` (a file without compositions is byte-identical after a round trip).

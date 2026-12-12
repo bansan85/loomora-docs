@@ -1,5 +1,7 @@
 # Feature Specification: Composition tab (WinUI 3)
 
+Status: the Composition tab is merged into the Nails page (spec 011). The tab sections of this spec are superseded; the composition rules still hold.
+
 **Feature Branch**: `007-job-composition` (not created yet; no commit made)
 
 **Created**: 2026-11-27
