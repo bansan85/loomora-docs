@@ -188,14 +188,14 @@ A person computes again with the same project and parameters and expects the sam
 - The only algorithm delivered is the iterative greedy line search of requirements §5.2 (priority P0). The least-squares and metaheuristic algorithms and the vector picture type are later features; their choices stay visible and disabled (FR-018); a solid-shapes picture is computed as a photograph until the vector picture type is delivered (ADR 0037).
 - The minimum step between two nails of a segment is the minimum distance of the layout (`layouts.<lid>.min_distance_mm` in the official entry `compute.json`, ADR 0029: the single home of this value). Requirements §3.4 names the rule but no value; the owner may set another value later.
 - The maximum string length is the page value, in metres. The string length of a run is capped by the spool's available length when that length is set: the run stops there (stop reason: length limit), and the result records the length actually used.
-- The string diameter and transparency used by the computation are the page values; they start from the chosen spool's values.
+- The string diameter used by the computation is the page value. It starts from the chosen spool's diameter. The opacity is the chosen spool's, set in the Spools section of the page (ADR 0040).
 - The computation works on one spool, that is one colour. Multi-spool and multi-colour weaving (requirements §7) is a later feature.
 - Nail positions come from the chosen nail layout, however it was made (spec 005, spec 004 file, or any other source). The nail positioning algorithm is not part of this feature.
 - The stopping criteria are those of FR-005; their order is set out in data-model.md. The default error threshold is 1 % of the error before the first line.
 - The residual error is the squared difference between the target and the drawn picture, summed over the pixels of the mask; requirements §5.2 describes the step in words, and the exact measure is the one of the plan (research D1).
 - The standard resolution, the higher and lower levels are those of requirements §6.1.
 - The starting nail is the first nail of the layout unless the person selects another one (FR-004).
-- Transparency (measured string opacity) is used as stored in the project; its effect on the target image follows requirements §4 and §3.5. Contrast is stored from -100 to 100, default 0; its effect is set out in the clarifications of 2026-11-25.
+- The spool's opacity (measured string opacity) is used as stored in the project. Its effect on the target image follows requirements §4 and §3.5. Contrast is stored from -100 to 100, default 0. Its effect is set out in the clarifications of 2026-11-25.
 - The reference test images and the reference test project used by SC-001, SC-004 and SC-005 are supplied by the test battery of this feature; they are not part of the specification.
 - Results are used as stored and are never recomputed on open or export (spec 004, FR-016).
 - Determinism (FR-014) holds on each platform and toolchain. The same steps across the floor toolchains of the plan are checked; a difference is reported to the owner.

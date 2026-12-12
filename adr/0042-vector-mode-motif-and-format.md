@@ -9,7 +9,7 @@
 
 Spec 006 FR-018 and ADR 0037 point 3 say that the vector picture type is not delivered and that the engine refuses `vector`. Spec 010 delivers it. A vector run draws a solid-shape picture as one continuous sequence of steps with one fill pattern: hatching, triangulation, polygonal patterns or the Eulerian path. The run reuses the stop conditions, the result and the storage of the photographic run of spec 006.
 
-The nails of a pattern come from a **Motif placement** in Compute nails. The placement stores the pattern and its parameters in the layout, which makes it a motif layout. A layout placed along the contour of the shape is a contour layout. A run on a contour layout adds the nails that its pattern needs (FR-019).
+The nails of a pattern come from a **Motif placement** in the Nails page. The placement stores the pattern and its parameters in the layout, which makes it a motif layout. A layout placed along the contour of the shape is a contour layout. A run on a contour layout adds the nails that its pattern needs (FR-019).
 
 The format needs three additions: the motif of a layout, the counts of a vector result and stop reason 6. On 2026-12-06 the owner decided that these are additive members, that the format version stays 1.0 and that files written before this change may stop opening. The residual error of a vector run is the transmittance error of ADR 0039 point 4, which is still proposed.
 
@@ -61,7 +61,7 @@ The format needs three additions: the motif of a layout, the counts of a vector 
 
 1. **Step kind.** `sequence.bin` (spec 002, `project-format.md` section 5.1) has no field for the kind of a step: `pattern`, `duplicated` or `joining` (data-model E-6, research R-17). This record does not change `sequence.bin`. The counts are stored in `result.json`, but the kind of each step is not. The owner decides how the kind is stored.
 2. **Stop reason names.** A photographic result keeps its reason as a name in `settings.json` (spec 006, research D14). A vector result stores the integer of E-10 in `result.json`. The two conventions must be aligned or kept apart.
-3. **Motif choice of Compute nails.** `compute.json` has no member for the Motif choice before "Generate nails" (the pattern and its parameters). `compute_nails.placement` lists the four existing placements only. Spec 004 FR-022 requires the parameters of Compute to be saved (ADR 0028).
+3. **Motif choice of the Nails page.** `compute.json` has no member for the Motif choice before "Generate nails" (the pattern and its parameters). `compute_nails.placement` lists the four existing placements only. Spec 004 FR-022 requires the parameters of Compute to be saved (ADR 0028).
 4. **Result members not added.** The contract lists `string_length_m` and `residual_error_pct` as result members. This record adds neither. Both stay in `settings.json` (full profile only), as the photographic result keeps its length and its error there.
 5. **Unit of coordinates.** `added_nails` holds integer µm (data-model E-8). `layout.schema.json` types the coordinates of `nails.json` as plain numbers and does not state their unit (research C-10). The unit must be checked against ADR 0034.
 

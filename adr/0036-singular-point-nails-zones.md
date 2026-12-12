@@ -6,7 +6,7 @@
 
 ## Context
 
-The Compute nails page of ADR 0028 has three check boxes, "Outer edge", "Inner edges (exclusion zones)" and "Interior". Their values are stored as the object `targets` of `compute_nails` (ADR 0028, point 1, with the rule that `targets.interior` is `true` only for the placements `density` and `mesh`).
+The Nails page of ADR 0028 has three check boxes, "Outer edge", "Inner edges (exclusion zones)" and "Interior". Their values are stored as the object `targets` of `compute_nails` (ADR 0028, point 1, with the rule that `targets.interior` is `true` only for the placements `density` and `mesh`).
 
 Spec 008 adds the placement "Along the singular points of the image" (token `edge`, automation id `nails.placement-edges-radio`). It puts each nail on a singular point of the picture (a sharp corner or a curvature extremum of the shape), on the outer contour, on an exclusion contour or inside the layout. The zones a placement uses follow from its type. They are not a choice of the person: FR-012 fixes them for every placement. A check box that the page would show and the core would not use breaks the rule that what is stored is what is used (ADR 0025, decision 6; ADR 0028).
 
@@ -25,7 +25,7 @@ Owner decisions of 2026-11-28, in force from the same day.
 | Denser where the image is darker (`density`) | yes | yes | yes |
 | In a structured mesh (`mesh`) | yes | yes | yes |
 
-   The Compute nails page offers none of the three check boxes, for any placement. The stored computation holds no target zones. A project file that still holds a `targets` member opens: the member is ignored and is not written at the next save (FR-013). It is not a refusal. This replaces point 1 of ADR 0028 as a whole, including the rule on `targets.interior`. The other members of its point 1 (`computed_name` and the rest of `compute_nails`) stay as they are.
+   The Nails page offers none of the three check boxes, for any placement. The stored computation holds no target zones. A project file that still holds a `targets` member opens: the member is ignored and is not written at the next save (FR-013). It is not a refusal. This replaces point 1 of ADR 0028 as a whole, including the rule on `targets.interior`. The other members of its point 1 (`computed_name` and the rest of `compute_nails`) stay as they are.
 
 2. **`edge.black_white_threshold` is added.** The object `edge` (required for the placement `edge`, refused for the others, as in ADR 0025) gets one optional member, `black_white_threshold`, an integer from 0 to 255, the range of the other thresholds of the file.
    - It is written by the singular-point placement.

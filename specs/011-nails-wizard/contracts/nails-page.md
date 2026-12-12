@@ -12,28 +12,31 @@
 | Screen | Content |
 |---|---|
 | List | Compositions (name, support, zone, picture, fill, storage badge). Zones (name, support, offset, number of compositions using it). New item. |
-| Wizard | Five steps as below, with the stage on every step. Back, Next, and the summary line. |
+| Wizard | Five steps as below, with the stage on every step. Footer Back and Next buttons. Back is disabled on step 1. A back arrow button under the page title returns to the list. |
 
 ## 3. Wizard steps
 
-| # | Label | Controls | Source of the rule |
-|---|---|---|---|
-| 1 | Source | Support (A, B). Zone (a stored zone of the support, or new). Picture (photograph, solid shapes, none). | Frame and layout entries. Picture type from the Images page, read only. |
-| 2 | Zone and picture | For a new zone: shape, width (or diameter), height, offset x and y. For a stored zone: read only. Brightness of the picture when a picture is chosen. | Zone members (`contracts/nails-format.md`, section 3). |
-| 3 | Fill | Six fills, each with its storage badge and, when disabled, its reason. Parameters of the chosen fill only. | Availability from the core (section 2 of `nails-format.md`). |
-| 4 | Options | Number of nails (5 to 100,000), nail diameter, minimum distance. | Ranges from the core check. |
-| 5 | Generate | Summary, storage note of the fill, Generate nails, Save. | Storage rule of `nails-format.md`, section 1. |
+The steps are not numbered on the page.
+
+| Step | Controls | Source of the rule |
+|---|---|---|
+| Support | Drop-down list of the project's supports, each with the thumbnail and name shown in the Supports list. | Frame entries. |
+| Zone and picture | Zone: a radio button per stored zone of the chosen support, and a "New zone" radio button first in the list. "New zone" is enabled once a support is chosen. A new zone is drawn from boxes: shape, size, offset x and y. Its offset can be moved on the stage, and stored zones are read only (FR-003). Image: drop-down list of the project's images, each with its thumbnail and name, first item "No image". Under the Image box, the picture type from the Images page, as read-only text. Brightness of the picture when an image is chosen. | Zone members (`contracts/nails-format.md`, section 3). |
+| Fill | Six fills, each with its storage badge and, when disabled, its reason. Parameters of the chosen fill only. | Availability from the core (section 2 of `nails-format.md`). |
+| Options | Number of nails (5 to 100,000), nail diameter, minimum distance. | Ranges from the core check. |
+| Generate | Summary, storage note of the fill, Generate nails, Save. | Storage rule of `nails-format.md`, section 1. |
 
 ## 4. Storage badge
 
 | Fill | Badge | Storage note shown in step 5 |
 |---|---|---|
 | outline, grid | **Stored in the zone** (shared) | The nails are stored in the zone and shared by every composition that uses it. |
-| edge, density, motif, mesh with contours | **Recomputed on use** | The nails are recomputed when needed. Nothing is stored. The same inputs give the same nails. |
+| edge, density, motif, mesh with contours | **Recomputed on use** | The nails are recomputed when needed. No nail is stored. The same inputs give the same nails. |
 
 ## 5. Behaviour rules
 
-- A change of support resets the zone to a new zone.
+- A new composition starts with a new zone of the default size.
+- A change of support resets the zone to New zone. A support with no stored zone starts on New zone.
 - A change of picture to one that does not allow the chosen fill resets the fill to outline, and says so on the page.
 - Generate nails shows the run report (placed, missing, reason). For a picture-dependent fill, the nails stay in memory.
 - Save writes only what `nails-format.md` allows. A refused save shows the core's reason beside the button.
