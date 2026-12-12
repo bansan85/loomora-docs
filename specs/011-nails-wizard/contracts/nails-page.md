@@ -1,5 +1,7 @@
 # Contract: Nails page (WinUI 3, Modern UI)
 
+> **Superseded**: sections 2, 3 and 6 of this contract are replaced by `specs/012-nails-page-interface/contracts/nails-page.md` in the main repository (spec 012). The other sections are unchanged.
+
 **Scope**: what the Nails page shows and how it is driven. The page holds no rule of placement or storage (constitution II): availability, refusals and storage come from the core (`contracts/nails-format.md`).
 
 ## 1. Place in the navigation
