@@ -14,7 +14,7 @@ Additive functions over the conventions of `loomora.h` and `loomora_project.h`: 
 
 | Function | Purpose |
 |---|---|
-| `loomora_shape_resolve(json_params, points, cap_points, &count)` | outline type and parameters (circle, ellipse, rectangle, square, regular polygon, heart, drop, star, clover, crescent, free silhouette) to a closed polyline in mm, origin at the centre of the bounding box |
+| `loomora_shape_resolve(json_params, points, cap_points, &count)` | outline type and parameters (circle, ellipse, rectangle, square, regular polygon, heart, drop, star, clover, clover with a central disk, crescent, free silhouette) to a closed polyline in mm, origin at the centre of the bounding box |
 | `loomora_shape_validate(json_params, &report)` | ranges and the reason, by field |
 | `loomora_shape_frame_json(json_params, buf, cap)` | the `frame.json` outline and exclusion fields (parameters and resolved polyline), ready for `add_frame` / `replace_item` |
 
