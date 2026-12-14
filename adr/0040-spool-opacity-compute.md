@@ -6,7 +6,7 @@
 
 ## Context
 
-Each Compute path job has its own transparency, `compute_path.transparency`. It defaults to the opacity of the spool. The Compute path page shows it as "Transparency", while the spool shows the same value as "Opacity". Two fields hold one physical property.
+Each Compute path job has its own transparency, `compute_path.transparency`. It defaults to the opacity of the spool. The Compute path page shows it as "Opacity" in its Spools section, and the Spools page no longer has it. Two fields hold one physical property.
 
 ## Decision
 

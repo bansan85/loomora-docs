@@ -18,7 +18,7 @@ Each entry gives the decision, the reason and the alternatives. No `NEEDS CLARIF
 
 **Decision**: nothing is stored for a picture-dependent fill (ADR 0044, point 3). Save writes the settings in `compute_nails` only.
 
-**Reason**: the placement is deterministic (ADR 0034: same picture, settings and seed, same nails). A stored copy would need rewriting at each change of the picture, its adjustments or the zone offset.
+**Reason**: the placement is deterministic (ADR 0034: same picture, settings and seed, same nails). A stored copy would need rewriting at each change of the picture or its adjustments.
 
 **Alternatives**: a per-composition nails file or a nails member in `compute.json` (rejected: invalidation on every picture change). Measured cost of recomputation is the reason to revisit, not a reason to store now.
 
