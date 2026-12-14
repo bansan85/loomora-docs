@@ -33,6 +33,10 @@ Texts:
 - reason: "Line limit reached", "String limit reached", "Error threshold reached", "No line improves the picture", "Stopped by you", "No string can be drawn with these nails and parameters" (no admissible line from the start nail; nothing to save).
 - level: when the job uses a lower level than requested, a notice is shown when the run starts (before the first line): "Lower resolution used: memory is limited".
 
+## Strings on the stage
+
+The stage draws the strings of the job from `loomora_path_job_segments` (`c-api-path.md`): one segment per pair of consecutive steps, each with the two ends the core gives. The string layer shows the first segments, that is the strings drawn so far, as the run advances. The stage looks up no nail position for the strings.
+
 ## Session flows
 
 **Start**: the session calls `loomora_path_job_create` with the request JSON, the RGBA target (decoded by the Windows imaging service), and `available_bytes` (system memory, `Services/Memory.cs`). Then a worker thread (`Task.Run`) loops `loomora_path_job_advance(job, 50, cb, user)` until phase is `finished` or the call returns `LOOMORA_ERR_CANCELLED`. The callback returns 1 when Stop was pressed; it marshals progress to the UI thread (DispatcherQueue). If `loomora_path_job_create` returns `LOOMORA_ERR_NO_MEMORY`, the page shows "Not enough memory for this computation" and nothing starts.

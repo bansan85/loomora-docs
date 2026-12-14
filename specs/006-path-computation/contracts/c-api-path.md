@@ -1,6 +1,6 @@
 # Contract: path computation C API (`loomora_path.h`)
 
-New functions, additive: 14 functions in total, counting `loomora_path_api_version`. They follow the rules of the existing project API (spec 002, `contracts/c-api-project.md`): valid as C89 and C++98, `extern "C"`, `LOOMORA_API`, no C++ type or exception across the boundary, UTF-8 strings, caller-supplied buffers, negative error codes, opaque handles (ADR 0023). `LOOMORA_ABI_VERSION` stays 1. The header is included at the end of `loomora.h`, after `loomora_project.h`. A caller checks `loomora_path_api_version()` before use.
+New functions, additive: 15 functions in total, counting `loomora_path_api_version`. They follow the rules of the existing project API (spec 002, `contracts/c-api-project.md`): valid as C89 and C++98, `extern "C"`, `LOOMORA_API`, no C++ type or exception across the boundary, UTF-8 strings, caller-supplied buffers, negative error codes, opaque handles (ADR 0023). `LOOMORA_ABI_VERSION` stays 1. The header is included at the end of `loomora.h`, after `loomora_project.h`. A caller checks `loomora_path_api_version()` before use.
 
 ## Conventions specific to this API
 
@@ -91,6 +91,30 @@ int64_t loomora_path_job_step_count(const loomora_path_job *job);
    or with out == NULL the number of steps available. */
 int64_t loomora_path_job_read_steps(const loomora_path_job *job, uint64_t first, size_t count,
                                     loomora_step *out);
+
+/* One string per pair of consecutive steps: segment i joins step i and step i + 1 (from 0, in the
+   order of loomora_path_job_read_steps). The string is the tangent segment between the effective
+   circles (radius R + e/2) of its two nails: point a lies on the circle of step i, point b on the
+   circle of step i + 1, in mm, frame centre origin, X right, Y up. The segment is the straight tangent
+   only. The arcs of the string around the nails are not part of it. During a run, the segments are
+   those of the steps drawn so far. How a vector step with no admitted winding is drawn is open (ADR 0045).
+   Returns the number of strings (steps - 1, or 0 without a step). With out == NULL returns that number.
+   LOOMORA_ERR_CAPACITY when cap is below that number. LOOMORA_ERR_INVALID for a NULL job. */
+typedef struct {
+    double ax, ay;   /* point a, on the circle of step i */
+    double bx, by;   /* point b, on the circle of step i + 1 */
+} loomora_path_segment;    /* fixed layout, 32 bytes */
+
+int64_t loomora_path_job_segments(const loomora_path_job *job, loomora_path_segment *out, size_t cap);
+
+/* Drawings: the preview, the thumbnail and the canvas PNG draw the nails under the strings. A nail is an
+   opaque disc of the nail radius, in colour #808080. Each canvas pixel has a below colour: the nail colour
+   on a nail pixel, the support colour elsewhere. A string layer of opacity alpha (the opacity of the spool,
+   ADR 0040) lets (1 - alpha) of what lies below through. A canvas pixel crossed by strings with transmittance T,
+   the product of (1 - alpha) over the layers, has the colour T x below + (1 - T) x spool, where spool is the
+   colour of the spool. An averaged pixel has the mean of below_i x T_i over its canvas pixels i, plus
+   spool x (1 - mean of T_i). With no nail, below is the support colour everywhere, so the output is the
+   layer model alone. */
 
 /* Drawing of the sequence as RGBA8 on white, the longer side at most max_side pixels, for the
    page preview (at most 256 px). Each pixel is the mean of the job's canvas pixels it covers (the strings are
