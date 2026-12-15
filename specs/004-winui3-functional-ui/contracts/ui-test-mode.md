@@ -19,7 +19,7 @@ Exit status: 0 all passed (skips allowed and counted), 1 a failure, 2 usage or n
 
 ## Scenario file
 
-JSON with `name`, `files` (optional: fixtures) and `steps`; the runner ignores the descriptive keys `description` and `assumptions`. A step is one of:
+JSON with `name`, `files` (optional: fixtures), `deny_write_folders` (optional: folders relative to the work directory, which the runner creates and denies writes to for the current user during the scenario) and `steps`; the runner ignores the descriptive keys `description` and `assumptions`. A step is one of:
 
 | Step | Effect |
 |---|---|
