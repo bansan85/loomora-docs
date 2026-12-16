@@ -243,6 +243,7 @@ Artifact size comes from the deliverable record; display time and peak memory fr
 | clipper2-android-gnustl-math-shim | LOOMORA_CLIPPER2_ANDROID_MATH_SHIM | Namespace std of the Clipper2 port on the Android Legacy toolchain (cmake/loomora_clipper2_android_math.h, force-included with -include by ... | android-2.3-arm, android-4.1.2-x86, android-5.0-arm64 | - |
 | nanoflann-android-gnustl-log2-shim | LOOMORA_NANOFLANN_ANDROID_LOG2_SHIM | std::log2 for nanoflann on the Android Legacy toolchain (cmake/loomora_nanoflann_android_math.h, force-included with -include by core/CMakeLists.txt ... | android-2.3-arm, android-4.1.2-x86 | - |
 | nanoflann-android-no-threads | LOOMORA_NANOFLANN_ANDROID_NO_THREADS | Single-thread nanoflann on the armeabi build of the Android Legacy toolchain: core/CMakeLists.txt (function loomora_nanoflann_fallbacks) defines ... | android-2.3-arm | - |
+| gpu-engine | LOOMORA_HAS_GPU_ENGINE | GPU engine of the path computation (spec 009, ADR 0041): the Direct3D 12 engine (GpuSearch) computes the string path on the graphics processor. On ... | android-2.3-arm, android-4.1.2-x86, android-5.0-arm64, android-7.0-x86_64, ios-26-arm64-simulator, linux-centos-5.11-x86_64, linux-centos-6.10-x86_64, linux-i686, linux-ubuntu-24.04-x86_64, macos-26-arm64, web-chrome-157-windows-11-x64, web-firefox-10-windows-2000-x86, windows-2000-x86 | - |
 
 ### Disabled features (FR-025)
 
