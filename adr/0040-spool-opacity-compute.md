@@ -29,4 +29,4 @@ The bound of the opacity is not settled. An opacity of 1 (fully opaque) gives a 
 
 ## Amendment (2026-12-17): default opacity and thickness of a new spool
 
-A new spool starts with an opacity of 0.1 and a string thickness (`diameter_mm`) of 0.1 mm. Before this amendment, a new spool started with an opacity of 0.4 and a thickness of 0.3 mm. A spool already in a project keeps its stored values. Decision 1 (the range of the opacity) is unchanged.
+A new spool starts with an opacity of 0.1 and a string thickness (`diameter_mm`) of 0.1 mm. Before this amendment, a new spool started with an opacity of 0.4 and a thickness of 0.3 mm. A spool already in a project keeps its stored values. The core default opacity of a spool saved without an opacity member is 0.1 too (it was 0.4), set in `core/src/format/model/spool.hpp`. Decision 1 (the range of the opacity) is unchanged.
