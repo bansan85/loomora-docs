@@ -97,3 +97,14 @@ This record replaces point 6 of ADR 0026 and decision 7 of ADR 0025 for the Comp
 - `Session/JobsEntry.cs`, the two Compute pages and the field matrix are aligned: `ComputeNailsParams` and `ComputePathParams` gain the members, the pages read them back, and the "not saved" texts go. Per-control validation in the pages uses the ranges above.
 - Spec 005 (`data-model.md`, section 1) and spec 006 are aligned to these member names; the spec 005 seed stays a later decision.
 - ADR 0026 keeps its text; a note at its point 6 points here, and its point 2 is replaced for `compute_path` by point 3 above.
+
+## Amendment (2026-12-17): defaults of the Compute path page
+
+When the Compute path page opens, it fills each field below that the project does not hold. A field the project holds keeps its value.
+
+1. **Composition**: the only composition of the project, when the project has exactly one.
+2. **Spool**: the first spool of the project.
+3. **Maximum string length** (`max_length_m`): the length of that spool, in metres.
+4. **Number of lines** (`line_count`): the length of that spool divided by the smaller of the width and the height of the extent of the nails of the layout, rounded to the nearest integer, with a minimum of 1. The field is empty when the layout has no nail, when its nails have no extent, or when there is no spool length.
+
+Known limit: when the composition is chosen before the spool, the static defaults still apply, a line count of 3000 and a maximum string length of 300 (spec 006, `data-model.md`). The limit comes from `SetComputePathCompositionAsync`.
