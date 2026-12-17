@@ -16,7 +16,7 @@ Each entry gives the decision, the reason and the alternatives. No `NEEDS CLARIF
 
 ## R2. Storage of picture-dependent nails: none
 
-**Decision**: nothing is stored for a picture-dependent fill (ADR 0044, point 3). Save writes the settings in `compute_nails` only.
+**Decision**: nothing is stored for a picture-dependent fill (ADR 0044, point 3). Generate nails writes the settings in `compute_nails` only.
 
 **Reason**: the placement is deterministic (ADR 0034: same picture, settings and seed, same nails). A stored copy would need rewriting at each change of the picture or its adjustments.
 

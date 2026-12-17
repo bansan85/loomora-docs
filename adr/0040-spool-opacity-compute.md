@@ -26,3 +26,7 @@ Each Compute path job has its own transparency, `compute_path.transparency`. It 
 ## Open point
 
 The bound of the opacity is not settled. An opacity of 1 (fully opaque) gives a job with no string ("No string can be drawn") in the reference project. The bound is to be measured, then decided in a later ADR.
+
+## Amendment (2026-12-17): default opacity and thickness of a new spool
+
+A new spool starts with an opacity of 0.1 and a string thickness (`diameter_mm`) of 0.1 mm. Before this amendment, a new spool started with an opacity of 0.4 and a thickness of 0.3 mm. A spool already in a project keeps its stored values. Decision 1 (the range of the opacity) is unchanged.

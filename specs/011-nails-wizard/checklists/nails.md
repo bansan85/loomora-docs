@@ -20,7 +20,7 @@
 
 ## Requirement Clarity
 
-- [ ] CHK008 Is "recomputed on use" defined with the trigger of each recomputation (open of the page, Generate, Compute path run, Save)? [Clarity, Spec §FR-009]
+- [ ] CHK008 Is "recomputed on use" defined with the trigger of each recomputation (open of the page, Generate nails, Compute path run)? [Clarity, Spec §FR-009]
 - [ ] CHK009 Is "shared zone" defined precisely: which compositions, and whether a zone can be shared across supports? [Clarity, Spec §FR-015]
 - [ ] CHK010 Is "picture-dependent" defined by a rule that a reader can apply to a new placement, not only to the four named in the spec? [Clarity, Ambiguity, Spec §FR-009]
 - [ ] CHK011 Is "solid shapes" limited to the picture type of the Images page, with no other meaning in the spec? [Clarity, Spec §FR-007]

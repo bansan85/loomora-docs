@@ -12,14 +12,14 @@
 
 ## Scope
 
-The three pages Nail layouts, Composition and Compute nails become one Nails page. The page lists the zones and the compositions. A new item opens a wizard of five steps: support, zone and picture, fill, options, generate. The stage of the Composition tab (support, picture, zone and nails on millimetre rulers) stays on every step.
+The three pages Nail layouts, Composition and Compute nails become one Nails page. The page lists the zones and the compositions. A new item opens a wizard of six tabs, in this order: Source, Picture, Zone, Fill, Options, Generate. The stage of the Composition tab (support, picture, zone and nails on millimetre rulers) stays on every tab, with the zone outline shown as FR-003 says.
 
 Two rules drive the page (ADR 0044):
 
 - A fill that reads only the zone (outline, grid) stores its nails in the zone. Every composition that uses the zone shares them.
 - A fill that reads the picture (along the contour of the picture, density, motif, grid following the contours) is recomputed from its composition when needed. Nothing is stored for it.
 
-**Included**: the wizard and its five steps, the zone (shape, size, offset, minimum distance), the six fills, the availability of each fill by picture type, the options of each fill, the refusals with their reasons, the import of nails from a file, the sharing and deletion rules of zones, the reading of the nails by Compute path, the schema and the UI test scenarios of the new page.
+**Included**: the wizard and its six tabs, the zone (shape, size, offset, minimum distance), the six fills, the availability of each fill by picture type, the options of each fill, the refusals with their reasons, the import of nails from a file, the sharing and deletion rules of zones, the reading of the nails by Compute path, the schema and the UI test scenarios of the new page.
 
 **Not included**:
 
@@ -60,11 +60,11 @@ A person creates a zone on a support in the wizard and fills it with an outline 
 
 **Why this priority**: it is the base of the sharing. Without it, every nail set is a copy.
 
-**Independent Test**: a zone with a grid fill and an offset is generated and saved. A second composition uses it. The two sets of nails match once the zone offset is applied.
+**Independent Test**: a zone with a grid fill and an offset is generated. A second composition uses it. The two sets of nails match once the zone offset is applied.
 
 **Acceptance Scenarios**:
 
-1. **Given** support A and no picture, **When** the person chooses New zone, draws a rectangle of 200 by 150 mm, chooses a grid fill, generates the nails and saves, **Then** the zone stores its nails and the composition refers to the zone.
+1. **Given** support A and no picture, **When** the person chooses New zone, draws a rectangle of 200 by 150 mm, chooses a grid fill, generates the nails, **Then** the zone stores its nails and the composition refers to the zone.
 2. **Given** a zone stored with nails and an offset of 10 mm on x, **When** a second composition on the same support uses it, **Then** its nails are the stored nails shifted by 10 mm on x.
 3. **Given** a zone used by two compositions, **When** the person deletes it, **Then** the deletion is refused and the refusal names both compositions.
 
@@ -102,7 +102,7 @@ A person enters a value that cannot be computed. The page refuses it before the 
 **Acceptance Scenarios**:
 
 1. **Given** a number of nails of 4, **When** the person generates, **Then** the page refuses it with the range 5 to 100,000.
-2. **Given** a minimum distance of 0 mm, **When** the person saves, **Then** the page refuses it with the reason.
+2. **Given** a minimum distance of 0 mm, **When** the person generates, **Then** the page refuses it with the reason.
 3. **Given** a motif step outside the range of spec 010, **When** the person generates, **Then** the page refuses it with the reason that spec 010 defines.
 4. **Given** a zone with no nail inside the shape, **When** the person generates, **Then** the page refuses it with the reason "no nail of the layout lies in the shape".
 
@@ -129,10 +129,10 @@ A person runs Compute path on a composition. For a picture-dependent fill, the p
 ### Functional Requirements
 
 - **FR-001**: The Nails page replaces the Nail layouts, Composition and Compute nails pages in the navigation. Those three pages are removed.
-- **FR-002**: The wizard has five steps in this order: support, zone and picture, fill, options, generate. A step can be reached with its label. Back and Next move one step.
-- **FR-003**: The stage shows the support, the picture as edited, the zone and the nails on every step. The offset of a new zone can be moved on the stage, by a drag or a keyboard nudge. A stored zone is read only in the wizard.
-- **FR-004**: The support step chooses a support of the project. The zone and picture step chooses a zone of that support (a stored zone or a new zone) and an image of the project or none. The picture type comes from the Images page and is read only on the Nails page.
-- **FR-005**: A zone has a shape (rectangle, circle or a shape from a file), a size in millimetres, an offset x and y in millimetres (ADR 0038) and a minimum distance between nails. A new zone is stored by the first Generate nails or Save of its composition.
+- **FR-002**: The wizard has six tabs in this order: Source, Picture, Zone, Fill, Options, Generate. A tab can be reached with its label. Back and Next move one tab.
+- **FR-003**: The stage shows the support and the picture as edited on every tab. It draws the outline of the zone on the Zone tab only, and the nails of the zone on the tabs after Source. The offset of a new zone can be moved on the stage, by a drag or a keyboard nudge. A stored zone is read only in the wizard.
+- **FR-004**: The Source tab chooses a support of the project and an image of the project or none. The Zone tab chooses a zone of that support (a stored zone or a new zone) from one dropdown: the stored zones, then a separator, then the shapes. The picture type comes from the Images page and is read only on the Nails page.
+- **FR-005**: A zone has a shape (rectangle, circle or a shape from a file), a size in millimetres, an offset x and y in millimetres (ADR 0038) and a minimum distance between nails. A new zone is stored by the first Generate nails of its composition.
 - **FR-006**: Six fills are defined: outline, grid, motif (hatching or triangulation), along the contour of the picture, density, and grid following the contours.
 - **FR-007**: The availability of a fill follows the picture type: outline and grid are always available; along the contour and density need a picture; motif and grid following the contours need solid shapes. An unavailable fill is disabled and shows its reason.
 - **FR-008**: A zone-only fill (outline, grid) stores its nails in the zone when the nails are generated. Every composition that uses the zone shares them.
@@ -141,7 +141,7 @@ A person runs Compute path on a composition. For a picture-dependent fill, the p
 - **FR-011**: The same inputs (picture, adjustments, zone, zone offset, fill, parameters and seed) give the same nails (ADR 0034).
 - **FR-012**: The options are the number of nails (5 to 100,000, default 500), the nail diameter, and the minimum distance. Each fill adds only its own parameters: the density method (blue noise, Voronoi halftoning, Poisson disk sampling), the motif pattern and its parameters (spec 010), and the grid spacing for the grid and for the grid following the contours.
 - **FR-013**: Generate nails computes the nails and shows a report with the number placed and, when it is lower, the number missing and its reason. For a zone-only fill, the nails are stored in the zone. For a picture-dependent fill, no nail is stored.
-- **FR-014**: Save stores the composition and the fill settings. It stores no list of nails for a picture-dependent fill.
+- **FR-014**: Generate nails first saves the composition and its fill settings, then runs the fill. A refused save stops the run and shows its reason. A picture-dependent fill stores no list of nails. The title-bar Save writes the `.loomora` file.
 - **FR-015**: A composition refers to one zone and at most one picture. A zone can be used by several compositions of the same support.
 - **FR-016**: A zone used by at least one composition cannot be deleted. The refusal names the compositions that use it.
 - **FR-017**: Nails imported from a file (CSV, TSV, JSON, SVG or DXF) create a zone with fixed nails. These nails are zone-only and are stored in the zone.
