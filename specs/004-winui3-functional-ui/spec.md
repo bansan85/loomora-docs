@@ -207,7 +207,7 @@ The team can run one command and know, for each kind of item and each field, tha
 
 **Project file**
 
-- **FR-001**: The application MUST create, open, save, save as, close and export projects in the `.loomora` format of spec 002, with the commands of the Project page. The "Current project" section of that page (with its Results and export options) is shown only once a project is created or opened; a new project is titled "Project title" by default.
+- **FR-001**: The application MUST create, open, save, save as, close and export projects in the `.loomora` format of spec 002, with the commands of the Project page. The "Current project" section of that page (with its Results and export options) is shown only once a project is created or opened; a new project is titled "Project title" by default. The first-run flow: a new project opens the Supports page on its Add action. The first support opens the Images tab on its Add action, the first image opens the Spools tab on its Add action, and the first spool opens the Nails tab on its Add action, with the only support and the only image selected, on the Picture view. "First" means the count was zero before the OK. An object that is not the first of its kind opens nothing. Cancel starts nothing.
 - **FR-002**: Saving MUST be atomic: the previous file stays complete until the new one is fully written; a failed save MUST report the reason and keep the previous file.
 - **FR-003**: Opening MUST validate the file with the mandatory checks of §9.1 and show every issue (errors refuse the file; warnings do not). A refused file MUST NOT change the current project.
 - **FR-004**: Opening a project for use (workshop, instructions, exports) MUST NOT change a byte of the file nor its modification time.
