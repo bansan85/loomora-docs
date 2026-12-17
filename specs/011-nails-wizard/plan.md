@@ -6,7 +6,7 @@
 
 ## Summary
 
-One Nails page with a five-step wizard replaces the Nail layouts, Composition and Compute nails pages. The rules of ADR 0044 decide where nails live:
+One Nails page with a six-tab wizard replaces the Nail layouts, Composition and Compute nails pages. The rules of ADR 0044 decide where nails live:
 
 - A zone-only fill (outline, grid, file import) stores its nails in the layout (the zone). Every composition that uses the zone shares them, shifted by the zone offset.
 - A picture-dependent fill (along the contour of the picture, density, motif, grid following the contours) is computed from its composition when needed. The project file stores only its settings. Same inputs and seed give the same nails (ADR 0034).
@@ -65,7 +65,7 @@ specs/011-nails-wizard/
 ├── quickstart.md        # Phase 1: validation runbook (not run)
 ├── contracts/
 │   ├── nails-format.md  # Format rules per fill, the schemas that change
-│   └── nails-page.md    # Wizard steps, availability, automation ids
+│   └── nails-page.md    # Wizard tabs, availability, automation ids
 ├── checklists/requirements.md
 └── tasks.md             # Created by /speckit-tasks, not by this command
 ```
@@ -81,7 +81,7 @@ core/src/c_api_placement.cpp                   # run and report: unchanged API, 
 core/src/path/ (request, job)                  # unchanged: Compute path receives the nails from the UI (as today)
 
 ui/modern/windows-winui3/Prototype/Pages/
-├── NailsPage.xaml, NailsPage.xaml.cs          # NEW: list and wizard (five steps)
+├── NailsPage.xaml, NailsPage.xaml.cs          # NEW: list and wizard (six tabs)
 ├── NailsPage.Stage.cs                         # NEW: stage (support, picture, zone, nails)
 ├── NailsPage.Fills.cs                         # NEW: fill availability by picture type, parameters
 ├── LayoutsPage.*, CompositionPage*.cs, ComputeNailsPage.*   # REMOVED

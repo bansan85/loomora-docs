@@ -24,7 +24,7 @@
 
 ## 3. Sharing of zone-only nails (spec US1)
 
-1. On the Nails page, choose New zone with an offset of 10 mm on x and a grid fill. Generate and save.
+1. On the Nails page, choose New zone with an offset of 10 mm on x and a grid fill. Generate nails.
 2. Add a composition on the same support that chooses the stored zone.
 3. Expected: its nails are the zone's nails shifted by the zone offset.
 4. Try to delete the zone. Expected: refused, and the refusal names both compositions.
@@ -38,7 +38,7 @@
 ## 5. UI (Windows, owner runs)
 
 1. Run `python tools/gen_ui_scenarios.py --check`. Expected: the new scenarios are generated and their ids match `tests/ui/automation-ids.md`.
-2. Run `python tools/run_ui_tests.py` on the scenarios `nails-*`. Expected: each step of the wizard is reached, and the refusals show their reasons.
+2. Run `python tools/run_ui_tests.py` on the scenarios `nails-*`. Expected: each tab of the wizard is reached, and the refusals show their reasons.
 3. Not run by an agent: the manual check of the layout on narrow and wide windows.
 
 ## Not checked by this runbook

@@ -57,4 +57,4 @@ Not changed by this spec. Its type limits the fills (table in `contracts/nails-f
 
 ## State transitions
 
-The page holds the step of the wizard and the draft values until Save. The first Generate nails or Save writes the new zone (spec FR-005). Save writes the composition and the fill settings. Generate nails computes the nails and reports them. Only a zone-only fill writes nails (to its zone).
+The page holds the tab of the wizard and the draft values until Generate nails. Generate nails first saves the new zone and the composition with its fill settings (spec FR-005, FR-014), then computes the nails and reports them. Only a zone-only fill writes nails (to its zone).
