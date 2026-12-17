@@ -162,7 +162,7 @@ A person runs Compute path on a composition. For a picture-dependent fill, the p
 
 ### Measurable Outcomes
 
-- **SC-001**: A person creates a composition with a picture-dependent fill in five steps or fewer, without leaving the page.
+- **SC-001**: A person creates a composition with a picture-dependent fill in six steps or fewer, without leaving the page.
 - **SC-002**: Every refusal listed in User Story 4 shows its reason beside the control that caused it, in 100% of the cases tested.
 - **SC-003**: Two compositions that share a zone show the same zone nails, shifted by the zone offset, in 100% of the cases tested.
 - **SC-004**: Changing the brightness of a picture changes the nails of its picture-dependent compositions only, and no stored zone changes.
