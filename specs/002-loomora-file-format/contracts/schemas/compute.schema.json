@@ -168,9 +168,7 @@
               "flip_vertical",
               "zoom",
               "pan",
-              "crop",
-              "fit",
-              "centring"
+              "crop"
             ],
             "additionalProperties": false,
             "properties": {
@@ -235,19 +233,6 @@
                     "maximum": 10
                   }
                 }
-              },
-              "fit": {
-                "enum": [
-                  "rectangular",
-                  "circular"
-                ]
-              },
-              "centring": {
-                "enum": [
-                  "subject",
-                  "frame",
-                  "manual"
-                ]
               }
             }
           },
