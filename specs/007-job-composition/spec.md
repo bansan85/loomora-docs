@@ -36,7 +36,7 @@ The person opens the Composition tab, placed in the Computation group between Ne
 
 1. **Given** a project with one nail layout and one image, **When** the person opens the Composition tab, **Then** only the nail layout selector is enabled; the image selector is disabled until a nail layout is chosen, and the tab shows the support of the layout.
 2. **Given** a nail layout with no offset set, **When** the person chooses it, **Then** its x and y show 0.0 mm (the centre of the support) and the preview shows the layout there.
-3. **Given** a nail layout is chosen, **When** the person chooses an image, **Then** the image appears in the preview with the default fit (rectangular), and the imported image is unchanged.
+3. **Given** a nail layout is chosen, **When** the person chooses an image, **Then** the image appears in the preview, and the imported image is unchanged.
 4. **Given** a complete composition, **When** the person saves it with a name, **Then** it appears in the list of compositions of the project and survives closing and reopening the project with every value unchanged.
 5. **Given** a project with no image, **When** the person opens the Composition tab, **Then** the tab says that an image must be imported first, and no composition can be saved.
 
@@ -62,7 +62,7 @@ The person places the nail layout on the support. The default is the centre of t
 
 ### User Story 3 - Edit the image and its adjustments in the Composition tab (Priority: P1)
 
-The person edits the image in the Composition tab, with the same controls and the same behaviour as the Compute path edit window: rotation by quarter turns and by slider, mirror (horizontal and vertical), zoom, move, free or square crop, circular or rectangular fit, and the image adjustments (brightness, contrast, gamma, blur, threshold, grayscale, invert). Every geometry change can be made by input and by mouse in the large preview. The imported image never changes.
+The person edits the image in the Composition tab, with the same controls and the same behaviour as the Compute path edit window: rotation by quarter turns and by slider, mirror (horizontal and vertical), zoom, move, free or square crop, and the image adjustments (brightness, contrast, gamma, blur, threshold, grayscale, invert). Every geometry change can be made by input and by mouse in the large preview. The imported image never changes.
 
 **Why this priority**: The image is one of the three parts of the composition, and its geometry and adjustments are stored for the first time.
 
@@ -72,9 +72,8 @@ The person edits the image in the Composition tab, with the same controls and th
 
 1. **Given** an image is chosen, **When** the person drags the picture in the preview, **Then** the picture moves with the pointer and the pan values update.
 2. **Given** an image is chosen, **When** the person drags a corner or an edge of the crop frame, **Then** the frame resizes, keeps a minimum size, and the width and height fields update.
-3. **Given** the fit is set to circular, **When** the preview is shown, **Then** the crop frame is drawn as a circle and the saved crop is the circle's bounding square.
-4. **Given** any change in the tab, **When** the person opens the Images page, **Then** the imported image is unchanged.
-5. **Given** the person zooms out so that the picture no longer covers the crop frame, **When** the change is made, **Then** the uncovered area is shown clearly and the composition is still saved.
+3. **Given** any change in the tab, **When** the person opens the Images page, **Then** the imported image is unchanged.
+4. **Given** the person zooms out so that the picture no longer covers the crop frame, **When** the change is made, **Then** the uncovered area is shown clearly and the composition is still saved.
 
 ---
 
@@ -168,7 +167,7 @@ When the person adds a support, the shape selected by default is a rectangle, no
 
 **Image edit and adjustments**
 
-- **FR-013**: The image MUST be editable in the Composition tab with the same controls and behaviour as the Compute path edit window: rotation by quarter turns and by slider, mirror horizontal and vertical, zoom, move, free or square crop, and circular or rectangular fit. The quarter-turn and mirror controls are icon buttons on one row above the rotation slider. The picture position is set in millimetres as Image x (mm) and Image y (mm), from the centre of the crop frame. The size of the picture (the Size slider) goes from 5 % to 2000 %, on a logarithmic scale: the handle moves by equal ratios, the thumb tooltip and the automation value give the percent, and the wheel and the + and - keys change the size by a ratio of 1.05 per step.
+- **FR-013**: The image MUST be editable in the Composition tab with the same controls and behaviour as the Compute path edit window: rotation by quarter turns and by slider, mirror horizontal and vertical, zoom, move, free or square crop. The quarter-turn and mirror controls are icon buttons on one row above the rotation slider. The picture position is set in millimetres as Image x (mm) and Image y (mm), from the centre of the crop frame. The size of the picture (the Size slider) goes from 5 % to 2000 %, on a logarithmic scale: the handle moves by equal ratios, the thumb tooltip and the automation value give the percent, and the wheel and the + and - keys change the size by a ratio of 1.05 per step.
 - **FR-014**: The image adjustments (brightness, contrast, gamma, blur, threshold, grayscale, invert) MUST be editable in the Composition tab, and belong to the composition (§4.2 of the requirements).
 - **FR-015**: Every geometry change and adjustment MUST be possible by input and by mouse in the large preview (dragging the picture, dragging the crop frame and its corners).
 - **FR-016**: The imported image MUST NOT change through any edit in the tab (§4.1 and §4.2).
@@ -177,7 +176,7 @@ When the person adds a support, the shape selected by default is a rectangle, no
 **Composition as a project item**
 
 - **FR-018**: The person MUST be able to save the current choices as a named composition. The name box starts with "Composition". Several compositions MAY exist in one project. A name is required and must be unique in the project.
-- **FR-019**: A composition MUST keep: its nail layout (and so its support), the image, the image geometry (rotation, mirror, zoom, pan, crop frame, fit) and the image adjustments.
+- **FR-019**: A composition MUST keep: its nail layout (and so its support), the image, the image geometry (rotation, mirror, zoom, pan, crop frame) and the image adjustments.
 - **FR-020**: The person MUST be able to reopen, rename, edit and delete a composition from the tab.
 - **FR-021**: Identifiers of compositions MUST be stable and never reused within a project, as required for all project items (§9.1).
 

@@ -23,7 +23,7 @@ The tabs are not numbered on the page.
 | Tab | Controls | Source of the rule |
 |---|---|---|
 | Source | Drop-down list of the project's supports, each with the thumbnail and name shown in the Supports list. Drop-down list of the project's images, each with its thumbnail and name, first item "No image". Under the Image box, the picture type from the Images page, as read-only text. | Frame and image entries. |
-| Picture | The picture as edited: image x and y, rotation, size, crop to the support, centring, adjustments (brightness, contrast, gamma, blur, threshold) and reset. | Image adjustments (ADR 0025). |
+| Picture | The picture as edited: image x and y, rotation, size, crop, adjustments (brightness, contrast, gamma, blur, threshold) and reset. | Image adjustments (ADR 0025). |
 | Zone | One drop-down: "New zone", then the stored zones of the chosen support, then a separator, then the shapes. A new zone takes its shape from the drop-down and its size and offset x and y from boxes. Its offset can be moved on the stage, and stored zones are read only (FR-003). | Zone members (`contracts/nails-format.md`, section 3). |
 | Fill | Six fills, each with its storage badge and, when disabled, its reason. Parameters of the chosen fill only. | Availability from the core (section 2 of `nails-format.md`). |
 | Options | Number of nails (5 to 100,000), nail diameter, minimum distance. | Ranges from the core check. |

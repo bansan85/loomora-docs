@@ -40,7 +40,7 @@ Run each check and record the result in the report, not as an image.
 | # | Check | Expected |
 |---|-------|----------|
 | C1 | Open each of the 13 sections in the pane | Each page shows its title and description; no error |
-| C2 | Press each action of the inventory (46) | A notice names the action and says it is not connected; nothing changes on screen except the notice |
+| C2 | Press each action of the inventory (45) | A notice names the action and says it is not connected; nothing changes on screen except the notice |
 | C3 | Press "Save" on the Project page; confirm nothing is written | No new file in `Documents` or `%LOCALAPPDATA%\Loomora` (SC-002) |
 | C4 | On Results, press "Delete" and cancel the dialog | No notice; the result stays |
 | C5 | On Results, press "Delete" and continue | The notice appears; the result stays (nothing is deleted) |

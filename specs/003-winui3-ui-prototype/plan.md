@@ -28,7 +28,7 @@ Technical approach: WinUI 3 controls of Windows App SDK 2.6.5 only (no new packa
 
 **Constraints**: No call to `loomora.dll` (`Native.cs` stays unused by the prototype); no file, network, camera or Bluetooth access; colours only through theme resources; texts in English (FR-016); state kept in memory for the session only.
 
-**Scale/Scope**: 13 sections, 3 windows (main, player, AR session), 46 actions of the inventory, 2 dialog patterns (confirmation and unweaving).
+**Scale/Scope**: 13 sections, 3 windows (main, player, AR session), 45 actions of the inventory, 2 dialog patterns (confirmation and unweaving).
 
 ## Constitution Check
 
@@ -86,16 +86,16 @@ ui/modern/windows-winui3/
     └── Pages/
         ├── ProjectPage              # transversal: project file commands (A)
         ├── SourceImagePage          # part 1: source image (B)
-        ├── SupportShapePage         # part 1: outer shape and exclusions (C 9–10)
+        ├── SupportShapePage         # part 1: outer shape and exclusions (C 8–9)
         ├── Support3DPage            # part 1: 3D support, planned (D)
-        ├── NailsPage                # part 2: nails (C 11–14)
+        ├── NailsPage                # part 2: nails (C 10–13)
         ├── StringsPage              # part 2: strings and spools (E)
         ├── ComputePage              # part 2: computation and editor (F)
-        ├── ResultsPage              # part 3: results (30)
-        ├── ExportPage               # part 3: export and print (31–33)
-        ├── ArPage                   # part 3: AR placement, planned (34–35)
-        ├── TransferPage             # part 3: server and Bluetooth (36–37)
-        ├── WorkshopPage             # part 3: workshop entry (38)
+        ├── ResultsPage              # part 3: results (29)
+        ├── ExportPage               # part 3: export and print (30–32)
+        ├── ArPage                   # part 3: AR placement, planned (33–34)
+        ├── TransferPage             # part 3: server and Bluetooth (35–36)
+        ├── WorkshopPage             # part 3: workshop entry (37)
         └── SettingsPage             # transversal: settings and accessibility (K)
 ```
 

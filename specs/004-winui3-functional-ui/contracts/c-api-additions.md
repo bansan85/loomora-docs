@@ -25,7 +25,7 @@ Work on RGBA8 buffers owned by the caller (research D2).
 | Function | Purpose |
 |---|---|
 | `loomora_image_adjust(rgba, w, h, params, out)` | brightness, contrast, gamma, blur, grayscale, threshold, inversion in one deterministic pass |
-| `loomora_image_crop_rotate(rgba, w, h, params, out, &ow, &oh)` | crop (circular or rectangular mask), rotate, flip |
+| `loomora_image_crop_rotate(rgba, w, h, params, out, &ow, &oh)` | crop (rectangular mask), rotate, flip |
 | `loomora_image_thumbnail(rgba, w, h, max_side, out, &ow, &oh)` | downscale for the 256 px thumbnail |
 | `loomora_image_detect(rgba, w, h, &type, &suggested_mode, &auto_invert)` | image type, suggested computation mode, automatic inversion |
 

@@ -31,11 +31,11 @@ The 13 sections: Project (transversal); Source image, Support shape, 3D support 
 
 ## Action
 
-One entry of the inventory (46 items in `spec.md`), realised as one control.
+One entry of the inventory (45 items in `spec.md`), realised as one control.
 
 | Field | Type | Rule |
 |-------|------|------|
-| `Number` | int | 1 to 46, as in the spec |
+| `Number` | int | 1 to 45, as in the spec |
 | `Name` | string | the accessible name of the control |
 | `Section` | Section | the page where the control sits |
 | `Behaviour` | enum | `Notice` (shows the notice), `Confirm` (dialog, then notice), `OpenWindow` (opens a window), `LocalState` (only changes what is shown: a tab, a toggle, a radio choice, a step of the sample player) |
