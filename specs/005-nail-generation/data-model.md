@@ -50,7 +50,7 @@ Rules (checked by the backend before any computation, FR-002; the error names th
 - `targets.interior = true` with `placement` other than `density` or `mesh` is refused (schema).
 - `image` is required when `placement` is `edge`, `density` or `mesh`; a missing picture is refused with `LOOMORA_ERR_INVALID_ITEM` and `field = "image"`. For `outline` it is optional; an id given is kept and pruned like the others (open point 7).
 - `mesh` needs `targets.interior = true` and `targets.outer = targets.exclusions = false`: the mesh is an inner structure. The page disables the two contour checkboxes for `mesh` and says why.
-- At least one target zone must be selected for `outline`, `edge` and `density`.
+- At least one target nailing area must be selected for `outline`, `edge` and `density`.
 - Validation prunes, it does not refuse: an id that names no item is pruned with a warning, and a `compute_nails` object whose `frame`, `layout` or `image` is dangling is dropped as a whole, one warning per dangling id (ADR 0026, point 2). This runs when the entry is validated, not on save.
 
 ## 2. Layout parameters copied on creation
@@ -96,18 +96,18 @@ A JSON object, read by the UI to write the text of FR-015. The backend writes it
 ```json
 { "requested": 200, "placed": 184, "reason": "min_distance",
   "effective_spacing_mm": 10.0,
-  "placed_per_zone": { "outer": 150, "exclusions": 34, "interior": 0 } }
+  "placed_per_nailing_area": { "outer": 150, "exclusions": 34, "interior": 0 } }
 ```
 
-`reason` is one of `none`, `no_room`, `min_distance`, `no_edge`, `no_detail`, `no_zone`. `none` means every requested nail was placed. When fewer were placed (`placed` < `requested`), `reason` gives the first cause the placement met and is never `none`. Their meaning:
+`reason` is one of `none`, `no_room`, `min_distance`, `no_edge`, `no_detail`, `no_nailing_area`. `none` means every requested nail was placed. When fewer were placed (`placed` < `requested`), `reason` gives the first cause the placement met and is never `none`. Their meaning:
 
-- `no_zone`: the selected target zones have no contour to place nails on (none is selected, or every selected zone is empty).
-- `no_room`: the selected zones have length, but no further nail fits at the minimum distance (for example a support covered by its exclusion zones, with the interior target; or the density placement after 50 consecutive failed iterations).
+- `no_nailing_area`: the selected target nailing areas have no contour to place nails on (none is selected, or every selected nailing area is empty).
+- `no_room`: the selected nailing areas have length, but no further nail fits at the minimum distance (for example a support covered by its exclusion zones, with the interior target; or the density placement after 50 consecutive failed iterations).
 - `min_distance`: some candidate nails were dropped because they would be closer than the minimum distance (outline, edge and mesh).
-- `no_edge`: no strong edge is found in the chosen zones (edge placement).
+- `no_edge`: no strong edge is found in the chosen nailing areas (edge placement).
 - `no_detail`: the picture has no structure for the density placement; the nails are spread evenly.
 
-`effective_spacing_mm` is present for `mesh` only. `placed_per_zone` lists only the zones that were selected for the run: an unselected zone is absent (not 0), and each listed zone gives the nails placed in it.
+`effective_spacing_mm` is present for `mesh` only. `placed_per_nailing_area` lists only the nailing areas that were selected for the run: an unselected nailing area is absent (not 0), and each listed nailing area gives the nails placed in it.
 
 `dropped_constraint_sides` is present for a `mesh` run with `contours` only (ADR 0033, point 6): the number of sides of the solid shape's outline that were left out of the triangulation, because they touch another side or come within 1 µm of it. It is 0 for the adaptive grid.
 

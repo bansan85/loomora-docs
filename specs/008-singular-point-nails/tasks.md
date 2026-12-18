@@ -6,7 +6,7 @@
 
 **Tests**: included, written in the first commit of sub-agent A, before the code (constitution IV).
 
-**Stories**: US1 Solid shapes (P1), US2 Photograph (P2), US3 nails inside the layout (P2), US4 zones follow the placement (P2). They label the tasks; they are no longer the unit of delivery.
+**Stories**: US1 Solid shapes (P1), US2 Photograph (P2), US3 nails inside the layout (P2), US4 nailing areas follow the placement (P2). They label the tasks; they are no longer the unit of delivery.
 
 ## Summary
 
@@ -57,7 +57,7 @@ One sub-agent on purpose: its tasks edit the same files (`placement.cpp` in seve
 
 **Commit 1 - tests first** (`test:` prefix; write the tests, do not run them):
 
-- [X] T004 Write the test of the zones per placement (outline: outer and exclusions; edge, density, mesh: all three) in core/tests/placement/test_params.cpp
+- [X] T004 Write the test of the nailing areas per placement (outline: outer and exclusions; edge, density, mesh: all three) in core/tests/placement/test_params.cpp
 - [X] T005 Write the tests of the selection (strongest first, ties by y then x, squared minimum distance, stop at the count) in core/tests/placement/test_singular.cpp
 - [X] T006 Write the tests of the layout filter and the nail kinds (boundary within half a pixel of the outer contour, exclusion_boundary, interior; points inside an exclusion dropped) and a shape that crosses the layout contour: only its part inside is used, in core/tests/placement/test_singular.cpp
 - [X] T012 [US1] Write the fixture tests for the black square, the five-point star, the T shape, the black cloud, the black cat and a uniform picture (0 nails, reason no_singular), built in code, in core/tests/placement/test_singular.cpp
@@ -66,8 +66,8 @@ One sub-agent on purpose: its tasks edit the same files (`placement.cpp` in seve
 - [X] T020 [US2] Write the tests of the bright rectangle on a dark background, the flat background, the detailed area against the flat area, the disc (its nails are spread along the disc outline, FR-007a), and the Photograph SC-003 check (nails on edge corners within 2% of the larger side), in core/tests/placement/test_singular.cpp
 - [X] T021 [US2] Write the test that grey and colour pictures give the same candidates from the adjusted luminance, in core/tests/placement/test_singular.cpp
 - [X] T013a [US2] Write the test of the black-and-white conversion at a threshold and of the Otsu default, in core/tests/placement/test_singular.cpp
-- [X] T027 [US3] Write the test of a layout with an exclusion zone holding singular points: no nail in the zone, in core/tests/placement/test_singular.cpp
-- [X] T028 [US3] Write the test that singular points outside the layout are not moved and give `outside_zone`, in core/tests/placement/test_singular.cpp
+- [X] T027 [US3] Write the test of a layout with an exclusion zone holding singular points: no nail in the nailing area, in core/tests/placement/test_singular.cpp
+- [X] T028 [US3] Write the test that singular points outside the layout are not moved and give `outside_nailing_area`, in core/tests/placement/test_singular.cpp
 - [X] T029 [US3] Write the test that a nail on an exclusion contour is kept with kind `exclusion_boundary`, in core/tests/placement/test_singular.cpp
 - [X] T030 [US3] Write the test that two runs with the same inputs give identical nails (SC-005), in core/tests/placement/test_singular.cpp
 - [X] T033 [US4] Write the test that a job with a `targets` member opens, the member is ignored and not written back, in core/tests/jobs/test_jobs.cpp
@@ -76,14 +76,14 @@ One sub-agent on purpose: its tasks edit the same files (`placement.cpp` in seve
 - [X] T035 [US4] Write the test that the mesh keeps the nodes on the outer and exclusion contours, in core/tests/placement/test_mesh.cpp
 - [X] T036 [US4] Write the mesh run test on a layout: contour nodes present, spacing rule kept, in core/tests/placement/test_mesh_run.cpp
 - [X] T037 [US4] Replace the SC-007 equal-mass test (near line 356) by a test that the edge method uses no outline mass, in core/tests/placement/test_edges.cpp
-- [X] T044 [US4] Update the vectors read by core/tests/placement/test_vectors_005_sections.cpp to the new zones
+- [X] T044 [US4] Update the vectors read by core/tests/placement/test_vectors_005_sections.cpp to the new nailing areas
 
 **Commit 2 - code** (`feat:` prefix):
 
 - [X] T007 Add `kNoSingular` at the end of the `Reason` enum in core/src/placement/placement.hpp and its name `no_singular` in the reason names of core/src/placement/placement.cpp (near line 426)
 - [X] T008 Create core/src/placement/singular.hpp: the candidate struct (x_um, y_um, strength, source), the detection declarations for both picture types, the selection declaration; C++11, integer only, header comment as in core/src/placement/edges.hpp
 - [X] T009 Implement the selection and the layout filter with the nail kinds in core/src/placement/singular.cpp, so that the singular points are located in the layout as for the other picture-based placements (FR-003)
-- [X] T010 Implement the zones per placement in core/src/placement/params.hpp and core/src/placement/params.cpp: one function gives outer, exclusions, interior for a placement; `Params.targets` is filled from it
+- [X] T010 Implement the nailing areas per placement in core/src/placement/params.hpp and core/src/placement/params.cpp: one function gives outer, exclusions, interior for a placement; `Params.targets` is filled from it
 - [X] T011 Add core/src/placement/singular.cpp to the placement sources and core/tests/placement/test_singular.cpp to the test target in core/CMakeLists.txt
 - [X] T014 [US1] Implement the Otsu threshold on the 8-bit luminance histogram (integer) in core/src/placement/singular.cpp
 - [X] T015 [US1] Trace the outer and inner boundaries of the ink mask in core/src/placement/singular.cpp; the background is the colour covering the picture border; the shape is the other region (FR-002b), for Solid shapes
@@ -99,9 +99,9 @@ One sub-agent on purpose: its tasks edit the same files (`placement.cpp` in seve
 - [X] T026 [US2] Implement the Photograph detection and dispatch on the picture type in `place_singular` in core/src/placement/placement.cpp
 - [X] T017c [US2] Implement the black-and-white conversion at the threshold and the fill outline for Photographs with the border rule, in core/src/placement/singular.cpp
 - [X] T017d [US2] Implement the Otsu default and expose it through an additive C API function `loomora_placement_default_threshold` (no LOOMORA_ABI_VERSION change), in core/src/placement/singular.cpp and core/include/loomora_placement.h
-- [X] T031 [US3] Apply the layout filter of T009 in `place_singular` in core/src/placement/placement.cpp, counting `outside_zone`
+- [X] T031 [US3] Apply the layout filter of T009 in `place_singular` in core/src/placement/placement.cpp, counting `outside_nailing_area`
 - [X] T032 [US3] Check the tie-break by (y, x) and fix it if the runs differ, in core/src/placement/singular.cpp
-- [X] T038 [US4] Remove the reading of `targets` and its refusals (lines 194 to 208) in core/src/placement/params.cpp; the zones come from T010
+- [X] T038 [US4] Remove the reading of `targets` and its refusals (lines 194 to 208) in core/src/placement/params.cpp; the nailing areas come from T010
 - [X] T038b [US4] Read and validate `edge.black_white_threshold` (integer 0 to 255; absent means the Otsu default; a value outside 0 to 255 is refused; ignored for Solid shapes), in core/src/placement/params.cpp and core/src/jobs/jobs.cpp
 - [X] T039 [US4] Remove `check_targets` (lines 207 to 217) and its call (lines 621 to 622) in core/src/jobs/jobs.cpp
 - [X] T040 [US4] Remove the default `targets` in `complete_compute_nails` (lines 733 to 742) in core/src/jobs/jobs.cpp
@@ -120,14 +120,14 @@ One sub-agent on purpose: its tasks edit the same files (`placement.cpp` in seve
 - [X] T045b [US4] Rename the placement label to "Along the singular points of the image" in the same XAML and in tests/ui/automation-ids.md (the automation id nails.placement-edges-radio does not change)
 - [X] T046 [US4] Remove the default `targets` in ui/modern/windows-winui3/Session/JobsEntry.cs
 - [X] T047 [US4] Update tests/ui/automation-ids.md: remove the three check box rows and the `MeshTargetsText` row; the `NotSavedText` text and the mesh label change
-- [X] T048 [US4] Update tests/ui/scenarios/nails-density-5000.json, nails-outline-200.json, nails-refused-values.json, nails-reopen.json, nails-report-texts.json, disabled-features.json and tests/ui/matrix-values.json: remove the zone check boxes
+- [X] T048 [US4] Update tests/ui/scenarios/nails-density-5000.json, nails-outline-200.json, nails-refused-values.json, nails-reopen.json, nails-report-texts.json, disabled-features.json and tests/ui/matrix-values.json: remove the nailing area check boxes
 - [X] T051 Update the edge detection wording of docs/requirements-specification.md §3.4, item 1
 
 ### Sub-agent C - docs submodule (worktree `../loomora-docs-008`, docs branch `008-singular-point-nails`, Haiku)
 
 Paths below are relative to the docs repository root.
 
-- [X] T049 Write `adr/0036-singular-point-nails-zones.md` (0036 is the next free number after 0035; check the folder first) superseding ADR 0028, point 1 (the `targets` member), and recording the `edge.black_white_threshold` member
+- [X] T049 Write `adr/0036-singular-point-nails-nailing-areas.md` (0036 is the next free number after 0035; check the folder first) superseding ADR 0028, point 1 (the `targets` member), and recording the `edge.black_white_threshold` member
 - [X] T050 Remove `targets` from `specs/002-loomora-file-format/contracts/schemas/compute.schema.json` and add `edge.black_white_threshold` (integer 0 to 255) to it
 
 **Checkpoint of iteration 2**: branches `008-core`, `008-ui` and the docs branch are ready.
@@ -173,7 +173,7 @@ Run once every iteration is finished, as the owner ordered. Nothing here is run 
 - [X] T-G1 Compile the strict C++11 check in parallel (`tools/check_std.py`, `tools/verify.py` step `std` passes `--jobs`; gcc temporary files under the build directory; guard `tools/test_check_std.py`): 7b61336 (043daba, 030df21). Measured 166 s with up to 8 concurrent `cc1plus`
 - [X] T-G2 Drop the unused crop locals `left` and `top` in `core/src/jobs/jobs.cpp` (warnings as errors): 0afdf32 (f73c71c)
 - [X] T-G3 Give slow UI steps a wait: compute-path workshop cards (9fb93b1), layouts-add-nail menu item (595992e), spool lists in dependents, large-project and open-valid (d69a53c)
-- [X] T-G4 Add a nail inside the zone of the layout (`ui/modern/windows-winui3/Prototype/Pages/LayoutsPage.xaml.cs`, 9283a38) and the `layouts-add-nail` scenario (aeea6fd): fb329a6
+- [X] T-G4 Add a nail inside the nailing area of the layout (`ui/modern/windows-winui3/Prototype/Pages/LayoutsPage.xaml.cs`, 9283a38) and the `layouts-add-nail` scenario (aeea6fd): fb329a6
 - [X] T-G5 Fix the eight UI scenarios that failed in the first full run, including the failures that predate spec 008 (branch `008-fix-ui`: 8a9a5b7, 0c36c28, 89a4374, e9d561f, 0eebc0f, 50b819c, 909b162, f6c890d, ea787d6): fb329a6; the picture type in the basic fixture (d12c4ab) and the open-valid expectation: 1c18287
 - [X] T-G6 Fix the two first validation batches (fix-validation: a7f93c4 to 5e87dad, the tie-break restored in c3e4268; fix-validation-2: c6c6bc4 and d12c4ab): da148e6, 1c18287
 - [X] T-G7 Add the single-run timing benchmark (3a7890b, 9b4a538): 0f46df8
@@ -190,7 +190,7 @@ Run once every iteration is finished, as the owner ordered. Nothing here is run 
 - [X] T-F1 Rename the private constant of ImageEditPipeline.cs to `ComputeEntry`: the WinUI build error CS1061 (a7f93c4)
 - [X] T-F2 Restore the top-first tie-break (larger `y_um` first, then smaller `x_um`) in core/src/placement/singular.cpp, and the test expectation (c3e4268, 253e2eb)
 - [X] T-F3 Spread the outline fill between the nails, in core/src/placement/placement.cpp (c46b8b1); compiled, not run
-- [X] T-F4 Update the test expectations to the spec: outline kept in the layout zone (6b6b4bc), contour nodes accepted (b7d2afe), `no_singular` for a uniform picture (64cae5c), interior nails outside an exclusion accepted (4299057), no `targets` member (5e87dad)
+- [X] T-F4 Update the test expectations to the spec: outline kept in the layout nailing area (6b6b4bc), contour nodes accepted (b7d2afe), `no_singular` for a uniform picture (64cae5c), interior nails outside an exclusion accepted (4299057), no `targets` member (5e87dad)
 - [X] T-F5 Accept the exclusion contour nodes in the refinement test (c6c6bc4)
 - [X] T-F6 Add the picture type to the basic fixture of the UI scenarios (d12c4ab, tools/gen_ui_scenarios.py)
 - [X] T055 (iteration 6) Merge `008-fix-validation` (da148e6) and `008-fix-validation-2` (1c18287) into master with `--no-ff`; remove their worktrees and branches

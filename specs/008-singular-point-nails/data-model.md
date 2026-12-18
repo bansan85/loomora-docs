@@ -10,9 +10,9 @@
 ## Outline fill nails (transient, not stored)
 
 - Solid shapes and Photographs (FR-007a, R9): the nails added along the outline of the shape, on the part inside the layout, when singular points are fewer than the requested count. For a Photograph the outline comes from the black-and-white threshold (R10).
-- `source`: `outline_fill`. Kind as their zone (R5). Not in the project file.
+- `source`: `outline_fill`. Kind as their nailing area (R5). Not in the project file.
 
-## Zones per placement (derived, not stored)
+## Nailing areas per placement (derived, not stored)
 
 | Placement | `outer` | `exclusions` | `interior` |
 |-----------|---------|--------------|------------|
@@ -37,4 +37,4 @@
 
 ## Report reasons (changed)
 
-Added: `no_singular`. Existing: `no_room`, `min_distance`, `no_edge`, `no_detail`, `no_zone`, `outside_zone`. The report gives the two counts of FR-009: nails on singular points and nails on the outline (FR-007a).
+Added: `no_singular`. Existing: `no_room`, `min_distance`, `no_edge`, `no_detail`, `no_nailing_area`, `outside_nailing_area`. The report gives the two counts of FR-009: nails on singular points and nails on the outline (FR-007a).

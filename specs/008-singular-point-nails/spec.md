@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Scope**: The placement "Along the contour of the shape" of the Compute nails page, in the core shared by every UI; and the removal of the target zone options of the Compute nails page, for every placement (FR-012). The other placements keep their nail method.
+**Scope**: The placement "Along the contour of the shape" of the Compute nails page, in the core shared by every UI; and the removal of the target nailing area options of the Compute nails page, for every placement (FR-012). The other placements keep their nail method.
 
 **Input**: User description: "Along the strong edges of the image must not put the nails on the border of the nail layout. It must run an image processing that detects the singular points of the picture and places the nails on them, either on the contour of the nail layout or inside it. The purpose of the nails is to give the string a path to draw the picture. Pictures have two modes: Solid shapes (each shape has one single colour) and Photograph (grey levels or colour)."
 
@@ -24,7 +24,7 @@
 
 ### Session 2026-11-28
 
-- Q: Should the "Outer edge", "Inner edges (exclusion zones)" and "Interior" options stay on the Compute nails page? → A: No. They are removed. Each placement uses fixed zones, deduced from its type (FR-012).
+- Q: Should the "Outer edge", "Inner edges (exclusion zones)" and "Interior" options stay on the Compute nails page? → A: No. They are removed. Each placement uses fixed nailing areas, deduced from its type (FR-012).
 - Q: Should the structured mesh placement also use the contours? → A: Yes. Its nodes on the outer contour and on the exclusion contours are kept, as well as the interior nodes (FR-012).
 - Q: Must Solid shapes cover any 100 % opaque shape, smooth outlines included, and not only sharp corners? → A: Yes. Singular points are sharp corners and curvature extrema of the outline (FR-002).
 - Q: When there are fewer singular points than requested nails, what happens? → A: The missing nails are spread along the shape outline between the singular points, by equal arc length, so the string draws the whole outline (FR-007a).
@@ -79,26 +79,26 @@ A singular point outside the nail layout, or inside one of its exclusion zones, 
 
 **Why this priority**: The nails must stay on the support; a nail outside it cannot be placed.
 
-**Independent Test**: With a layout that has an exclusion zone, and a picture whose singular points fall in the zone and outside the layout, generate nails and check that none lies in the zone or outside the layout.
+**Independent Test**: With a layout that has an exclusion zone, and a picture whose singular points fall in the exclusion zone and outside the layout, generate nails and check that none lies in the exclusion zone or outside the layout.
 
 **Acceptance Scenarios**:
 
 1. **Given** a layout with an exclusion zone and a picture whose singular points lie inside the zone, **When** the person generates nails with the placement, **Then** no nail lies inside the zone.
-2. **Given** a picture whose singular points lie outside the layout, **When** the person generates nails with the placement, **Then** those points are not moved onto the contour of the layout, they are not used, and the report gives the reason outside zone.
+2. **Given** a picture whose singular points lie outside the layout, **When** the person generates nails with the placement, **Then** those points are not moved onto the contour of the layout, they are not used, and the report gives the reason outside nailing area.
 
 ---
 
-### User Story 4 - Zones follow the placement (Priority: P2)
+### User Story 4 - Nailing areas follow the placement (Priority: P2)
 
-The person no longer chooses the zones on the Compute nails page: each placement uses the zones of its type (FR-012), and the stored computation holds no target zones (FR-013).
+The person no longer chooses the nailing areas on the Compute nails page: each placement uses the nailing areas of its type (FR-012), and the stored computation holds no target nailing areas (FR-013).
 
-**Why this priority**: a zone chosen by hand could leave a nail outside the support; fixed zones keep every nail on the support.
+**Why this priority**: a nailing area chosen by hand could leave a nail outside the support; fixed nailing areas keep every nail on the support.
 
-**Independent Test**: Open the Compute nails page for each placement and check that no zone option is offered; open a project file that holds a `targets` member, save it, and check that the member is not written.
+**Independent Test**: Open the Compute nails page for each placement and check that no nailing area option is offered; open a project file that holds a `targets` member, save it, and check that the member is not written.
 
 **Acceptance Scenarios**:
 
-1. **Given** the Compute nails page, **When** the person chooses any of the four placements, **Then** no "Outer edge", "Inner edges (exclusion zones)" or "Interior" option is offered, and the zones used are those of the placement table of FR-012.
+1. **Given** the Compute nails page, **When** the person chooses any of the four placements, **Then** no "Outer edge", "Inner edges (exclusion zones)" or "Interior" option is offered, and the nailing areas used are those of the placement table of FR-012.
 2. **Given** a project file that holds a `targets` member, **When** the person opens it and saves it, **Then** the file opens, the member is ignored, and it is not written at the save (FR-013).
 
 ---
@@ -128,10 +128,10 @@ The person no longer chooses the zones on the Compute nails page: each placement
 - **FR-007**: Candidates MUST be ranked by strength: for Solid shapes, sharp corners rank above curvature extrema; within each class, the larger the turn, the sharper (the tips of a star rank above its inner corners); for a Photograph, the strength of the edge. When there are more candidates than requested nails, the strongest are kept. Ties are broken by position.
 - **FR-007a**: For Solid shapes and Photographs, when there are fewer singular points than requested nails, including none, the remaining nails MUST be spread along the outline of the shape, on the part inside the layout, between the singular points, by equal arc length, with the minimum distance of the layout (the outline placement rule). The shape outline is the outline of the shape in the picture, not the contour of the nail layout. For a Photograph it comes from the picture converted to black and white at `edge.black_white_threshold` (FR-011). The report counts these outline nails apart from the singular-point nails.
 - **FR-008**: The placement MUST give the same nails for the same picture, layout and parameters. It does not use the seed.
-- **FR-009**: The report MUST give the number of nails requested and the number placed, the number placed on singular points and the number placed on the shape outline (FR-007a), and, when fewer were placed, the reasons: no singular point found, outside zone, min distance, or no room.
+- **FR-009**: The report MUST give the number of nails requested and the number placed, the number placed on singular points and the number placed on the shape outline (FR-007a), and, when fewer were placed, the reasons: no singular point found, outside nailing area, min distance, or no room.
 - **FR-010**: The placement MUST keep its name in the saved parameters and its automation id `nails.placement-edges-radio`; its label is "Along the contour of the shape". The saved parameters gain one member, `edge.black_white_threshold` (integer 0 to 255), written for this placement; when absent (older file), the automatic threshold of the picture (computed by the core) is used. It is used only for Photographs (FR-011). No other member changes.
 - **FR-011**: For Solid shapes, the edge detector, its thresholds and `edge.black_white_threshold` MUST NOT be used, because the outlines of flat shapes are exact. For a Photograph, the edge detector and its thresholds MUST be used for the singular points, and `edge.black_white_threshold` MUST be used for the fill outline (FR-007a).
-- **FR-012**: The Compute nails page MUST NOT offer "Outer edge", "Inner edges (exclusion zones)" or "Interior" for any placement. The zones of each placement are fixed by its type:
+- **FR-012**: The Compute nails page MUST NOT offer "Outer edge", "Inner edges (exclusion zones)" or "Interior" for any placement. The nailing areas of each placement are fixed by its type:
 
 | Placement | Outer contour | Exclusion contours | Interior |
 |-----------|---------------|--------------------|----------|
@@ -142,7 +142,7 @@ The person no longer chooses the zones on the Compute nails page: each placement
 
 A nail never lies inside an exclusion zone, whatever the placement.
 
-- **FR-013**: The stored computation MUST NOT store the target zones. A project file that holds them still opens: they are ignored and not written at the next save.
+- **FR-013**: The stored computation MUST NOT store the target nailing areas. A project file that holds them still opens: they are ignored and not written at the next save.
 
 ### Key Entities
 
@@ -170,6 +170,6 @@ None new. The placement uses the picture, the nail layout with its contour and e
 - The picture is used as placed in the composition of the job (spec 007), as the other picture-based placements do.
 - The label was renamed to "Along the singular points of the image" (owner decision 4B), then to "Along the contour of the shape" (owner decision, 2026-12-01). The automation id `nails.placement-edges-radio` does not change.
 - The black-and-white threshold control (integer 0 to 255, editable) must exist in every UI, with the same texts and behaviour (parity); only the WinUI 3 page exists today. Its default is the automatic threshold of the picture (computed by the core); the UI does not compute it. Today no other UI has a Compute nails page; the parity rule applies to the threshold control when such a page exists.
-- For the singular-point placement, this spec replaces spec 005 User Story 3, FR-009 and SC-007. For all placements, it replaces the zone rules of spec 005 (FR-011 on the mesh being inside the support only, FR-012 on "Interior", FR-017 on saved target zones, the "at least one zone" rule of its Edge Cases) and ADR 0028, point 1. The requirements document, §3.4 item 1, follows the same change when this spec is implemented.
-- The zone table of FR-012 is confirmed by the owner (2026-11-28) for the mesh and density rows; the other rows are deduced from the placement types.
-- Out of scope: the string path between the nails (spec 006), and the nail method of the outline, density and mesh placements. Only their zones change (FR-012).
+- For the singular-point placement, this spec replaces spec 005 User Story 3, FR-009 and SC-007. For all placements, it replaces the nailing area rules of spec 005 (FR-011 on the mesh being inside the support only, FR-012 on "Interior", FR-017 on saved target nailing areas, the "at least one nailing area" rule of its Edge Cases) and ADR 0028, point 1. The requirements document, §3.4 item 1, follows the same change when this spec is implemented.
+- The nailing area table of FR-012 is confirmed by the owner (2026-11-28) for the mesh and density rows; the other rows are deduced from the placement types.
+- Out of scope: the string path between the nails (spec 006), and the nail method of the outline, density and mesh placements. Only their nailing areas change (FR-012).

@@ -31,23 +31,23 @@
 - **Rationale**: greedy strongest-first gives FR-006 and FR-007 directly; the result depends only on the picture, the layout and the count (FR-008).
 - **Alternatives**: random sampling of candidates (rejected: needs the seed).
 
-## R5 - Zones and kinds of the nails
+## R5 - Nailing areas and kinds of the nails
 
 - **Decision**: a candidate is kept when it lies inside the outer polygon or on it, and not inside an exclusion polygon (on its contour is allowed). The kind is `boundary` when it lies within half a raster pixel of the outer contour, `exclusion_boundary` when within that of an exclusion contour, `interior` otherwise. The position is not moved.
 - **Rationale**: spec FR-004, FR-005 and Assumptions ("never moved onto the outline").
 - **Alternatives**: snapping to the nearest contour (rejected by the spec).
 
-## R6 - Zones of each placement, the targets member
+## R6 - Nailing areas of each placement, the targets member
 
-- **Decision**: one function gives the zones of a placement (table in spec FR-012): outline = outer and exclusions; edge, density, mesh = outer, exclusions and interior. `Params.targets` is filled from that function. The stored `targets` member is no longer read nor written. `complete_compute_nails` writes no targets.
-- **Rationale**: "what is stored is what is used" (ADR 0028) still holds, because nothing is stored any more. The UI cannot choose a zone any more.
+- **Decision**: one function gives the nailing areas of a placement (table in spec FR-012): outline = outer and exclusions; edge, density, mesh = outer, exclusions and interior. `Params.targets` is filled from that function. The stored `targets` member is no longer read nor written. `complete_compute_nails` writes no targets.
+- **Rationale**: "what is stored is what is used" (ADR 0028) still holds, because nothing is stored any more. The UI cannot choose a nailing area any more.
 - **Alternatives**: keep the stored member and ignore it (rejected: a dead field in the format).
 
 ## R7 - Mesh and contours
 
 - **Decision**: the mesh structure keeps the candidate nodes on the outer and exclusion contours, under the same spacing rule as the interior nodes. The nodes are kept when they are inside the support or on its contours, and outside the exclusion interiors.
 - **Rationale**: spec FR-012, owner's clarification 2026-11-28.
-- **Alternatives**: none; the mesh code already tests the zone per node.
+- **Alternatives**: none; the mesh code already tests the nailing area per node.
 
 ## R8 - Report reason for no candidate
 

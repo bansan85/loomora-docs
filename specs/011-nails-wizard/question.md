@@ -70,7 +70,7 @@ Owner: tick the box and write your choice under the question. When an answer is 
 **Context**: spec 011 gives each composition an offset. ADR 0038 (status: proposed, pending owner validation) moved the offset to the layout, and the code applies it there. `jobs.cpp` has no composition offset (T003 report).
 
 **Options**:
-- A (Recommended): the zone offset only, as ADR 0038 and the code do (task T015).
+- A (Recommended): the nailing area offset only, as ADR 0038 and the code do (task T015).
 - B: a per-composition offset, as the spec says. Needs a format member, a jobs check and a path change.
 - C: both offsets, with their sum as the position. Needs a rule in ADR 0044.
 
@@ -88,11 +88,11 @@ Owner: tick the box and write your choice under the question. When an answer is 
 
 **Decision applied**: A.
 
-## Q8 Zone reason for the motif fill
+## Q8 Nailing area reason for the motif fill
 
 - [ ] Answered
 
-**Context**: the reason "no nail of the layout lies in the shape" is produced by the vector run only. The motif placement request has no such check, so Generate on an empty zone shows no reason (T005 report).
+**Context**: the reason "no nail of the layout lies in the shape" is produced by the vector run only. The motif placement request has no such check, so Generate on an empty nailing area shows no reason (T005 report).
 
 **Options**:
 - A (Recommended): add the check to the motif placement request (task T014).
@@ -164,15 +164,15 @@ Owner: tick the box and write your choice under the question. When an answer is 
 
 **Decision applied**: A (T017e).
 
-## Q14 Nails member on zone-only fills
+## Q14 Nails member on nailing-area-only fills
 
 - [ ] Answered
 
-**Context**: `nails-format.md` section 1 refuses the nails member on every fill. The task text and the checker allow it on zone-only fills (T002 and T004 reports).
+**Context**: `nails-format.md` section 1 refuses the nails member on every fill. The task text and the checker allow it on nailing-area-only fills (T002 and T004 reports).
 
 **Options**:
 - A: dependent fills only.
-- B (Recommended): every fill. Zone-only nails are stored in the layout, never in `compute.json`.
+- B (Recommended): every fill. Nailing-area-only nails are stored in the layout, never in `compute.json`.
 - C: allow it, and change the table.
 
 **Decision applied**: B (T017e and T017c).
@@ -184,7 +184,7 @@ Owner: tick the box and write your choice under the question. When an answer is 
 **Context**: the picture is unknown, so the schema cannot require a composition (T004 report).
 
 **Options**:
-- A (Recommended): accept it as a zone-only grid.
+- A (Recommended): accept it as a nailing-area-only grid.
 - B: refuse it.
 
 **Decision applied**: A. No change.
@@ -217,10 +217,10 @@ Owner: tick the box and write your choice under the question. When an answer is 
 
 - [ ] Answered
 
-**Context**: the page had no id for zone deletion or for the motif step. The composition offset used the zone offset id (T009 report).
+**Context**: the page had no id for nailing area deletion or for the motif step. The composition offset used the nailing area offset id (T009 report).
 
 **Options**:
-- A (Recommended): add `nails.zone-delete-button` and `nails.motif-step-number`. No composition offset control (see Q6).
+- A (Recommended): add `nails.nailing-area-delete-button` and `nails.motif-step-number`. No composition offset control (see Q6).
 - B: leave them out.
 
 **Decision applied**: A. The ids were added in T008. The scenarios follow in T019.
@@ -299,20 +299,20 @@ Owner: tick the box and write your choice under the question. When an answer is 
 
 **Decision applied**: A.
 
-## Q25 Motif zone check and its reason
+## Q25 Motif nailing area check and its reason
 
 - [ ] Answered
 
-**Context**: the motif request has no layout nails, so the empty zone is refused by the engine with `no_string_fits` (T014 report). Only the case where lines cross the zone but every chord is too short can reach the new check.
+**Context**: the motif request has no layout nails, so the empty nailing area is refused by the engine with `no_string_fits` (T014 report). Only the case where lines cross the nailing area but every chord is too short can reach the new check.
 
 **Options**:
 - A (Recommended): keep `no_string_fits` for the empty placements (spec 010 V4). The new check sits in `place_hatching` (`core/src/placement/motif.cpp`).
-- B: return the zone reason for every empty motif. Changes spec 010 V4 and its tests.
+- B: return the nailing area reason for every empty motif. Changes spec 010 V4 and its tests.
 - C: add a layout nails member to the motif request. Changes the spec 010 contract.
 
 **Decision applied**: A.
 
-## Q26 Count and seed on zone-only fills
+## Q26 Count and seed on nailing-area-only fills
 
 - [ ] Answered
 
@@ -374,14 +374,14 @@ Owner: tick the box and write your choice under the question. When an answer is 
 
 **Decision applied**: A.
 
-## Q31 Zone offset change and picture-dependent nails
+## Q31 Nailing area offset change and picture-dependent nails
 
 - [ ] Answered
 
-**Context**: T015 left FR-010 silent on whether a zone offset change recomputes the picture-dependent nails. ADR 0044 point 3 implies that it does.
+**Context**: T015 left FR-010 silent on whether a nailing area offset change recomputes the picture-dependent nails. ADR 0044 point 3 implies that it does.
 
 **Options**:
-- A (Recommended): a zone offset change recomputes them. FR-010 says so.
+- A (Recommended): a nailing area offset change recomputes them. FR-010 says so.
 - B: say nothing.
 
 **Decision applied**: A. The owner validates it.
@@ -487,7 +487,7 @@ Owner: tick the box and write your choice under the question. When an answer is 
 
 - [ ] Answered
 
-**Context**: quickstart step 2 now sets the zone offset before the composition, since the offset belongs to the zone (T021 report, Q6).
+**Context**: quickstart step 2 now sets the nailing area offset before the composition, since the offset belongs to the nailing area (T021 report, Q6).
 
 **Options**:
 - A (Recommended): the new order.

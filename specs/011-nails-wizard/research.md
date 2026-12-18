@@ -1,4 +1,4 @@
-# Research: Nails wizard (zones, compositions and fills)
+# Research: Nails wizard (nailing areas, compositions and fills)
 
 **Date**: 2026-12-10 | **Plan**: [plan.md](plan.md) | **Decision record**: ADR 0044
 
@@ -6,7 +6,7 @@ Each entry gives the decision, the reason and the alternatives. No `NEEDS CLARIF
 
 ## R1. Picture-dependent nails are computed by the placement run, not by the path engine
 
-**Decision**: the UI asks `loomora_placement_run` for the nails of a picture-dependent fill, with the picture of the composition (as edited), the zone offset and the fill settings. The result is kept in memory for the run. The UI passes it to Compute path as it passes zone nails today.
+**Decision**: the UI asks `loomora_placement_run` for the nails of a picture-dependent fill, with the picture of the composition (as edited), the nailing area offset and the fill settings. The result is kept in memory for the run. The UI passes it to Compute path as it passes nailing area nails today.
 
 **Reason**: the run contract already returns the nails in a handle, and the caller decides what to store (`c_api_placement.cpp`: "the caller keeps its layout as it was"). Correction (T006): the path request does not receive its nails from the caller. The path job reads the nails of the project layout (`core/src/path/check.cpp`). Task T013 adds an optional `nails` member to the request. No C signature changes (constitution II).
 
@@ -22,15 +22,15 @@ Each entry gives the decision, the reason and the alternatives. No `NEEDS CLARIF
 
 **Alternatives**: a per-composition nails file or a nails member in `compute.json` (rejected: invalidation on every picture change). Measured cost of recomputation is the reason to revisit, not a reason to store now.
 
-## R3. Zone-only nails stay in the layout
+## R3. Nailing-area-only nails stay in the layout
 
 **Decision**: outline, grid and file imports store their nails in the layout entry (`nails.json` of the layout), as today. Generate nails replaces them.
 
-**Reason**: a zone-only fill depends on the zone alone, so every composition that uses the zone gets the same nails, shifted by the zone offset (ADR 0035 point 4). No format change for these nails.
+**Reason**: a nailing-area-only fill depends on the nailing area alone, so every composition that uses the nailing area gets the same nails, shifted by the nailing area offset (ADR 0035 point 4). No format change for these nails.
 
-**Alternative**: a separate zone-nails file (rejected: no gain, one more entry to validate).
+**Alternative**: a separate nailing-area-nails file (rejected: no gain, one more entry to validate).
 
-## R4. Format: layout nails are zone-only, compute_nails refers to its composition
+## R4. Format: layout nails are nailing-area-only, compute_nails refers to its composition
 
 **Decision**:
 - `compute_nails` of a picture-dependent placement (`edge` with a photograph or solid shapes, `density`, `mesh` with contours, `motif`) requires its `composition` member, and holds no nail list.

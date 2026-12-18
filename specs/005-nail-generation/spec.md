@@ -34,7 +34,7 @@ The algorithm flow of each option is described in [graph.md](graph.md). It is a 
 - Q: Which licence does the project use, and which libraries may it depend on? → A: MIT or BSD-3. Libraries under GPL or LGPL are excluded.
 - Q: Which library does the Delaunay refinement use, and how is it distributed? → A: Triangle (J. R. Shewchuk), version 1.6 with one change, the 64-bit pointer fix of commit `21a41f8` of the fork `bansan85/triangle`, vendored as a git submodule at `third_party/triangle` (decision D6 of [tasks.md](tasks.md), which replaces the first choice: a download by the build from its author's site, http://www.netlib.org/voronoi/triangle.zip, with a pinned SHA-256 checksum). The project never copies Triangle's source into its repository (owner decision, 2026-11-22). Exception to the licence rule: Triangle is copyrighted and may not be sold or included in commercial products without a licence; the owner accepts it because the software will be free and not used commercially (2026-11-22). Triangle's licence allows free redistribution of the program under two conditions: its copyright notices are kept, and no compensation is received; modified versions are allowed if the changes are clearly marked (see ADR 0032).
 - Q: When the refined triangulation holds more nails than requested, what happens? → A: the grid spacing grows in small steps until the count fits, and the report gives the effective spacing (confirmed 2026-11-22).
-- Decision (owner, 2026-11-22): the five open points of [graph.md](graph.md) are settled with the recommended values. Initial points of the Delaunay mesh are drawn by Poisson disk; the minimum triangle angle is 20° (to confirm at the spike); no edge is shorter than the grid spacing (FR-011); caps per zone in the density placement follow research R7. The spike still decides the name of Triangle's size callback and its error path.
+- Decision (owner, 2026-11-22): the five open points of [graph.md](graph.md) are settled with the recommended values. Initial points of the Delaunay mesh are drawn by Poisson disk; the minimum triangle angle is 20° (to confirm at the spike); no edge is shorter than the grid spacing (FR-011); caps per nailing area in the density placement follow research R7. The spike still decides the name of Triangle's size callback and its error path.
 - Decision (owner, 2026-11-22, accepting the analysis): an edge shorter than the grid spacing is never kept; the vertex that creates it is dropped and counted with reason `min_distance`.
 - Decision (owner, 2026-11-22, accepting the analysis; numbers as of 2026-11-25): ADR 0034, ADR 0032 and ADR 0033 (amendment of ADR 0028) and the matching schema edit are accepted by the owner before any code (gate T010 of `tasks.md`).
 - Decision (2026-11-25, recommendation applied): the minimum distance of a layout is greater than zero, in the placement and in the stored entry (ADR 0033).
@@ -54,7 +54,7 @@ The person places a set number of nails evenly along the outline of a support, f
 
 1. **Given** a circular support with no exclusion zone and a nail layout with a minimum distance of 5 mm, **When** the person generates 200 nails with "Nails evenly spaced around the outline", **Then** a new nail layout of the same frame holds 200 nails, each one two-hundredth of the outline length after the previous one, within 0.1 %, each with the diameter of the layout.
 2. **Given** a rectangular support, **When** the person generates nails with "Nails evenly spaced around the outline", **Then** the nails are spaced equally along the outline, following its sides and corners.
-3. **Given** a support with one exclusion zone and "Inner edges (exclusion zones)" checked, **When** the person generates nails with "Nails evenly spaced around the outline", **Then** nails are placed on the outer contour and on the contour of the exclusion zone, and none lies inside the zone.
+3. **Given** a support with one exclusion zone and "Inner edges (exclusion zones)" checked, **When** the person generates nails with "Nails evenly spaced around the outline", **Then** nails are placed on the outer contour and on the contour of the exclusion zone, and none lies inside the exclusion zone.
 
 ---
 
@@ -102,7 +102,7 @@ The person places nails on a structured mesh inside the support, with a grid spa
 **Acceptance Scenarios**:
 
 1. **Given** a flat picture and grid spacing 10 mm, **When** the person generates the mesh with "Adaptive grid", **Then** neighbouring nails are 10 mm apart within 10 %.
-2. **Given** a support with an exclusion zone, **When** the person generates the mesh, **Then** no nail lies inside the zone.
+2. **Given** a support with an exclusion zone, **When** the person generates the mesh, **Then** no nail lies inside the exclusion zone.
 3. **Given** "Delaunay triangulation" with grid spacing 10 mm and a picture whose left half is black, **When** the person generates 300 nails, **Then** the nails are the vertices of a Delaunay triangulation of the support, the triangles are smaller on the dark half, no two nails are closer than 10 mm, and none lies in an exclusion zone.
 
 ---
@@ -110,7 +110,7 @@ The person places nails on a structured mesh inside the support, with a grid spa
 ### Edge Cases
 
 - The number of nails requested does not fit at the minimum distance of the layout (for example 200 nails on a 10 mm circle): the application places as many nails as fit, and reports the number placed.
-- The support is entirely covered by exclusion zones, or the chosen target zones are empty: nothing is generated and a message says so.
+- The support is entirely covered by exclusion zones, or the chosen target nailing areas are empty: nothing is generated and a message says so.
 - An image-based placement is chosen and no picture is selected in the project: Generate nails is refused with a message naming the missing picture.
 - The picture has no edge at all (flat colour) with the edge placement: no nails are generated from edges, the report says so, and the application does not fill the gap with random nails.
 - The picture is perfectly uniform with the density placement: the nails are spread evenly and the report says so.
@@ -143,7 +143,7 @@ The person places nails on a structured mesh inside the support, with a grid spa
 - **FR-014**: While the computation runs, the window MUST stay responsive, show progress (updated at least every 1,000 attempts, research R10), and let the person stop it. A stopped or failed computation MUST create no nail layout.
 - **FR-015**: After a computation, the application MUST report the number of nails requested, the number placed, and the reason when fewer were placed (no room, no edge found, no detail found, or a picture with no structure for the density placement).
 - **FR-016**: The computed nail layout MUST be saved in the project and reopened with the same nails, and MUST be offered to the Nail positioning page, to the exports of nails and template, and to the path computation like any other nail layout of the frame.
-- **FR-017**: The computation parameters (placement, target zones, count, density, edge detector and thresholds, mesh, grid spacing, name, seed) MUST be saved in the project and shown back when the page is reopened.
+- **FR-017**: The computation parameters (placement, target nailing areas, count, density, edge detector and thresholds, mesh, grid spacing, name, seed) MUST be saved in the project and shown back when the page is reopened.
 - **FR-018**: Augmented reality and 3D supports stay disabled as specified in spec 004. Nothing else in the Compute nails page changes behaviour.
 
 ### Key Entities *(include if feature involves data)*
@@ -151,7 +151,7 @@ The person places nails on a structured mesh inside the support, with a grid spa
 - **Mesh**: the structure of FR-011 (adaptive grid or Delaunay triangulation). In the interface, the label "Outer edge" is the outer contour of FR-004.
 - **Nail layout**: a set of nails of a frame, with the minimum distance and the diameter that apply to the nails generated for it. Existing entity (spec 002); the computation creates one.
 - **Nail**: the record of FR-004 (identifier, position, diameter, kind), with an optional label.
-- **Placement request**: the chosen placement, the picture, the target zones, the number of nails, the density method and percentage, the edge detector and its thresholds, the mesh structure and grid spacing, the name of the new layout, and the seed.
+- **Placement request**: the chosen placement, the picture, the target nailing areas, the number of nails, the density method and percentage, the edge detector and its thresholds, the mesh structure and grid spacing, the name of the new layout, and the seed.
 - **Generation report**: the number requested, the number placed, and the reason when fewer were placed.
 
 ## Success Criteria *(mandatory)*

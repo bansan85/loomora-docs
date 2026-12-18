@@ -72,7 +72,7 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0025 | compute parameters in the extension entry x-loomora/jobs.json (option A of spec 004, accepted; storage superseded by 0029) |
 | 0026 | amendment of 0025: four `compute_path` members added, `nail_count` dropped, pruning at validation, practical maxima, no leading zero in keys (accepted) |
 | 0027 | macOS Mavericks floor: clang 3.4 of Xcode 5.1 with libc++, built natively in a Mavericks virtual machine, osxcross not used; latest macOS version open until gate G5 (accepted for the floor; latest macOS open until G5) |
-| 0028 | the compute interface parameters without a member (target zones, computed layout name, hatching, polygon shape, algorithm parameters, seed, job items) are stored with the compute parameters; replaces point 6 of 0026 (accepted; storage superseded by 0029) |
+| 0028 | the compute interface parameters without a member (target nailing areas, computed layout name, hatching, polygon shape, algorithm parameters, seed, job items) are stored with the compute parameters; replaces point 6 of 0026 (accepted; storage superseded by 0029) |
 | 0029 | the compute parameters are the official entry `compute.json` (full and light profiles), with an official schema; `x-loomora/` reserved for the product; no version bump, no migration (accepted) |
 | 0030 | format corrections for spec 004: identifier 4294967295 valid, `next_id` as a 64-bit counter, mesh size, mesh source name in bytes, image source in a full project, name limits in bytes (accepted) |
 | 0031 | external libraries of the path computation, extends ADR 0022: the Clipper2 fork with its C++11 port (Boost 1.0), nanoflann v1.9.0 (BSD 2-Clause, C++11) (accepted) |
@@ -80,7 +80,7 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0033 | amendment of ADR 0028: the compute nails members of `compute.json` (accepted) |
 | 0034 | deterministic nail placement: integer micrometres, own generator, no transcendental function (accepted) |
 | 0035 | compositions in `compute.json`: kept when incomplete (exception to 0026), result snapshot, `loomora_composition_fit_check`; `LOOMORA_ABI_VERSION` stays 1 (accepted) |
-| 0036 | singular-point nails: the `targets` member removed (point 1 of 0028, fixed zones per placement), `edge.black_white_threshold` added (accepted) |
+| 0036 | singular-point nails: the `targets` member removed (point 1 of 0028, fixed nailing areas per placement), `edge.black_white_threshold` added (accepted) |
 | 0037 | amendment of 0026: `compute_path.mode` follows the picture of the composition (`vector` for solid shapes), no picture type control on the Compute path page (accepted) |
 | 0038 | amendment of 0029 and 0033: optional `offset_mm` member of the `layouts` entries of `compute.json`, no version bump (proposed, pending owner validation) |
 | 0039 | amendment of 0026: Compute path transparency layers over the support colour, spool diameter per step, `compute_path.string_diameter_mm` and `compute_path.contrast` not required and ignored when present, no version bump (proposed, pending owner validation) |
@@ -88,5 +88,5 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0041 | GPU compute with Direct3D 12 and HLSL kernels loaded at run time, the exception to principle I for the kernels (accepted) |
 | 0042 | vector mode: Motif placement, optional layout member `motif`, result counts and stop reason 6, format stays 1.0, amends 0037 point 3, 0028 point 2 and spec 006 FR-018 (proposed, pending owner validation) |
 | 0043 | motif corner nails: optional nail member `corner` in `nails.json`, never paired by a vector run, amends 0042 point 2 and 0028 (accepted) |
-| 0044 | nail zones shared, picture-dependent nails per composition and recomputed on use, one Nails page, amends 0033 points 1 to 3 and 6 and 0035 points 1 and 4, format stays 1.0, files saved before are not converted (accepted) |
+| 0044 | nailing areas shared, picture-dependent nails per composition and recomputed on use, one Nails page, amends 0033 points 1 to 3 and 6 and 0035 points 1 and 4, format stays 1.0, files saved before are not converted (accepted) |
 | 0045 | path strings drawn as tangents between the effective circles, nails in the preview, thumbnails and real-size drawing, new function `loomora_path_job_segments` (proposed, pending owner validation) |
