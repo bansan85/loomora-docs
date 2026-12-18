@@ -6,7 +6,7 @@
 
 > **Storage superseded by ADR 0029 (2026-11-25).** The entry is the official `compute.json`, not `x-loomora/jobs.json`; the member rules of this record remain in force.
 
-> **Point 1 superseded by ADR 0036 (2026-11-28).** The `targets` member is removed from `compute_nails`: the zones of a placement are fixed by its type. The other members of point 1 remain in force.
+> **Point 1 superseded by ADR 0036 (2026-11-28).** The `targets` member is removed from `compute_nails`: the nailing areas of a placement are fixed by its type. The other members of point 1 remain in force.
 
 ## Context
 
@@ -26,7 +26,7 @@ Notation: `NAILS` = `ui/modern/windows-winui3/Prototype/Pages/ComputeNailsPage.x
 
 | Member | Type, closed list or range | Required | Control (default) |
 | --- | --- | --- | --- |
-| `targets` | closed object with exactly `outer`, `exclusions`, `interior`, each a required boolean | yes | the "Target zone" check boxes |
+| `targets` | closed object with exactly `outer`, `exclusions`, `interior`, each a required boolean | yes | the "Target nailing area" check boxes |
 | `targets.outer` | boolean | yes | `NAILS` 169, "Outer edge" (checked) |
 | `targets.exclusions` | boolean | yes | `NAILS` 172, "Inner edges (exclusion zones)" (unchecked) |
 | `targets.interior` | boolean; `true` is refused unless `placement` is `density` or `mesh` | yes | `NAILS` 177, "Interior" (unchecked; the control is enabled for `density` and `mesh` only) |
@@ -37,7 +37,7 @@ Notes:
 - The names `outer`, `exclusions`, `interior` and `computed_name` are those of spec 005 (`specs/005-nail-generation/data-model.md`, section 1). The other spec 005 names (`edge.low`, `density.method` values, `mesh.structure`, `count`, `seed`) differ from ADR 0025; ADR 0025 and this record win, and spec 005 is aligned to them.
 - The text box of `computed_name` has no length limit today: the page must refuse an empty text and a text over 256 bytes (it is "not saved", like the other refused values).
 - The page keeps `targets.interior` `false` while the control is disabled (placement `outline` or `edge`), so that what is stored is what is used.
-- Not checked when the file is saved, because they depend on the choice of the computation, not on the file: the rules of spec 005 (at least one zone for `outline`, `edge` and `density`; `mesh` needs `interior` and no contour) and the uniqueness of `computed_name` among the layouts of the frame. They are checked when "Generate nails" runs (spec 005, FR-002).
+- Not checked when the file is saved, because they depend on the choice of the computation, not on the file: the rules of spec 005 (at least one nailing area for `outline`, `edge` and `density`; `mesh` needs `interior` and no contour) and the uniqueness of `computed_name` among the layouts of the frame. They are checked when "Generate nails" runs (spec 005, FR-002).
 - The nail count (`NAILS` 188 and 193, 5 to 100000) is not stored: it is the chosen layout's count (ADR 0026 point 1). The members `edge`, `density`, `mesh` are unchanged.
 
 ### 2. New members of `compute_path`

@@ -23,10 +23,10 @@ Run these when the owner orders the tests. Nothing here is run during planning.
   - Uniform picture: 0 nails, reason `no_singular` (SC-004).
   - Photograph, uniform: 0 nails, reason `no_singular`.
   - Exclusion zone containing singular points: none inside it (US3.1).
-  - Singular points outside the layout: not used, not moved, reason `outside_zone` (US3.2).
+  - Singular points outside the layout: not used, not moved, reason `outside_nailing_area` (US3.2).
   - Same inputs twice: identical nails (SC-005).
 - `core/tests/placement/test_edges.cpp`: the equal-mass test (SC-007) is replaced by the Photograph tests above.
-- `core/tests/placement/test_params.cpp`: `targets` ignored on reading; zones per placement (R6 table).
+- `core/tests/placement/test_params.cpp`: `targets` ignored on reading; nailing areas per placement (R6 table).
 - `core/tests/placement/test_mesh*.cpp`: nodes on the outer and exclusion contours are kept (R7).
 - `core/tests/jobs/test_jobs.cpp`: a file with `targets` opens; the member is not written back.
 

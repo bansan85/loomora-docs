@@ -104,7 +104,7 @@ core/
 │       ├── grid.hpp               # uniform grid of accepted nails for the distance checks
 │       ├── raster.hpp/.cpp        # darkness, working grid (max 1024), frame mapping
 │       ├── edges.hpp/.cpp         # integer Gaussian, Sobel, Canny, edge strength
-│       ├── outline.hpp/.cpp       # equal arc spacing, equal-mass quantiles, zone allocation
+│       ├── outline.hpp/.cpp       # equal arc spacing, equal-mass quantiles, nailing area allocation
 │       ├── density.hpp/.cpp       # blue noise, Poisson disk, weighted Voronoi
 │       ├── mesh.hpp/.cpp          # adaptive grid, count cap by spacing, Delaunay mode driver
 │       ├── delaunay_refine.hpp/.cpp   # wrapper of Triangle: initial points, refinement, vertices
@@ -135,7 +135,7 @@ tests/ui/                                         # new scenarios: nails-outline
 
 Each step is a commit group sized for one agent task (under about 250,000 tokens, project rule).
 
-1. **Tests and reference values**: `gen_placement_vectors.py` and `vectors-005.json` (PRNG, integer Gaussian, Sobel, Canny on a 16 × 16 case, outline positions, zone allocation); Catch2 tests with the property checks (distance, zones, count cap, determinism over seeds 1 to 20); the UI scenarios written and failing.
+1. **Tests and reference values**: `gen_placement_vectors.py` and `vectors-005.json` (PRNG, integer Gaussian, Sobel, Canny on a 16 × 16 case, outline positions, nailing area allocation); Catch2 tests with the property checks (distance, zones, count cap, determinism over seeds 1 to 20); the UI scenarios written and failing.
 2. **Spike, owner gate, then backend foundation**: the Triangle spike (tasks T001 to T006 of `tasks.md`: submodule pin at commit `21a41f8`, sizing hook, `exit()` path, digests on x86-64 and i686) comes first and feeds ADR 0032; the owner accepts ADR 0034, ADR 0032 and ADR 0033 (gate T010) before any code; then `limits`, `prng`, `geometry`, `grid`, `params` (with the field-name errors of data-model section 1), and the `compute_nails` rules of ADR 0033 in `jobs.cpp`; their tests pass.
 3. **Backend placements**, in the order of the user stories: `outline` (US1), `density` (US2, three methods), `edge` (US3), then `mesh` (US4: adaptive grid, then Delaunay refinement with Triangle); each with its tests; `placement` dispatch, progress, cancel and report.
 4. **C API**: `loomora_placement.h` (seven functions, `check` and `validate` included; `run` takes the editor for the name rule), `c_api_placement.cpp`, the header checks (C89, C++98); `test_c_api`. Benchmark and cancel latency.

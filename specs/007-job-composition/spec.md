@@ -79,7 +79,7 @@ The person edits the image in the Composition tab, with the same controls and th
 
 ### User Story 4 - Compute nails from a composition (Priority: P2)
 
-Compute nails takes one composition as its input. Its own image, support and nail layout selectors are replaced by one composition selector. The nails it generates replace the nails of the composition's nail layout, computed on the composition's support, at the composition's position, with the composition's image as edited. Its placement method, its parameters and its target zones are unchanged. The number of nails, the zone and the minimum distance of the layout are still set on the Nail layouts page.
+Compute nails takes one composition as its input. Its own image, support and nail layout selectors are replaced by one composition selector. The nails it generates replace the nails of the composition's nail layout, computed on the composition's support, at the composition's position, with the composition's image as edited. Its placement method, its parameters and its target nailing areas are unchanged. The number of nails, the nailing area and the minimum distance of the layout are still set on the Nail layouts page.
 
 **Why this priority**: It connects the composition to the nail generation. It can follow User Stories 1 to 3.
 
@@ -185,7 +185,7 @@ When the person adds a support, the shape selected by default is a rectangle, no
 - **FR-022**: The Compute nails page MUST take one composition as its input, in place of its own image, support and nail layout selectors.
 - **FR-023**: The nails generated MUST replace the nails of the composition's nail layout, and MUST be computed on the support of the composition's nail layout, at the position (x, y) of that layout, with the composition's image as edited (geometry and adjustments).
 - **FR-024**: A generated nail that would fall outside the support MUST refuse the run, with the reason shown; the layout keeps its previous nails.
-- **FR-025**: The placement method, its parameters and the target zones of Compute nails keep their meaning. The number of nails, the zone and the minimum distance of a layout are still set on the Nail layouts page.
+- **FR-025**: The placement method, its parameters and the target nailing areas of Compute nails keep their meaning. The number of nails, the nailing area and the minimum distance of a layout are still set on the Nail layouts page.
 - **FR-026**: Replacing the nails of a layout used by results MUST ask the person to confirm the deletion of those results first (§9.1).
 
 **Compute path**

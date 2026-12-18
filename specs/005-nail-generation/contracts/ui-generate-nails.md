@@ -15,7 +15,7 @@ Superseded by spec 011 (ADR 0044) for the nail pages.
 | Density method, Density (%) | density | |
 | Mesh, Grid spacing (mm) | mesh | |
 | Outer edge | outline, edge, density | disabled for mesh, with the reason |
-| Inner edges (exclusion zones) | outline, edge, density | disabled for mesh, with the reason; the page has no rule on the zones. With no exclusion zone the run reports reason `no_zone`, and its text is shown (Running, step 5) |
+| Inner edges (exclusion zones) | outline, edge, density | disabled for mesh, with the reason; the page has no rule on the nailing areas. With no exclusion zone the run reports reason `no_nailing_area`, and its text is shown (Running, step 5) |
 | Interior | density, mesh | checked and enabled for mesh (required); off for the others |
 | Number of nails (slider and value) | always | 5 to 100000, logarithmic slider |
 | Computed nails | always | the new layout's name |
@@ -23,7 +23,7 @@ Superseded by spec 011 (ADR 0044) for the nail pages.
 
 ## Checks: all in the backend
 
-The page holds no rule. `loomora_placement_check` (contracts/c-api-placement.md, section Check) covers the count, the thresholds, the density, the spacing, the minimum distance, the target zones, the picture of image-based placements and the name (empty or used in the frame). `loomora_placement_run` repeats them before computing.
+The page holds no rule. `loomora_placement_check` (contracts/c-api-placement.md, section Check) covers the count, the thresholds, the density, the spacing, the minimum distance, the target nailing areas, the picture of image-based placements and the name (empty or used in the frame). `loomora_placement_run` repeats them before computing.
 
 The page only:
 
@@ -46,7 +46,7 @@ A refusal shows the message and changes nothing.
 | `placed == requested`, `none` | "N nails created in "name"." |
 | `placed < requested` | "M of N nails created: <reason text>." |
 
-Reason texts: `no_room` "there is no room left at the minimum distance"; `min_distance` "some nails would have been closer than the minimum distance"; `no_edge` "the picture has no edge in the chosen zones"; `no_detail` "the picture has no detail, the nails are spread evenly"; `no_zone` "the chosen zones are empty".
+Reason texts: `no_room` "there is no room left at the minimum distance"; `min_distance` "some nails would have been closer than the minimum distance"; `no_edge` "the picture has no edge in the chosen nailing areas"; `no_detail` "the picture has no detail, the nails are spread evenly"; `no_nailing_area` "the chosen nailing areas are empty".
 
 6. The project becomes dirty; the usual save writes it (spec 002 atomic save).
 

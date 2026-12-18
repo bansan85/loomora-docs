@@ -1,4 +1,4 @@
-# Specification Quality Checklist: Nails wizard (zones, compositions and fills)
+# Specification Quality Checklist: Nails wizard (nailing areas, compositions and fills)
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2026-12-10

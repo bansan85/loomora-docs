@@ -20,14 +20,14 @@
 
 1. Take a project with a photograph and a density fill.
 2. Run the placement twice with the same settings and seed. Expected: identical nails.
-3. Change the brightness of the picture by 1. Expected: the nails change. The stored zone nails do not change.
+3. Change the brightness of the picture by 1. Expected: the nails change. The stored nailing area nails do not change.
 
-## 3. Sharing of zone-only nails (spec US1)
+## 3. Sharing of nailing-area-only nails (spec US1)
 
-1. On the Nails page, choose New zone with an offset of 10 mm on x and a grid fill. Generate nails.
-2. Add a composition on the same support that chooses the stored zone.
-3. Expected: its nails are the zone's nails shifted by the zone offset.
-4. Try to delete the zone. Expected: refused, and the refusal names both compositions.
+1. On the Nails page, choose New nailing area with an offset of 10 mm on x and a grid fill. Generate nails.
+2. Add a composition on the same support that chooses the stored nailing area.
+3. Expected: its nails are the nailing area's nails shifted by the nailing area offset.
+4. Try to delete the nailing area. Expected: refused, and the refusal names both compositions.
 
 ## 4. Recomputation time (R10)
 
