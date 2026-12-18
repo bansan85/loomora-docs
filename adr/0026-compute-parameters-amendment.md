@@ -49,8 +49,10 @@ The maxima of ADR 0025 decision 8 and its "Practical maxima" rule are the ones t
 | Field | Range (replaces the table of ADR 0025) |
 | --- | --- |
 | `adjustments.gamma` | number, 0.1 to 3 (the table said 0.1 to 10) |
-| `adjustments.blur` | number, 0 to 10 (the table said 0 to 100) |
+| `adjustments.blur` | number, 0 to 100 (the table said 0 to 100; this amendment had set 0 to 10, raised again on 2026-12-18) |
 | `compute_path.line_count` | integer, 1 to 100000 (the table said 1 to 10000000) |
+
+The blur maximum of 100 was set on 2026-12-18 by the owner, for the Nails picture page (spec 012, FR-015). The cost of a large blur is the business of the blur algorithm in the core, not of this bound.
 
 The other ranges of ADR 0025 are unchanged.
 
