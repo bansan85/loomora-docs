@@ -82,7 +82,7 @@
               "blur": {
                 "type": "number",
                 "minimum": 0,
-                "maximum": 10
+                "maximum": 100
               },
               "threshold": {
                 "type": "integer",
@@ -267,7 +267,7 @@
               "blur": {
                 "type": "number",
                 "minimum": 0,
-                "maximum": 10
+                "maximum": 100
               },
               "threshold": {
                 "type": "integer",
