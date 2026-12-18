@@ -227,7 +227,7 @@ The team can run one command and know, for each kind of item and each field, tha
 
 **Working pages**
 
-- **FR-018**: Images: import PNG, JPEG and WebP; crop (circular or rectangular) and rotate; adjust brightness, contrast, gamma, blur, grayscale, threshold and inversion; show the detected type and suggested mode; keep the source unchanged and store the processed target.
+- **FR-018**: Images: import PNG, JPEG and WebP; crop (rectangular) and rotate; adjust brightness, contrast, gamma, blur, grayscale, threshold and inversion; show the detected type and suggested mode; keep the source unchanged and store the processed target.
 - **FR-019**: Supports: choose and edit every listed outer shape and its parameters; add, order and remove exclusion zones; store the parameters and the resolved outline. A click on a row does nothing; each row has a "..." button whose menu holds Edit… and Remove, as the Images list does.
 - **FR-020**: Nail layouts: each layout is linked to its support, which the page shows; the x and y (mm) fields give the offset of the layout. Set the "Maximum number of nails", the "Nail diameter (mm)" and, beside it, the "Minimum distance (mm)"; choose the "Initial shape"; add, move, relabel, remove and list nails; import CSV, TSV, JSON, SVG and DXF; reject invalid rows with their position and import nothing from a table that has an error.
 - **FR-021**: Spools: add, edit, reorder and remove spools; choose palettes (CMYK, grayscale, custom up to 12); choose the weaving strategy.

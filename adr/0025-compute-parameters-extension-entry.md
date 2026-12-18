@@ -8,6 +8,8 @@
 
 > **Amended by ADR 0037 (2026-12-01).** `compute_path.mode` follows the picture of the composition: `vector` for solid shapes once the vector mode is delivered, `photo` until then. The Compute path page has no picture type control; the picture type stays on the Images page.
 
+> Amended (2026-12-18): the fit and centring members of a composition are removed. The composition keeps its picture crop and its adjustments.
+
 ## Context
 
 Spec 004 makes the WinUI 3 interface functional. Its Compute nails and Compute path pages, and the per-image adjustments, must keep their parameters even when no result exists (FR-022, FR-034). The format keeps `settings.json` only per result, and only in the full profile, so it cannot hold those parameters.
@@ -157,7 +159,7 @@ Each is an object with exactly the members below; an unknown member, a missing m
 
 ### Decisions of the owner (2026-11-22)
 
-> **Amended by ADR 0035 (2026-11-27).** Decision 7 below no longer applies to the fit (rectangular or circular) and the centring (subject, frame or manual) of a composition: both are stored as members of `compositions.<id>` in `compute.json` (ADR 0035, decision 2). The other UI parameters of decision 7 are still not stored. The text below is kept as it was.
+> **Amended by ADR 0035 (2026-11-27).** Decision 7 below no longer applies to the fit (rectangular or circular) and the centring (subject, frame or manual) of a composition: both are stored as members of `compositions.<id>` in `compute.json` (ADR 0035, decision 2, no longer applies). The other UI parameters of decision 7 are still not stored. The text below is kept as it was.
 
 Rule applied: security and stability first, so the smaller closed set and the lower bound.
 

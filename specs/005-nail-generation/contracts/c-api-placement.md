@@ -38,8 +38,6 @@ typedef struct {
 } loomora_placement_input;
 ```
 
-**Optional member `fit`** of `params_json`: `"circular"` or `"rectangular"`. Absent means `"rectangular"`. Check, Validate and Run refuse any other value, `null` included, with the field `fit`. With `"circular"` and a picture, each pixel of `gray` whose centre lies outside the ellipse inscribed in the frame (`width_mm` by `height_mm`) counts as no picture: the placement sets it to 255 before it reads the raster. Without a picture the member has no effect.
-
 ## Functions
 
 ### Check
@@ -121,7 +119,6 @@ LOOMORA_API int loomora_fill_check(const char *picture_type, const char *fill, c
 | `low > high`, either detector | `LOOMORA_ERR_INVALID_ITEM`, `field = "edge.high_threshold"` |
 | `count` 5 to 100000 | accepted; outside: `LOOMORA_ERR_INVALID_ITEM`, `field = "count"` |
 | `min_distance_mm` 0 or below | `LOOMORA_ERR_INVALID_ITEM`, `field = "min_distance_mm"` (check and run) |
-| `fit` not `circular` or `rectangular`, `null` included | `LOOMORA_ERR_INVALID_ITEM`, `field = "fit"` (check, validate and run) |
 | `gray` NULL with `placement` edge, density or mesh | `LOOMORA_ERR_INVALID_ITEM`, `field = "image"` |
 | `computed_name` empty, or used by another layout of the project (check and run) | `LOOMORA_ERR_INVALID_ITEM`, `field = "computed_name"`. Run computes nothing |
 | `check`: `has_picture` 0 with `placement` edge, density or mesh | `LOOMORA_ERR_INVALID_ITEM`, `field = "image"` |
@@ -146,5 +143,4 @@ LOOMORA_API int loomora_fill_check(const char *picture_type, const char *fill, c
 - `core/tests/format/header_c89.c` and `header_cpp98.cpp` include the new header, with its seven functions.
 - `core/tests/placement/test_c_api.cpp`: each row of the behaviour table; the `validate` rows (tag `[validate]`): a valid input gives 0 with no output, the outline, the 4096-cell grid cap on the requested spacing, the bow-tie in each mode, the NULL pointers, and the agreement with `run` on each refusal; buffer sizing (`read` with a short buffer, `report` with `buf = NULL`); the handle is `NULL` after a failure; `free(NULL)`; `check` on an editor with a layout named "Taken" refuses the name "Taken", on the same frame or another, and accepts a new name, with the editor's layouts unchanged; `check` with a NULL editor is refused; `run` with the name "Taken" is refused before any progress callback is called.
 - `core/tests/placement/test_c_api_fill.cpp`: the allowed and refused fills of each picture type, the NULL and unknown names, and the reason written into buffers of sizes 0, 1, 9 and the reason length plus one.
-- `core/tests/placement/test_circular_fit.cpp`: with `circular`, the pixels outside the inscribed ellipse count as no picture; with `rectangular` or no `fit` key, the picture is kept; any other value, `null` included, is refused with the field `fit`.
 - `tools/check_std.py` stays green (no C++14 construct in the new sources).

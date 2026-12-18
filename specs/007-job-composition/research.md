@@ -17,7 +17,9 @@ Each decision lists what was chosen, why, and what was rejected. No open clarifi
 
 ## D3. Fit and centring are stored
 
-- **Decision**: the fit (rectangular or circular) and the centring (on the subject, on the frame, manual) are members of the composition. This amends ADR 0025 rule 7, which kept the fit in the preview only.
+Status: amended on 2026-12-18, the fit and centring members are removed.
+
+- **Decision**: the fit (rectangular or circular) and the centring (on the subject, on the frame, manual) are members of the composition, which no longer applies. This amends ADR 0025 rule 7, which kept the fit in the preview only.
 - **Why**: FR-003 and FR-019 require the composition to reopen with the same values; the fit is part of what is drawn and of the cut.
 - **Rejected**: keeping them in the UI only (lost on reopen).
 
@@ -75,7 +77,7 @@ Each decision lists what was chosen, why, and what was rejected. No open clarifi
 
 ## D9. UI: one stage, not a copy
 
-- **Decision**: the stage and its controls (drag, crop frame and corners, rulers, zoom, rotation, fit tool) of the job mode of `ImageEditorWindow` move to a shared control `JobStage`, used by the Composition tab. `ImageEditorWindow` keeps the import mode. The nails are drawn by the existing `NailPicture` and `PlacementPreview` components. The support default (FR-001) is one line in `SupportsPage.xaml.cs`.
+- **Decision**: the stage and its controls (drag, crop frame and corners, rulers, zoom, rotation) of the job mode of `ImageEditorWindow` move to a shared control `JobStage`, used by the Composition tab. `ImageEditorWindow` keeps the import mode. The nails are drawn by the existing `NailPicture` and `PlacementPreview` components. The support default (FR-001) is one line in `SupportsPage.xaml.cs`.
 - **Why**: FR-013 asks for the same controls as the Compute path editor, and copying them would create two stages that drift apart.
 - **Rejected**: a copy of the job mode in the new page.
 

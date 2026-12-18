@@ -35,76 +35,75 @@ Grouped by functional area; the number is the requirements section.
 
 **B. Source image (§4)**
 5. Import an image (PNG, JPG, WebP).
-6. Crop with a circular or rectangular centring tool.
-7. Adjust brightness, contrast, gamma, blur, grayscale, threshold; invert automatically or manually.
-8. Show the detected image type and the suggested computation mode; accept or change it.
+6. Adjust brightness, contrast, gamma, blur, grayscale, threshold; invert automatically or manually.
+7. Show the detected image type and the suggested computation mode; accept or change it.
 
 **C. Support shape and nails (§3.1–3.4)**
-9. Choose an outer shape (circle, ellipse, rectangle, square, regular polygon, heart, drop, star, clover, crescent, free silhouette) and its parameters.
-10. Add, remove and order interior exclusion zones (negative shapes).
-11. Choose the number of nails, the minimum distance between nails, the nail diameter.
-12. Generate nails automatically (edge detection, ink density, adaptive grid).
-13. Import nails from a table (CSV, TSV, JSON) or a vector file (SVG, DXF).
-14. List and select nails; edit a nail's coordinates and label.
+8. Choose an outer shape (circle, ellipse, rectangle, square, regular polygon, heart, drop, star, clover, crescent, free silhouette) and its parameters.
+9. Add, remove and order interior exclusion zones (negative shapes).
+10. Choose the number of nails, the minimum distance between nails, the nail diameter.
+11. Generate nails automatically (edge detection, ink density, adaptive grid).
+12. Import nails from a table (CSV, TSV, JSON) or a vector file (SVG, DXF).
+13. List and select nails; edit a nail's coordinates and label.
 
 **D. 3D support (§3.6, P2)**
-15. Choose a flat (2D) or 3D support; choose the support type (solid, shell, guide).
-16. Import a mesh (STL, OBJ); create a primitive; extrude a 2D shape; revolve a profile; apply booleans.
-17. Show the mesh check report (watertight, manifold, triangles, volume).
-18. Choose the nail side (exterior, interior).
-19. Show a 3D view of the support with rotation, zoom and section cut.
+14. Choose a flat (2D) or 3D support; choose the support type (solid, shell, guide).
+15. Import a mesh (STL, OBJ); create a primitive; extrude a 2D shape; revolve a profile; apply booleans.
+16. Show the mesh check report (watertight, manifold, triangles, volume).
+17. Choose the nail side (exterior, interior).
+18. Show a 3D view of the support with rotation, zoom and section cut.
 
 **E. Strings and spools (§7, §3.5)**
-20. List spools: name, colour, opacity, diameter, available length.
-21. Add and remove a spool; choose a palette (CMYK, grayscale, custom up to 12 colours).
-22. Choose the weaving strategy (sequential or interleaved) and explain the difference.
-23. Set the support colour (black / white or coloured) and the estimated maximum string length and line count.
+19. List spools: name, colour, opacity, diameter, available length.
+20. Add and remove a spool; choose a palette (CMYK, grayscale, custom up to 12 colours).
+21. Choose the weaving strategy (sequential or interleaved) and explain the difference.
+22. Set the support colour (black / white or coloured) and the estimated maximum string length and line count.
 
 **F. Computation and editor (§5, §6, §2.4, §12)**
-24. Choose the computation mode: vector / solid (with its fill pattern), photographic greedy, least squares, metaheuristic.
-25. Set the number of nails, the number of lines, string transparency, string diameter, contrast.
-26. Choose the resolution (1 px per string, 2 px high quality, 0.5 px low memory) and the engine (automatic, CPU, GPU).
-27. Start, stop and save a computation; show progress and the residual contrast gauge.
-28. Compare the sequential and interleaved simulations (§7.2).
-29. Split-screen editor: source and target images, live preview, parameters; the panels become tabs on a narrow window.
+23. Choose the computation mode: vector / solid (with its fill pattern), photographic greedy, least squares, metaheuristic.
+24. Set the number of nails, the number of lines, string transparency, string diameter, contrast.
+25. Choose the resolution (1 px per string, 2 px high quality, 0.5 px low memory) and the engine (automatic, CPU, GPU).
+26. Start, stop and save a computation; show progress and the residual contrast gauge.
+27. Compare the sequential and interleaved simulations (§7.2).
+28. Split-screen editor: source and target images, live preview, parameters; the panels become tabs on a narrow window.
 
 **G. Results and export (§8.1–8.3)**
-30. List results; per result: open in the workshop, export, print, place with AR, delete (with confirmation).
-31. PDF nail template: scale (percent or target size), enlargement, tiling on A4 / A3 with overlap and registration marks, direct printing to a chosen printer.
-32. Manual instructions: text / CSV list; illustrated data sheet with a 10 % safety margin.
-33. Machine exports: nails CSV / JSON, nails DXF / SVG, drilling G-code, weaving G-code, structured SVG, machine JSON / CSV.
+29. List results; per result: open in the workshop, export, print, place with AR, delete (with confirmation).
+30. PDF nail template: scale (percent or target size), enlargement, tiling on A4 / A3 with overlap and registration marks, direct printing to a chosen printer.
+31. Manual instructions: text / CSV list; illustrated data sheet with a 10 % safety margin.
+32. Machine exports: nails CSV / JSON, nails DXF / SVG, drilling G-code, weaving G-code, structured SVG, machine JSON / CSV.
 
 **H. Augmented reality (§8.4, P2)**
-34. Mode A (film the shape) and mode B (four markers); marker sheet export (side, identifiers, margin, tolerance).
-35. Start a placement session in its own window: current nail, depth, coordinates, distance to the two nearest driven nails, pose error; confirm a nail, undo, jump to a nail, show only the next N nails.
+33. Mode A (film the shape) and mode B (four markers); marker sheet export (side, identifiers, margin, tolerance).
+34. Start a placement session in its own window: current nail, depth, coordinates, distance to the two nearest driven nails, pose error; confirm a nail, undo, jump to a nail, show only the next N nails.
 
 **I. Transfer (§9.2, §9.3)**
-36. Local server: start, QR pairing (URL with token), list connected devices, remote TLS option (disabled, explained).
-37. Bluetooth Low Energy: scan, choose a device, send selected results (light profile), progress.
+35. Local server: start, QR pairing (URL with token), list connected devices, remote TLS option (disabled, explained).
+36. Bluetooth Low Energy: scan, choose a device, send selected results (light profile), progress.
 
 **J. Workshop / player (§10)**
-38. Choose a result, a scrolling mode (manual, automatic, voice) and the pace (3 to 10 s).
-39. Open the player in its own full-screen window: current nail, next nail, winding direction, active spool, progress; next, previous (step back), repeat, mode switch.
-40. "I am lost": unweaving wizard (§10.3), in a dialog, with the nail numbers asked in turn.
+37. Choose a result, a scrolling mode (manual, automatic, voice) and the pace (3 to 10 s).
+38. Open the player in its own full-screen window: current nail, next nail, winding direction, active spool, progress; next, previous (step back), repeat, mode switch.
+39. "I am lost": unweaving wizard (§10.3), in a dialog, with the nail numbers asked in turn.
 
 **K. Settings and accessibility (§11, §12.1, §6.3, §13, §2.3)**
-41. Theme: follow system (default), light, dark; high contrast follows the system setting.
-42. Language (display only in this prototype).
-43. Winding direction convention: relative to travel, dial, technical CW / CCW.
-44. Workshop accessibility: pace beep on or off, visual pulse on each step, voice on or off.
-45. Platform limits list (§2.3): each disabled feature with its reason.
-46. Keyboard shortcuts list.
+40. Theme: follow system (default), light, dark; high contrast follows the system setting.
+41. Language (display only in this prototype).
+42. Winding direction convention: relative to travel, dial, technical CW / CCW.
+43. Workshop accessibility: pace beep on or off, visual pulse on each step, voice on or off.
+44. Platform limits list (§2.3): each disabled feature with its reason.
+45. Keyboard shortcuts list.
 
 ## Groups of related functions and windows
 
-- **Part 1 — Create the project**: source image (B); support shape and exclusion zones (C, items 9–10, the "Support shape" section); 3D support (D, planned).
-- **Part 2 — Nails and strings**: nails (C, items 11–14, the "Nails" section); strings and spools (E); computation and editor (F).
-- **Part 3 — Realisation**: results (30); export and print (31–33); augmented reality placement (34–35, planned); transfer (36–37); workshop (38–40).
-- **Transversal**: project file commands (A, items 1–4, on the Project page, always reachable); settings and accessibility (K, items 41–46, in the footer).
+- **Part 1 — Create the project**: source image (B); support shape and exclusion zones (C, items 8–9, the "Support shape" section); 3D support (D, planned).
+- **Part 2 — Nails and strings**: nails (C, items 10–13, the "Nails" section); strings and spools (E); computation and editor (F).
+- **Part 3 — Realisation**: results (29); export and print (30–32); augmented reality placement (33–34, planned); transfer (35–36); workshop (37–39).
+- **Transversal**: project file commands (A, items 1–4, on the Project page, always reachable); settings and accessibility (K, items 40–45, in the footer).
 - **Main window** (`ShellWindow`): navigation pane showing the three part headers in this order, each followed by its state as text, Project at the top and Settings in the footer. Every section stays reachable at any time, so a reader can return to part 1 to change the support after nails were placed. "Shape and nails" of the first draft is split into "Support shape" (part 1) and "Nails" (part 2), so the prototype has 13 sections.
-- **Player window** (`PlayerWindow`): groups J (39, 40). Opened from the Workshop and Results pages. Its own keyboard: Space or Right arrow = next, Left arrow = previous, Escape = close.
-- **AR session window** (`ArSessionWindow`): group H (35). Opened from the AR page and the Results page.
-- **Dialogs** (in the main window): confirmation of delete result (30), remove spool (21), remove exclusion zone (10), and unweaving (40). The printer (31) and the mesh check (17) are in-page controls (a printer list and a report text), not dialogs.
+- **Player window** (`PlayerWindow`): groups J (38, 39). Opened from the Workshop and Results pages. Its own keyboard: Space or Right arrow = next, Left arrow = previous, Escape = close.
+- **AR session window** (`ArSessionWindow`): group H (34). Opened from the AR page and the Results page.
+- **Dialogs** (in the main window): confirmation of delete result (29), remove spool (20), remove exclusion zone (9), and unweaving (39). The printer (30) and the mesh check (16) are in-page controls (a printer list and a report text), not dialogs.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -182,7 +181,7 @@ A reader sees which features are P2, which are disabled on the platform, and why
 ### Functional Requirements
 
 - **FR-001**: The application MUST show the 13 sections (Project; Source image, Support shape, 3D support; Nails, Strings and spools, Computation; Results, Export and print, AR, Transfer, Workshop; Settings) in a navigation pane, grouped under the three parts of the "Groups" section in workflow order. Project is at the top of the pane and Settings in its footer.
-- **FR-002**: Every action in the action inventory (items 1 to 46) MUST be visible on its screen, with a name, and MUST be operable with the keyboard.
+- **FR-002**: Every action in the action inventory (items 1 to 45) MUST be visible on its screen, with a name, and MUST be operable with the keyboard.
 - **FR-003**: No action MUST read or write a file, compute, call the backend, use the camera, the network or Bluetooth. Pressing an action MUST show a notice that it is not connected in this prototype.
 - **FR-004**: Destructive actions (delete a result, remove a spool, remove an exclusion zone, unweave) MUST show a confirmation dialog before the notice.
 - **FR-005**: The workshop player MUST open in its own window; Escape and a "Close" button MUST close it and return to the main window.
@@ -210,7 +209,7 @@ A reader sees which features are P2, which are disabled on the platform, and why
 
 ### Measurable Outcomes
 
-- **SC-001**: 100 % of the 46 actions of the inventory are visible and reachable from the navigation within 2 steps from the main window (a section, then the control); the actions of the player window (39, 40) take 3 steps (section, Open in workshop, control).
+- **SC-001**: 100 % of the 45 actions of the inventory are visible and reachable from the navigation within 2 steps from the main window (a section, then the control); the actions of the player window (38, 39) take 3 steps (section, Open in workshop, control).
 - **SC-002**: 0 files are created, changed or deleted by the prototype during a full walk-through of every section.
 - **SC-003**: A reader can open the player window and return to the main window with the keyboard alone in under 15 seconds.
 - **SC-004**: Every control on every page has an accessible name, checked by a screen reader pass (Narrator) on each page.
