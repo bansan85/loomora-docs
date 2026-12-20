@@ -8,7 +8,7 @@ Accepted with the owner's validation of spec 005.
 
 ## Context
 
-Spec 005 (nail generation) has placements that use randomness: density, edge and mesh. FR-013 requires that the same picture, the same settings and the same seed give the same nails, to the millimetre.
+Spec 005 (nail generation) has placements that use randomness: density, edge and mesh. FR-013 requires that the same image, the same settings and the same seed give the same nails, to the millimetre.
 
 The backend is built for every target of the project: Windows 2000 with MinGW-w64 i686 (ADR 0012), Windows x64, Linux with GCC and Clang (WSL), Android with the NDK r15c (ADR 0016), WebAssembly with Emscripten (ADR 0017) and Apple (ADR 0020, ADR 0027). Each compiler and each C library may round a transcendental function (`sin`, `cos`, `atan2`, `exp`, `log`) differently, and the `<random>` distributions are implementation-defined. A difference of one unit in the last place can move a candidate across a distance check, and then the nails differ. A golden file per platform would hide that difference instead of removing it (research R4).
 

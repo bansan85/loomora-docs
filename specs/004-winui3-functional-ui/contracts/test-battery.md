@@ -25,7 +25,7 @@ Both use the **field matrix** (data-model.md): the same values, filled through t
 | `field_matrix.use_mode_readonly` | open for use, read everything, workshop calls, exports: file bytes and modification time unchanged |
 | `field_matrix.ids_never_reused` | remove then add: new ids are fresh, including across save and reload |
 | `field_matrix.unknown_kept` | unknown fields and `x-` entries survive edit and full export, and are absent from light |
-| `field_matrix.exif_stripped` | pictures with EXIF / GPS: absent from the file |
+| `field_matrix.exif_stripped` | images with EXIF / GPS: absent from the file |
 | `field_matrix.atomic_save` | failure at each stage (write, flush, replace, cancel): previous file complete, no temporary file left |
 | `field_matrix.thresholds` | at and above each warning threshold: opens with a warning, never blocked; decompression bomb refused |
 | `field_matrix.lossy_double` | for each field, a writer or reader that drops, truncates, reorders or rewrites that field makes the matrix fail and name `kind.field` (FR-043) |

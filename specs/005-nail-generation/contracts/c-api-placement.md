@@ -31,8 +31,8 @@ typedef struct {
     const loomora_point *exclusions;  /* all exclusion polygons, one after the other */
     const size_t *exclusion_counts;   /* vertex count of each exclusion polygon */
     size_t exclusion_total;           /* number of exclusion polygons (may be 0) */
-    const uint8_t *gray;          /* adjusted picture, 8-bit luminance, row 0 at the top; NULL when the
-                                     placement uses no picture (outline) */
+    const uint8_t *gray;          /* adjusted image, 8-bit luminance, row 0 at the top; NULL when the
+                                     placement uses no image (outline) */
     uint32_t gray_width;          /* at most 4096; 0 when gray is NULL */
     uint32_t gray_height;
 } loomora_placement_input;
@@ -44,12 +44,12 @@ typedef struct {
 
 ```c
 LOOMORA_API int32_t loomora_placement_check(const loomora_editor *e, const char *params_json,
-                                            int32_t has_picture,
+                                            int32_t has_image,
                                             char *field, size_t field_cap,
                                             char *message, size_t message_cap);
 ```
 
-- Applies, without any computation, the rules of data-model.md sections 1 and 2 to `params_json` (`min_distance_mm` and `nail_diameter_mm` included), the picture rule with `has_picture` (1 when a picture is selected, 0 otherwise), and the name rule of FR-002, project-wide (spec 012, FR-028), through the editor `e`: `computed_name` is not empty and no other layout of the project has that name, whatever its frame (the chosen layout, `layout` of `params_json`, does not count). The layouts are read with `loomora_editor_items_json(e, LOOMORA_KIND_LAYOUT, …)`, which returns the JSON of every layout, with its `id` and `name` members (spec 002, `layout.schema.json`); the first call gives the length. An empty name is refused without that read.
+- Applies, without any computation, the rules of data-model.md sections 1 and 2 to `params_json` (`min_distance_mm` and `nail_diameter_mm` included), the image rule with `has_image` (1 when an image is selected, 0 otherwise), and the name rule of FR-002, project-wide (spec 012, FR-028), through the editor `e`: `computed_name` is not empty and no other layout of the project has that name, whatever its frame (the chosen layout, `layout` of `params_json`, does not count). The layouts are read with `loomora_editor_items_json(e, LOOMORA_KIND_LAYOUT, …)`, which returns the JSON of every layout, with its `id` and `name` members (spec 002, `layout.schema.json`); the first call gives the length. An empty name is refused without that read.
 - `e` must not be NULL (`LOOMORA_ERR_INVALID`).
 - Returns 0 when every rule passes. Otherwise returns `LOOMORA_ERR_INVALID_ITEM`, writes the JSON name of the first refused member into `field` (`"computed_name"`, `"image"`, `"min_distance_mm"`, or the name of the member that fails) and an English message into `message`. Both are NUL-terminated and truncated to their cap; either may be `NULL` when its cap is 0.
 - The page calls it when the page opens and on each change of a control. It shows `message` beside the button on a refusal. It writes nothing to the project.
@@ -63,7 +63,7 @@ LOOMORA_API int32_t loomora_placement_validate(const loomora_editor *e, const lo
                                                char *message, size_t message_cap);
 ```
 
-- Checks the whole input of `loomora_placement_run` before its computation, and changes neither `e` nor `in`: the rules of Check (the parameters, the picture rule with the picture of `in`, the name rule through `e`), then the outline, exclusion and raster rules of Run, then for a mesh placement the cap of the adaptive grid on the requested spacing or, in the Delaunay mode, the checks of the refinement on the input the run builds. No placement runs and Triangle is not called.
+- Checks the whole input of `loomora_placement_run` before its computation, and changes neither `e` nor `in`: the rules of Check (the parameters, the image rule with the image of `in`, the name rule through `e`), then the outline, exclusion and raster rules of Run, then for a mesh placement the cap of the adaptive grid on the requested spacing or, in the Delaunay mode, the checks of the refinement on the input the run builds. No placement runs and Triangle is not called.
 - Returns 0 when every rule passes, and then writes nothing to `field` or `message`. Otherwise returns `LOOMORA_ERR_INVALID_ITEM` with the JSON name of the first refused member in `field` and `"<field>: <why>"` in `message`, both NUL-terminated and truncated to their cap (either may be `NULL` when its cap is 0).
 - It refuses if and only if `loomora_placement_run` refuses before its computation, with the same field and message.
 - `e`, `in`, `in->params_json` or `in->outline` `NULL`, or the NULL exclusion arrays that Run refuses the same way: `LOOMORA_ERR_INVALID`.
@@ -81,7 +81,7 @@ LOOMORA_API int32_t loomora_placement_run(const loomora_editor *e,
 - Before any computation, validates `in`, `params_json` and the name through `e`, with the same rules as Check, plus the outline and the raster rules. `e` must not be NULL. Then computes the nails. Blocking; the UI calls it off its UI thread.
 - Returns 0 and a handle in `*out`. On failure `*out` is `NULL`.
 - Invalid parameters: returns `LOOMORA_ERR_INVALID_ITEM` and writes the JSON name of the first invalid member into `field` (for example `"density.percent"`, or `"computed_name"` for a name refused by the editor), NUL-terminated, truncated to `field_cap - 1`. `field` may be `NULL` when `field_cap` is 0.
-- Missing picture for an image-based placement: `LOOMORA_ERR_INVALID_ITEM` with `field = "image"`.
+- Missing image for an image-based placement: `LOOMORA_ERR_INVALID_ITEM` with `field = "image"`.
 - `progress` is called as described in research R10 (`done` = nails accepted, `total` = requested count). A non-zero return stops the run with `LOOMORA_ERR_CANCELLED`; no handle is returned.
 - Out of memory: `LOOMORA_ERR_INTERNAL`.
 - Not in the header: any clock, any random source. The seed comes from `params_json`.
@@ -103,12 +103,12 @@ LOOMORA_API void loomora_placement_free(loomora_placement *p);
 ### Fill check
 
 ```c
-LOOMORA_API int loomora_fill_check(const char *picture_type, const char *fill, char *reason, size_t reason_size);
+LOOMORA_API int loomora_fill_check(const char *image_type, const char *fill, char *reason, size_t reason_size);
 ```
 
-- Tells whether a fill is allowed on a picture type, by the fill table of spec 011 (`contracts/nails-format.md`, section 2). The names are case-sensitive: `picture_type` is `photograph`, `solid_shapes` or `none`, and `fill` is `outline`, `grid`, `edge`, `density`, `motif` or `mesh`.
-- Returns 1 when the fill is allowed and 0 when it is refused. A refusal writes its reason to `reason`, NUL-terminated and truncated to `reason_size`: `a fill needs a picture` for the picture `none`, `the picture is not solid shapes` for the others. With `reason_size` 0, nothing is written. An allowed fill writes nothing.
-- Returns -1 for a NULL `picture_type`, `fill` or `reason`, or for an unknown name, and writes nothing.
+- Tells whether a fill is allowed on an image type, by the fill table of spec 011 (`contracts/nails-format.md`, section 2). The names are case-sensitive: `image_type` is `photograph`, `solid_shapes` or `none`, and `fill` is `outline`, `grid`, `edge`, `density`, `motif` or `mesh`.
+- Returns 1 when the fill is allowed and 0 when it is refused. A refusal writes its reason to `reason`, NUL-terminated and truncated to `reason_size`: `a fill needs an image` for the image `none`, `the image is not solid shapes` for the others. With `reason_size` 0, nothing is written. An allowed fill writes nothing.
+- Returns -1 for a NULL `image_type`, `fill` or `reason`, or for an unknown name, and writes nothing.
 - Allocates nothing and reads no state. It needs no editor, and no exception leaves it.
 
 ## Behaviour contract
@@ -121,7 +121,7 @@ LOOMORA_API int loomora_fill_check(const char *picture_type, const char *fill, c
 | `min_distance_mm` 0 or below | `LOOMORA_ERR_INVALID_ITEM`, `field = "min_distance_mm"` (check and run) |
 | `gray` NULL with `placement` edge, density or mesh | `LOOMORA_ERR_INVALID_ITEM`, `field = "image"` |
 | `computed_name` empty, or used by another layout of the project (check and run) | `LOOMORA_ERR_INVALID_ITEM`, `field = "computed_name"`. Run computes nothing |
-| `check`: `has_picture` 0 with `placement` edge, density or mesh | `LOOMORA_ERR_INVALID_ITEM`, `field = "image"` |
+| `check`: `has_image` 0 with `placement` edge, density or mesh | `LOOMORA_ERR_INVALID_ITEM`, `field = "image"` |
 | `check`: every rule passes | 0; no output, no computation, the editor unchanged |
 | `validate`: a refusal that `run` gives before its computation (outline, exclusions, raster, the grid cap, the Delaunay checks) | `LOOMORA_ERR_INVALID_ITEM` with the field and message of the run; 0 with no output when every rule passes |
 | Cancel at any point | `LOOMORA_ERR_CANCELLED`, no handle, no partial output |
@@ -142,5 +142,5 @@ LOOMORA_API int loomora_fill_check(const char *picture_type, const char *fill, c
 
 - `core/tests/format/header_c89.c` and `header_cpp98.cpp` include the new header, with its seven functions.
 - `core/tests/placement/test_c_api.cpp`: each row of the behaviour table; the `validate` rows (tag `[validate]`): a valid input gives 0 with no output, the outline, the 4096-cell grid cap on the requested spacing, the bow-tie in each mode, the NULL pointers, and the agreement with `run` on each refusal; buffer sizing (`read` with a short buffer, `report` with `buf = NULL`); the handle is `NULL` after a failure; `free(NULL)`; `check` on an editor with a layout named "Taken" refuses the name "Taken", on the same frame or another, and accepts a new name, with the editor's layouts unchanged; `check` with a NULL editor is refused; `run` with the name "Taken" is refused before any progress callback is called.
-- `core/tests/placement/test_c_api_fill.cpp`: the allowed and refused fills of each picture type, the NULL and unknown names, and the reason written into buffers of sizes 0, 1, 9 and the reason length plus one.
+- `core/tests/placement/test_c_api_fill.cpp`: the allowed and refused fills of each image type, the NULL and unknown names, and the reason written into buffers of sizes 0, 1, 9 and the reason length plus one.
 - `tools/check_std.py` stays green (no C++14 construct in the new sources).

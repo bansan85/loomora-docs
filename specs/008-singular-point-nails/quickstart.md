@@ -16,11 +16,11 @@ Run these when the owner orders the tests. Nothing here is run during planning.
   - Solid shapes, black cloud: smooth closed outline made of several bumps, no sharp corner, built in code: nails on the bumps, 40 requested (US1.4).
   - Solid shapes, black cat: silhouette with sharp ear tips and a rounded body, built in code: one nail on each ear tip, the rest on the outline (US1.5).
   - Solid shapes, fill: 40 nails requested on the black cloud: the nails beyond the singular points are spread along the whole outline, equal arc spacing, minimum distance kept (FR-007a, research R9).
-  - Solid shapes, uniform picture: no shape outline, 0 nails, reason `no_singular` (Edge Cases).
-  - Photograph, fill: grey picture with a bright cloud, black-and-white threshold 128, 40 nails requested: the nails beyond the edge corners are spread along the cloud outline inside the layout, equal arc spacing, minimum distance kept (FR-007a, FR-002b, research R10). The default threshold is the Otsu value computed by the core (R10).
+  - Solid shapes, uniform image: no shape outline, 0 nails, reason `no_singular` (Edge Cases).
+  - Photograph, fill: grey image with a bright cloud, black-and-white threshold 128, 40 nails requested: the nails beyond the edge corners are spread along the cloud outline inside the layout, equal arc spacing, minimum distance kept (FR-007a, FR-002b, research R10). The default threshold is the Otsu value computed by the core (R10).
   - Photograph, bright rectangle on dark background: nails on its 4 corners, none on the flat background (US2.1).
   - Photograph, disc: no corner, 40 nails requested: the nails are spread along the disc outline inside the layout (FR-007a).
-  - Uniform picture: 0 nails, reason `no_singular` (SC-004).
+  - Uniform image: 0 nails, reason `no_singular` (SC-004).
   - Photograph, uniform: 0 nails, reason `no_singular`.
   - Exclusion zone containing singular points: none inside it (US3.1).
   - Singular points outside the layout: not used, not moved, reason `outside_nailing_area` (US3.2).
@@ -44,8 +44,8 @@ Expected: build, format, vectors, ui-project, ui-logic and field-matrix pass; th
 
 ## 4. Measurement (no gate)
 
-Time one Solid shapes run and one Photograph run on a reference picture at the placement's raster size. Record the times in the verdict notes; no evidence file.
+Time one Solid shapes run and one Photograph run on a reference image at the placement's raster size. Record the times in the verdict notes; no evidence file.
 
 ## 5. UI
 
-The WinUI 3 Compute nails page has no check box; the label of the mesh reads "Nails on a regular grid across the shape". The threshold number box (0 to 255, Photograph pictures only) and the label "Along the contour of the shape" are checked too. Checked by hand on the page, with the result written in the verdict notes.
+The WinUI 3 Compute nails page has no check box; the label of the mesh reads "Nails on a regular grid across the shape". The threshold number box (0 to 255, Photograph images only) and the label "Along the contour of the shape" are checked too. Checked by hand on the page, with the result written in the verdict notes.

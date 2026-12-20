@@ -13,11 +13,11 @@ Changes to the `compute_nails` member of a job in the `.loomora` project file. T
 - A file that holds `targets` still opens. The member is accepted, its value is ignored, and it is not written at the next save.
 - No refusal is raised for `targets`, whatever its value (the rule "interior only for density and mesh" is removed with the member).
 - A file without `targets` opens; no default is added to the job.
-- `edge.black_white_threshold` is required when written: the singular-point placement always writes it. When it is absent (an older file), the file opens and the reader uses the Otsu default of the picture. A value outside 0 to 255 is refused. It is used only for Photographs and ignored for Solid shapes.
+- `edge.black_white_threshold` is required when written: the singular-point placement always writes it. When it is absent (an older file), the file opens and the reader uses the Otsu default of the image. A value outside 0 to 255 is refused. It is used only for Photographs and ignored for Solid shapes.
 
 ## Placement report
 
-- New reason `no_singular` ("no singular point found"), returned when the picture has no shape outline (a uniform picture), for the edge placement.
+- New reason `no_singular` ("no singular point found"), returned when the image has no shape outline (a uniform image), for the edge placement.
 - The other reasons are unchanged.
 
 ## Placement names

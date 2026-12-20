@@ -19,7 +19,7 @@ The work splits in two, as in spec 004 (constitution, principle II: no logic in 
 1. **Backend (C++11, additive C API)**: a `path` module holding the canvas, the admissibility graph, the exact lazy greedy selection and the job state machine, behind `loomora_path.h`. It reads the frame, layout and spool from the project, and returns the steps, the progress, a preview raster and the settings object. Results are stored through the existing `loomora_editor_add_result`. The polygon operations come from the Clipper2 port.
 2. **UI (C#, WinUI 3)**: a `PathComputationSession` that runs the job on a worker thread, decodes the target and encodes the preview PNG through the system services, and binds the Compute path page. No scoring, no residual, no rasterising and no length rounding in C#.
 
-The backend part does not depend on spec 004. The UI part depends on spec 004's `ProjectSession`, which is merged: spec 004 is archived in `docs/implementation/specs/004-winui3-functional-ui/`, and its `ProjectSession`, `Native.cs`, `Services/Clock.cs`, `Services/Pictures.cs` and the disabled Compute path page exist in the repository. The port does not depend on either: it can be built and accepted first.
+The backend part does not depend on spec 004. The UI part depends on spec 004's `ProjectSession`, which is merged: spec 004 is archived in `docs/implementation/specs/004-winui3-functional-ui/`, and its `ProjectSession`, `Native.cs`, `Services/Clock.cs`, `Services/Images.cs` and the disabled Compute path page exist in the repository. The port does not depend on either: it can be built and accepted first.
 
 Decisions and their rationale: [research.md](research.md). Entities and rules: [data-model.md](data-model.md). Interfaces: [contracts/c-api-path.md](contracts/c-api-path.md), [contracts/ui-compute-path.md](contracts/ui-compute-path.md), [contracts/clipper2-port-acceptance.md](contracts/clipper2-port-acceptance.md). Validation steps: [quickstart.md](quickstart.md).
 
@@ -31,7 +31,7 @@ Decisions and their rationale: [research.md](research.md). Entities and rules: [
 - Clipper2 from the owner's fork `bansan85/Clipper2`, at a pinned commit that contains the C++11 port (FR-022, FR-023). Upstream is the official Clipper2 (C++17). Its licence is to be verified in the fork before pinning (expected to be Boost 1.0 like Clipper 6.x; not checked yet).
 - nanoflann (BSD 2-Clause, header-only, C++03), pinned (ADR 0031, research D16).
 - The existing RapidJSON wrapper for JSON (ADR 0022).
-- UI: unchanged from spec 004 (WinUI 3 2.6.5, .NET base library). Picture decode and encode: the Windows imaging service (system service, spec 004).
+- UI: unchanged from spec 004 (WinUI 3 2.6.5, .NET base library). Image decode and encode: the Windows imaging service (system service, spec 004).
 
 **Storage**: the `.loomora` file (spec 002) for the result: `sequence.bin`, `settings.json` (full profile), thumbnail, item JSON. Nothing about a running computation is written to disk (requirements §10). The compute parameters (the request) are read from and written to the official entry `compute.json` (ADR 0029; contract `project-format.md` §4.7; `compute.schema.json`), through the `jobs` module and `loomora_editor_set_compute`, which exist in `core/`.
 
@@ -149,7 +149,7 @@ tools/
 ui/modern/windows-winui3/
 ├── Native.cs                            # edit: declarations of the path functions only
 ├── Session/PathComputationSession.cs    # new: job handle, worker loop, progress marshalling, save
-├── Services/                            # picture decode (spec 004) and Memory.cs (T074); the thumbnail PNG is encoded by the backend
+├── Services/                            # image decode (spec 004) and Memory.cs (T074); the thumbnail PNG is encoded by the backend
 └── Prototype/Pages/ComputePage.xaml(.cs) # edit: Start, Stop, Save computation bound; progress; disabled items keep their reasons
 
 tests/ui/scenarios/compute-path.json     # new

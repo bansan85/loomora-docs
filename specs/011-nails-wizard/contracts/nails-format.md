@@ -6,7 +6,7 @@
 
 ## 1. Where each fill stores its nails
 
-| Fill (`placement`) | Reads the picture | Nails stored in | `compute_nails` member `composition` | `compute_nails` member `nails` |
+| Fill (`placement`) | Reads the image | Nails stored in | `compute_nails` member `composition` | `compute_nails` member `nails` |
 |---|---|---|---|---|
 | `outline` | no | the nailing area (`layouts`) | optional | not allowed |
 | `grid` (mesh without contours) | no | the nailing area | optional | not allowed |
@@ -18,15 +18,15 @@
 
 `mesh` with `contours` false is nailing area only (ADR 0033 point 6 keeps its meaning).
 
-## 2. Picture type against fill
+## 2. Image type against fill
 
-| Picture (`adjustments.type`) | Allowed fills |
+| Image (`adjustments.type`) | Allowed fills |
 |---|---|
 | `photograph` | `outline`, `grid`, `edge`, `density` |
 | `solid_shapes` | `outline`, `grid`, `edge`, `density`, `mesh` with contours, `motif` |
-| no picture | `outline`, `grid` |
+| no image | `outline`, `grid` |
 
-A composition that asks for a fill outside its row is refused with the code `jobs.fill_not_allowed` and the reason "the picture is not solid shapes" or "a fill needs a picture", as the case requires. The refusal is produced by the core, read by the page (FR-007, FR-019).
+A composition that asks for a fill outside its row is refused with the code `jobs.fill_not_allowed` and the reason "the image is not solid shapes" or "a fill needs an image", as the case requires. The refusal is produced by the core, read by the page (FR-007, FR-019).
 
 ## 3. Members changed
 
@@ -42,14 +42,14 @@ Both schemas are in `docs/implementation/specs/002-loomora-file-format/contracts
 
 | Code | When |
 |---|---|
-| `jobs.composition_required` | A picture-dependent placement has no `composition`. |
-| `jobs.nails_not_allowed` | A `nails` member is present on a picture-dependent placement. |
-| `jobs.fill_not_allowed` | The fill is not allowed for the picture type of its composition (section 2). |
+| `jobs.composition_required` | An image-dependent placement has no `composition`. |
+| `jobs.nails_not_allowed` | A `nails` member is present on an image-dependent placement. |
+| `jobs.fill_not_allowed` | The fill is not allowed for the image type of its composition (section 2). |
 | `jobs.nailing_area_in_use` | A nailing area is deleted while a composition uses it (FR-016). |
 
 The codes follow the existing `jobs.*` naming of `jobs.composition_incomplete` (ADR 0035 point 3). The codes are reported in the validation report, not in a new error enum.
 
 ## 5. What a reader must not assume
 
-- A layout's `nails` for a picture-dependent placement are not the nails of the composition. They can be stale from an old file (ADR 0044, point 6). A reader ignores them for those fills.
-- The nails of a picture-dependent composition are the output of the placement run with the composition's picture, the nailing area offset, settings and seed (ADR 0034).
+- A layout's `nails` for an image-dependent placement are not the nails of the composition. They can be stale from an old file (ADR 0044, point 6). A reader ignores them for those fills.
+- The nails of an image-dependent composition are the output of the placement run with the composition's image, the nailing area offset, settings and seed (ADR 0034).

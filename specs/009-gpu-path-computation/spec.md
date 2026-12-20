@@ -20,12 +20,12 @@ Spec 006 delivered the path computation on the CPU only: the "Engine" choice of 
 | String budget | Checks which candidates fit in the string left. |
 | Gain evaluation | Evaluates the error reduction of every candidate in parallel. |
 | Selection | Picks the best candidate and records the step. |
-| Residual update | Subtracts the string layer of the chosen line from the residual picture. |
+| Residual update | Subtracts the string layer of the chosen line from the residual image. |
 | Error and stop conditions | Updates the residual error, checks the stop conditions of spec 006 and ends the loop. |
 
 **What stays on the CPU** (all preparation, plus control):
 
-- Everything done before the first line: the admissibility table, the image adjustments, the target picture, the mask, the spool and the parameters. The CPU sends the results to the GPU once.
+- Everything done before the first line: the admissibility table, the image adjustments, the target image, the mask, the spool and the parameters. The CPU sends the results to the GPU once.
 - The control of the run: starting, Stop, progress display, Save computation.
 - The drawing of the preview and of the thumbnail from the recorded steps, as in spec 006.
 
@@ -121,7 +121,7 @@ The page and the saved result say which engine computed the path. A comparison b
 ### Edge Cases
 
 - Two or more graphics processors (laptop with integrated and discrete GPU): the application uses the high-performance one and shows its name. Choosing another one is not part of this feature.
-- Very small computations (few nails, small picture): the GPU can be slower than the CPU because of start-up cost. "Auto" may choose the CPU below a size where the GPU does not pay off, and says so. "GPU" forced always uses the GPU.
+- Very small computations (few nails, small image): the GPU can be slower than the CPU because of start-up cost. "Auto" may choose the CPU below a size where the GPU does not pay off, and says so. "GPU" forced always uses the GPU.
 - Ties between candidate segments with the same gain: resolved by a fixed rule (larger gain, then smaller nail index, then clockwise first), the rule of the CPU engine.
 - Video memory too small even for the lowest resolution level: GPU refused with the memory reason, "Auto" falls back to the CPU.
 - Computation already running on the GPU, second computation requested: refused, as spec 006 FR-019.

@@ -91,7 +91,7 @@ Each refusal is a response with a `status` of `refused`, a `code` and a `reason`
 | Code | When |
 |---|---|
 | `gpu_engine` | Engine GPU for a vector request. |
-| `not_solid_shapes` | The picture is a photograph. |
+| `not_solid_shapes` | The image is a photograph. |
 | `no_solid_shape` | The layout has no outline inside it. |
 | `no_nail_in_shape` | No nail of the layout lies in the shape. |
 | `pattern_not_vector` | `fill_pattern` is `none`. |

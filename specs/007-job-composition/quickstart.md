@@ -49,7 +49,7 @@ Run in order. Each step states the expected outcome. Backend tests are written a
 | M6 | Drag the layout so a nail leaves the support | Move refused, message names the nail, layout keeps its last valid position. |
 | M7 | Keyboard only: Tab to the stage, arrows, Shift + arrows | Moves of 0.1 mm and 1 mm; focus ring visible. |
 | M8 | Choose an image; drag, zoom, rotate 90°, mirror, crop by drag | Each change shows on the stage and in the fields; the imported image file is byte-identical. |
-| M9 | Adjust brightness and grayscale | The stage shows the adjustments; the Images page picture type is unchanged. |
+| M9 | Adjust brightness and grayscale | The stage shows the adjustments; the Images page image type is unchanged. |
 | M10 | Save as "Test"; close and reopen the project | Every value restored; a second "Test" is refused with the message. |
 | M11 | Compute nails with the composition | Generated nails all lie inside the support at the offset; the image, support and layout selectors are gone. |
 | M12 | Compute path with the composition | Summary line shows the composition; no Edit image button; the job uses the composition values. |

@@ -4,7 +4,7 @@ Written for: the project owner, to decide what is merged, validated and left ope
 
 ## Scope and branches
 
-Six iterations were run on `feat/vector-path-cpu`, each merged into `master` with `--no-ff`. Iteration 6 merged its test branch (`feat/vp-it6-test`), which contains the test fixes and the whole-picture placement (`feat/vp-it6b-shapes`) and the triangulation check (`feat/vp-it6b-triangle`). All sub-agent branches and worktrees were deleted, except one worktree folder (`C:\t\loomora-vp-it6-test`) that is locked by a running process and must be removed by hand.
+Six iterations were run on `feat/vector-path-cpu`, each merged into `master` with `--no-ff`. Iteration 6 merged its test branch (`feat/vp-it6-test`), which contains the test fixes and the whole-image placement (`feat/vp-it6b-shapes`) and the triangulation check (`feat/vp-it6b-triangle`). All sub-agent branches and worktrees were deleted, except one worktree folder (`C:\t\loomora-vp-it6-test`) that is locked by a running process and must be removed by hand.
 
 ## Tests written
 
@@ -33,7 +33,7 @@ Each change below was made because the expectation was stale against the spec or
 
 - `test_pattern_complete_reports_6`: `added_strings` expected 0, now 13 (14 parts give 13 joining strings, O-6, R-05). The quickstart Q-7 text was aligned.
 - `test_request.cpp` (old "mode vector is refused"): replaced by "mode vector is accepted, engine gpu is refused" (Q14).
-- `refusal_of` helper: now goes through `loomora_path_job_create`, because picture checks run there (Q19). The assertions are unchanged.
+- `refusal_of` helper: now goes through `loomora_path_job_create`, because image checks run there (Q19). The assertions are unchanged.
 - `test_vector_matches_reference_vectors`, triangulation cases (Q20): interior nails and interior strings are no longer compared to the fixture (the fixture uses a jittered grid, the product uses Poisson points and Triangle, R-06). Instead the test checks the outline nails and sides exactly, and the strings by invariants (admissibility, empty-circle Delaunay test, angle at least 20 degrees on the triangles found). This is a weakening of the reference comparison for triangulation, accepted by the owner. The empty-circle test has a retry that ignores nails the segment cannot see; it has not been measured how often it is used.
 - Golden digests (`format_selftest.cpp`, 5 reference projects): recomputed, because `result.json` now always writes the four vector members (Q22, accepted).
 - `test_motif.cpp`: construction only (`SolidShape` now holds all outer rings), no assertion changed.
@@ -42,7 +42,7 @@ Each change below was made because the expectation was stale against the spec or
 ## Decisions and deviations from the spec
 
 - O-3, O-5 and O-6 decided as option A (owner, 2026-12-06): joining strings are new strings and count in `added_strings`; the contour layout adds nails.
-- Q21 (owner delegated the choice): a picture with several solid shapes is placed as one picture (one bounding box, one lattice, one hatching family), not shape by shape. This follows the singular "outer outline" of R-03 and R-07 and the reference vectors. `SolidShape` holds all outer rings. No change to the C ABI (`LOOMORA_ABI_VERSION` stays 1).
+- Q21 (owner delegated the choice): an image with several solid shapes is placed as one image (one bounding box, one lattice, one hatching family), not shape by shape. This follows the singular "outer outline" of R-03 and R-07 and the reference vectors. `SolidShape` holds all outer rings. No change to the C ABI (`LOOMORA_ABI_VERSION` stays 1).
 - T032: the lattice placement returns the kept edges and their end nails, not every lattice node.
 - Stop reason 6 `pattern_complete` added; 4 `no_improvement` is never returned by a vector run.
 - The step kind is stored in the sequence file behind header bit 0x04; bit 0x02 stays rejected.
@@ -53,7 +53,7 @@ Each change below was made because the expectation was stale against the spec or
 
 1. `loomora_placement_check` and `loomora_placement_validate` do not handle motif requests: `parse_params` refuses them (missing frame). The page reads a run error with `PlacementBackend.Validate` on the generic request, so when a motif run returns an error code, the reason shown may be the wrong one. Not tested. To fix: teach `validate` the motif method, or have the page use the run's own message.
 2. The request does not yet carry the vector `mode`, `fill_pattern` and motif fields; job.cpp re-reads them from the request text. Refusal shape: vector refusals are JSON text, photographic refusals are `field: rule`. Not unified (T054 partly).
-3. `no_string_fits` and `nail_cap_exceeded` checks for contour layouts depend on the picture shapes (done in Job::create); the Compute nails display has no automatic test.
+3. `no_string_fits` and `nail_cap_exceeded` checks for contour layouts depend on the image shapes (done in Job::create); the Compute nails display has no automatic test.
 4. The result `algorithm` stays `greedy-line-search` for vector results (no token is defined in the spec).
 5. JSON schemas: not checked whether the closed schemas list the new members.
 6. Commit history: one 51-character subject (`e27fa052`), and default merge subjects of iteration 1 that are not Conventional Commits. Fixing them needs a history rewrite (T089, not done).

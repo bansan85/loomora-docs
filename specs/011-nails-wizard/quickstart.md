@@ -13,14 +13,14 @@
 
 1. Build the core and the tests.
 2. Run `ctest` on the test groups `format`, `jobs`, `placement` and `path`. Expected: the new tests of `plan.md` pass, and the existing path tests pass unchanged.
-3. Run `python tools/check_loomora.py` on the sample projects of `tests/`. Expected: files that follow `contracts/nails-format.md` pass. A `compute_nails` with a picture-dependent placement and no `composition` is reported with `jobs.composition_required`.
+3. Run `python tools/check_loomora.py` on the sample projects of `tests/`. Expected: files that follow `contracts/nails-format.md` pass. A `compute_nails` with an image-dependent placement and no `composition` is reported with `jobs.composition_required`.
 4. Run `python tools/verify.py --changed`. This runs the checks that match the changed files.
 
 ## 2. Determinism (ADR 0034)
 
 1. Take a project with a photograph and a density fill.
 2. Run the placement twice with the same settings and seed. Expected: identical nails.
-3. Change the brightness of the picture by 1. Expected: the nails change. The stored nailing area nails do not change.
+3. Change the brightness of the image by 1. Expected: the nails change. The stored nailing area nails do not change.
 
 ## 3. Sharing of nailing-area-only nails (spec US1)
 

@@ -1,4 +1,4 @@
-# Tasks: Nails at the singular points of the picture
+# Tasks: Nails at the singular points of the image
 
 **Input**: plan.md, spec.md, research.md, data-model.md, contracts/compute-json.md, quickstart.md
 
@@ -60,11 +60,11 @@ One sub-agent on purpose: its tasks edit the same files (`placement.cpp` in seve
 - [X] T004 Write the test of the nailing areas per placement (outline: outer and exclusions; edge, density, mesh: all three) in core/tests/placement/test_params.cpp
 - [X] T005 Write the tests of the selection (strongest first, ties by y then x, squared minimum distance, stop at the count) in core/tests/placement/test_singular.cpp
 - [X] T006 Write the tests of the layout filter and the nail kinds (boundary within half a pixel of the outer contour, exclusion_boundary, interior; points inside an exclusion dropped) and a shape that crosses the layout contour: only its part inside is used, in core/tests/placement/test_singular.cpp
-- [X] T012 [US1] Write the fixture tests for the black square, the five-point star, the T shape, the black cloud, the black cat and a uniform picture (0 nails, reason no_singular), built in code, in core/tests/placement/test_singular.cpp
+- [X] T012 [US1] Write the fixture tests for the black square, the five-point star, the T shape, the black cloud, the black cat and a uniform image (0 nails, reason no_singular), built in code, in core/tests/placement/test_singular.cpp
 - [X] T013 [US1] Write the test of the Otsu threshold on a known histogram in core/tests/placement/test_singular.cpp
-- [X] T017a [US1] Write the fill test: 40 nails requested on the black cloud, the nails beyond the singular points are spread along the whole outline with equal arc spacing and the minimum distance is kept; and the Photograph fill: a grey picture with a bright cloud, black-and-white threshold 128, the nails beyond the edge corners spread along the shape outline inside the layout, in core/tests/placement/test_singular.cpp
+- [X] T017a [US1] Write the fill test: 40 nails requested on the black cloud, the nails beyond the singular points are spread along the whole outline with equal arc spacing and the minimum distance is kept; and the Photograph fill: a grey image with a bright cloud, black-and-white threshold 128, the nails beyond the edge corners spread along the shape outline inside the layout, in core/tests/placement/test_singular.cpp
 - [X] T020 [US2] Write the tests of the bright rectangle on a dark background, the flat background, the detailed area against the flat area, the disc (its nails are spread along the disc outline, FR-007a), and the Photograph SC-003 check (nails on edge corners within 2% of the larger side), in core/tests/placement/test_singular.cpp
-- [X] T021 [US2] Write the test that grey and colour pictures give the same candidates from the adjusted luminance, in core/tests/placement/test_singular.cpp
+- [X] T021 [US2] Write the test that grey and colour images give the same candidates from the adjusted luminance, in core/tests/placement/test_singular.cpp
 - [X] T013a [US2] Write the test of the black-and-white conversion at a threshold and of the Otsu default, in core/tests/placement/test_singular.cpp
 - [X] T027 [US3] Write the test of a layout with an exclusion zone holding singular points: no nail in the nailing area, in core/tests/placement/test_singular.cpp
 - [X] T028 [US3] Write the test that singular points outside the layout are not moved and give `outside_nailing_area`, in core/tests/placement/test_singular.cpp
@@ -81,22 +81,22 @@ One sub-agent on purpose: its tasks edit the same files (`placement.cpp` in seve
 **Commit 2 - code** (`feat:` prefix):
 
 - [X] T007 Add `kNoSingular` at the end of the `Reason` enum in core/src/placement/placement.hpp and its name `no_singular` in the reason names of core/src/placement/placement.cpp (near line 426)
-- [X] T008 Create core/src/placement/singular.hpp: the candidate struct (x_um, y_um, strength, source), the detection declarations for both picture types, the selection declaration; C++11, integer only, header comment as in core/src/placement/edges.hpp
-- [X] T009 Implement the selection and the layout filter with the nail kinds in core/src/placement/singular.cpp, so that the singular points are located in the layout as for the other picture-based placements (FR-003)
+- [X] T008 Create core/src/placement/singular.hpp: the candidate struct (x_um, y_um, strength, source), the detection declarations for both image types, the selection declaration; C++11, integer only, header comment as in core/src/placement/edges.hpp
+- [X] T009 Implement the selection and the layout filter with the nail kinds in core/src/placement/singular.cpp, so that the singular points are located in the layout as for the other image-based placements (FR-003)
 - [X] T010 Implement the nailing areas per placement in core/src/placement/params.hpp and core/src/placement/params.cpp: one function gives outer, exclusions, interior for a placement; `Params.targets` is filled from it
 - [X] T011 Add core/src/placement/singular.cpp to the placement sources and core/tests/placement/test_singular.cpp to the test target in core/CMakeLists.txt
 - [X] T014 [US1] Implement the Otsu threshold on the 8-bit luminance histogram (integer) in core/src/placement/singular.cpp
-- [X] T015 [US1] Trace the outer and inner boundaries of the ink mask in core/src/placement/singular.cpp; the background is the colour covering the picture border; the shape is the other region (FR-002b), for Solid shapes
+- [X] T015 [US1] Trace the outer and inner boundaries of the ink mask in core/src/placement/singular.cpp; the background is the colour covering the image border; the shape is the other region (FR-002b), for Solid shapes
 - [X] T016 [US1] Implement the sharp corner test (arms of k = 4 pixels, integer 30-degree test, strength `-dot` within each class, larger = sharper turn; corners before extrema) and the curvature extrema (resampled outline, integer turning measure, local maxima above a named floor, an extremum within k pixels of a sharp corner dropped) in core/src/placement/singular.cpp
 - [X] T017 [US1] Implement the Solid shapes detection returning sharp corners and curvature extrema as candidates in core/src/placement/singular.cpp
 - [X] T018 [US1] Route the edge method to place_singular in core/src/placement/placement.cpp (`method_of`, near line 340)
-- [X] T019 [US1] Report `no_singular` when the picture has no shape outline (a uniform picture) in core/src/placement/placement.cpp
+- [X] T019 [US1] Report `no_singular` when the image has no shape outline (a uniform image) in core/src/placement/placement.cpp
 - [X] T017b [US1] Implement the outline fill of FR-007a with `place_on_contour` and `allocate_by_length` in core/src/placement/singular.cpp and core/src/placement/placement.cpp, and report the two counts
-- [X] T022 [US2] Compute the structure tensor over 5x5 windows of the Sobel gradients of the blurred picture (`gaussian_blur`, `sobel_gradients` of core/src/placement/edges.hpp) in core/src/placement/singular.cpp
+- [X] T022 [US2] Compute the structure tensor over 5x5 windows of the Sobel gradients of the blurred image (`gaussian_blur`, `sobel_gradients` of core/src/placement/edges.hpp) in core/src/placement/singular.cpp
 - [X] T023 [US2] Compute the response `R = 25*det - trace^2` in 64-bit integers in core/src/placement/singular.cpp
 - [X] T024 [US2] Keep only the pixels set in `edge_map()` of the chosen detector (Sobel ignores the thresholds) in core/src/placement/singular.cpp
-- [X] T025 [US2] Apply 5x5 non-maximum suppression and the floor on R; the floor is a named constant documented in core/src/placement/singular.hpp; its value is fixed on the reference pictures (the tests assert properties, not an exact value), in core/src/placement/singular.cpp
-- [X] T026 [US2] Implement the Photograph detection and dispatch on the picture type in `place_singular` in core/src/placement/placement.cpp
+- [X] T025 [US2] Apply 5x5 non-maximum suppression and the floor on R; the floor is a named constant documented in core/src/placement/singular.hpp; its value is fixed on the reference images (the tests assert properties, not an exact value), in core/src/placement/singular.cpp
+- [X] T026 [US2] Implement the Photograph detection and dispatch on the image type in `place_singular` in core/src/placement/placement.cpp
 - [X] T017c [US2] Implement the black-and-white conversion at the threshold and the fill outline for Photographs with the border rule, in core/src/placement/singular.cpp
 - [X] T017d [US2] Implement the Otsu default and expose it through an additive C API function `loomora_placement_default_threshold` (no LOOMORA_ABI_VERSION change), in core/src/placement/singular.cpp and core/include/loomora_placement.h
 - [X] T031 [US3] Apply the layout filter of T009 in `place_singular` in core/src/placement/placement.cpp, counting `outside_nailing_area`
@@ -116,7 +116,7 @@ One sub-agent on purpose: its tasks edit the same files (`placement.cpp` in seve
 
 - [X] T043 Remove the `targets` member from tools/gen_field_matrix.py, tools/gen_placement_vectors.py, tools/gen_ui_scenarios.py and tools/check_loomora.py, and add `edge.black_white_threshold` (integer 0 to 255) to the compute_nails samples of the singular-point placement in the same four files. Do not regenerate core/tests/format/field_matrix.json here: the regeneration is done in iteration 3, after the merge, if the generator needs the built core
 - [X] T045 [US4] Remove the `OuterCheck`, `InnerCheck` and `InteriorCheck` controls and their handlers in ui/modern/windows-winui3/Prototype/Pages/ComputeNailsPage.xaml and ComputeNailsPage.xaml.cs; the mesh label reads "In a structured mesh"; check that the page text does not state that the placement stays on the outline (FR-005)
-- [X] T045a [US4] Add the threshold number box (0 to 255, default from the core function `loomora_placement_default_threshold`, editable), shown for Photograph pictures only, in ui/modern/windows-winui3/Prototype/Pages/ComputeNailsPage.xaml and ComputeNailsPage.xaml.cs
+- [X] T045a [US4] Add the threshold number box (0 to 255, default from the core function `loomora_placement_default_threshold`, editable), shown for Photograph images only, in ui/modern/windows-winui3/Prototype/Pages/ComputeNailsPage.xaml and ComputeNailsPage.xaml.cs
 - [X] T045b [US4] Rename the placement label to "Along the singular points of the image" in the same XAML and in tests/ui/automation-ids.md (the automation id nails.placement-edges-radio does not change)
 - [X] T046 [US4] Remove the default `targets` in ui/modern/windows-winui3/Session/JobsEntry.cs
 - [X] T047 [US4] Update tests/ui/automation-ids.md: remove the three check box rows and the `MeshTargetsText` row; the `NotSavedText` text and the mesh label change
@@ -144,14 +144,14 @@ Paths below are relative to the docs repository root.
 
 ---
 
-## Iteration 4 - Open chains closed along the picture border (sub-agent O, branch `008-open-chain`)
+## Iteration 4 - Open chains closed along the image border (sub-agent O, branch `008-open-chain`)
 
-Owner decision (2026-11-29): a shape cut by the picture border is filled; the picture border continues the shape. Open outline chains are closed along the border before the fill. Fill only: no new singular points.
+Owner decision (2026-11-29): a shape cut by the image border is filled; the image border continues the shape. Open outline chains are closed along the border before the fill. Fill only: no new singular points.
 
-- [X] T-I4 Close the open outline chains whose two ends lie on the picture border, along the shorter border walk (clockwise on a tie), in core/src/placement/singular.cpp (commit 14eb49c)
+- [X] T-I4 Close the open outline chains whose two ends lie on the image border, along the shorter border walk (clockwise on a tie), in core/src/placement/singular.cpp (commit 14eb49c)
 - [X] T-I4a Fill the closed chains with the FR-007a fill: `closed_fill_outlines` declared in core/src/placement/singular.hpp and used by `place_singular` in core/src/placement/placement.cpp, which no longer keeps only the closed outlines (commit 473972f)
-- [X] T-I4b Write the test of a disc cut by the picture border (40 nails, at least one on the border) in core/tests/placement/test_singular.cpp (commit e6d699e); compiled, not run
-- [X] T-I4c Clarify in specs/008-singular-point-nails/spec.md that a shape cut by the picture border is filled (commit 974774e)
+- [X] T-I4b Write the test of a disc cut by the image border (40 nails, at least one on the border) in core/tests/placement/test_singular.cpp (commit e6d699e); compiled, not run
+- [X] T-I4c Clarify in specs/008-singular-point-nails/spec.md that a shape cut by the image border is filled (commit 974774e)
 
 **Checkpoint**: `loomora` and `loomora_tests` compile (rc=0). No test run: the owner ordered the checks for the last iteration (iteration 5).
 
@@ -162,7 +162,7 @@ Owner decision (2026-11-29): a shape cut by the picture border is filled; the pi
 Run once every iteration is finished, as the owner ordered. Nothing here is run before that.
 
 - [X] T053 Run `python tools/verify.py --changed` in `c:\r\loomora` (quickstart.md §3). **Passed** on master `d69a53c` (run 9, 2026-11-30): build core and WinUI OK, ctest 4/4, 18 UI scenarios passed (32 checks, 0 failed), `std` passed in WSL (218.8 s, `tools/verify.py std`). Earlier runs (16e8940, da148e6, 1c18287, 0f46df8, the reruns before d69a53c) are recorded in the iteration 5 and 7 notes.
-- [ ] T054 Time one Solid shapes run and one Photograph run on a reference picture and write the results and the UI check in the verdict notes (quickstart.md §4 and §5); no evidence file (verdict note; no requirement). **Timing done** on master `d69a53c`, Release (clang), 1000 by 1000 px, 200 nails, minimum distance 2 mm, edge method (singular points), 5 runs each: Solid shapes median 9.80 ms, Photograph median 31.08 ms (benchmark `core/tests/bench_single_run.cpp`, target `loomora_bench_single_run`). **Open:** the WinUI check (§5) is by hand on the page, by the owner.
+- [ ] T054 Time one Solid shapes run and one Photograph run on a reference image and write the results and the UI check in the verdict notes (quickstart.md §4 and §5); no evidence file (verdict note; no requirement). **Timing done** on master `d69a53c`, Release (clang), 1000 by 1000 px, 200 nails, minimum distance 2 mm, edge method (singular points), 5 runs each: Solid shapes median 9.80 ms, Photograph median 31.08 ms (benchmark `core/tests/bench_single_run.cpp`, target `loomora_bench_single_run`). **Open:** the WinUI check (§5) is by hand on the page, by the owner.
 
 **Checkpoint**: T053 passed on master; T054 timing recorded, its WinUI check left to the owner.
 
@@ -174,7 +174,7 @@ Run once every iteration is finished, as the owner ordered. Nothing here is run 
 - [X] T-G2 Drop the unused crop locals `left` and `top` in `core/src/jobs/jobs.cpp` (warnings as errors): 0afdf32 (f73c71c)
 - [X] T-G3 Give slow UI steps a wait: compute-path workshop cards (9fb93b1), layouts-add-nail menu item (595992e), spool lists in dependents, large-project and open-valid (d69a53c)
 - [X] T-G4 Add a nail inside the nailing area of the layout (`ui/modern/windows-winui3/Prototype/Pages/LayoutsPage.xaml.cs`, 9283a38) and the `layouts-add-nail` scenario (aeea6fd): fb329a6
-- [X] T-G5 Fix the eight UI scenarios that failed in the first full run, including the failures that predate spec 008 (branch `008-fix-ui`: 8a9a5b7, 0c36c28, 89a4374, e9d561f, 0eebc0f, 50b819c, 909b162, f6c890d, ea787d6): fb329a6; the picture type in the basic fixture (d12c4ab) and the open-valid expectation: 1c18287
+- [X] T-G5 Fix the eight UI scenarios that failed in the first full run, including the failures that predate spec 008 (branch `008-fix-ui`: 8a9a5b7, 0c36c28, 89a4374, e9d561f, 0eebc0f, 50b819c, 909b162, f6c890d, ea787d6): fb329a6; the image type in the basic fixture (d12c4ab) and the open-valid expectation: 1c18287
 - [X] T-G6 Fix the two first validation batches (fix-validation: a7f93c4 to 5e87dad, the tie-break restored in c3e4268; fix-validation-2: c6c6bc4 and d12c4ab): da148e6, 1c18287
 - [X] T-G7 Add the single-run timing benchmark (3a7890b, 9b4a538): 0f46df8
 - [X] T055 (iteration 7) Merge each branch into master with `--no-ff`; remove the worktrees and branches (`008-fix-ui`, `008-timing`, `tools-std-parallel`, `fix-crop-unused`, `fix-workshop-wait`, `fix-layout-menu-wait`, `fix-spool-list-wait`)
@@ -190,9 +190,9 @@ Run once every iteration is finished, as the owner ordered. Nothing here is run 
 - [X] T-F1 Rename the private constant of ImageEditPipeline.cs to `ComputeEntry`: the WinUI build error CS1061 (a7f93c4)
 - [X] T-F2 Restore the top-first tie-break (larger `y_um` first, then smaller `x_um`) in core/src/placement/singular.cpp, and the test expectation (c3e4268, 253e2eb)
 - [X] T-F3 Spread the outline fill between the nails, in core/src/placement/placement.cpp (c46b8b1); compiled, not run
-- [X] T-F4 Update the test expectations to the spec: outline kept in the layout nailing area (6b6b4bc), contour nodes accepted (b7d2afe), `no_singular` for a uniform picture (64cae5c), interior nails outside an exclusion accepted (4299057), no `targets` member (5e87dad)
+- [X] T-F4 Update the test expectations to the spec: outline kept in the layout nailing area (6b6b4bc), contour nodes accepted (b7d2afe), `no_singular` for a uniform image (64cae5c), interior nails outside an exclusion accepted (4299057), no `targets` member (5e87dad)
 - [X] T-F5 Accept the exclusion contour nodes in the refinement test (c6c6bc4)
-- [X] T-F6 Add the picture type to the basic fixture of the UI scenarios (d12c4ab, tools/gen_ui_scenarios.py)
+- [X] T-F6 Add the image type to the basic fixture of the UI scenarios (d12c4ab, tools/gen_ui_scenarios.py)
 - [X] T055 (iteration 6) Merge `008-fix-validation` (da148e6) and `008-fix-validation-2` (1c18287) into master with `--no-ff`; remove their worktrees and branches
 
 **Checkpoint**: the fixes are in master; the failures listed under T053 remain open.

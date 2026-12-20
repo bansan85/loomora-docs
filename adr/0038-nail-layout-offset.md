@@ -34,7 +34,7 @@ Example of an entry, values in millimetres in the support frame:
 
 ## Rejected alternatives
 
-- **Move the stored nails at each drag**: each move would rewrite the nails of the layout, and the nails would no longer be the ones placed on the picture. The offset keeps them where they were placed, as ADR 0035 point 4 does for the nails of a layout.
+- **Move the stored nails at each drag**: each move would rewrite the nails of the layout, and the nails would no longer be the ones placed on the image. The offset keeps them where they were placed, as ADR 0035 point 4 does for the nails of a layout.
 - **Keep the position in the composition only**: a layout used by several compositions would then have one position per composition, not one per layout.
 - **Raise the format to 1.1**: not needed, as for ADR 0029. The member is optional, and a file without it is valid.
 

@@ -6,12 +6,12 @@
 
 ## Summary
 
-Connect the "Generate nails" button of Compute nails (disabled by spec 004) to a nail placement algorithm with four placements: evenly along the outline, along the strong edges of the picture (Canny or Sobel), denser where the picture is darker (three density methods), and an inner mesh (adaptive grid or Delaunay). The result is a new nail layout in the frame, saved with the project.
+Connect the "Generate nails" button of Compute nails (disabled by spec 004) to a nail placement algorithm with four placements: evenly along the outline, along the strong edges of the image (Canny or Sobel), denser where the image is darker (three density methods), and an inner mesh (adaptive grid or Delaunay). The result is a new nail layout in the frame, saved with the project.
 
 The constitution puts the logic in the backend (principle II), so the work splits in two:
 
-1. **Backend (C++11, additive C API)**: a `placement` module with one file per concern (outline, edges, density, mesh, distance grid, generator, parameters, limits) and one C header `loomora_placement.h`. It is a pure function of the frame polygons, the adjusted picture as luminance and the parameters, and it is deterministic: integer or IEEE basic arithmetic only, an own generator, positions quantised to 1 µm (research R4).
-2. **UI (WinUI 3)**: the page reads its controls, passes the geometry and the picture, shows progress and the report, and writes the layout with the existing editor calls. No rule of placement in the page: the page asks the backend whether Generate nails is allowed (`loomora_placement_validate`) and shows the refusal it returns.
+1. **Backend (C++11, additive C API)**: a `placement` module with one file per concern (outline, edges, density, mesh, distance grid, generator, parameters, limits) and one C header `loomora_placement.h`. It is a pure function of the frame polygons, the adjusted image as luminance and the parameters, and it is deterministic: integer or IEEE basic arithmetic only, an own generator, positions quantised to 1 µm (research R4).
+2. **UI (WinUI 3)**: the page reads its controls, passes the geometry and the image, shows progress and the report, and writes the layout with the existing editor calls. No rule of placement in the page: the page asks the backend whether Generate nails is allowed (`loomora_placement_validate`) and shows the refusal it returns.
 
 The **tests come first** (principle IV): the reference values and the property tests are written before the code they check.
 
@@ -31,7 +31,7 @@ Details of each decision: [research.md](research.md). Data: [data-model.md](data
 
 **Project Type**: desktop application (WinUI 3) over a C++11 library with a C API.
 
-**Performance Goals**: 200 nails on a 1,000 × 1,000 picture in 5 s or less (SC-004); 100,000 nails with the window responsive, stop answered within 1 s (SC-005).
+**Performance Goals**: 200 nails on a 1,000 × 1,000 image in 5 s or less (SC-004); 100,000 nails with the window responsive, stop answered within 1 s (SC-005).
 
 **Constraints**: no transcendental function and no `<random>` distribution in the placement (research R4); no thread and no clock inside the backend (spec 004 D5); memory bounded by the limits of research R10; the placement gets its random numbers only from the seed in the parameters.
 
@@ -64,7 +64,7 @@ Spec 004 is merged into `master` (merge `439eacb`, 2026-11-25). Its archive (`do
 |---|---|---|
 | Compute block and its editor write | `compute.json` (ADR 0029: `core/src/jobs/`, `core/src/format/project_editor.cpp`), written with `loomora_editor_set_compute` | the parameters, the seed (open point 5) |
 | Resolved outline and exclusion polygons | `shape` module (`loomora_shape_resolve`, `core/include/loomora_shape.h`) | the geometry input |
-| Adjusted picture as luminance | `image_ops` module: `loomora_image_adjust` with `LOOMORA_IMAGE_ADJ_GRAYSCALE` returns `r = g = b = luma` (Rec. 709), so one channel is the luminance (`core/include/loomora_image.h`) | the picture input |
+| Adjusted image as luminance | `image_ops` module: `loomora_image_adjust` with `LOOMORA_IMAGE_ADJ_GRAYSCALE` returns `r = g = b = luma` (Rec. 709), so one channel is the luminance (`core/include/loomora_image.h`) | the image input |
 | Session, editor handle, progress and cancel on a worker thread | `ui/modern/windows-winui3/Session/ProjectSession*.cs` | the page wiring |
 | Enabled or disabled controls of the Compute nails page | `contracts/ui-session.md` of the archive | the disabled states |
 
@@ -127,7 +127,7 @@ tests/ui/                                         # new scenarios: nails-outline
                                                   #   nails-reopen, nails-disabled-states, nails-report-texts; disabled-features edited
 ```
 
-**Build**: Triangle is vendored as the git submodule `third_party/triangle` (fork `bansan85/triangle`, commit `21a41f8`, decision D6 of `tasks.md`), which replaces the first choice, a `FetchContent` download. `core/CMakeLists.txt` adds its C sources to the backend target, with the C standard set on that target only. Nothing from Triangle is copied into the repository: the submodule stores only the pinned commit (research R15). Edited in the existing backend: `core/src/jobs/jobs.cpp` (the `compute_nails` rules of ADR 0033: count, seed, picture, minimum distance) and `core/tests/jobs/test_jobs.cpp` (cases); in the docs submodule, `compute.schema.json` (ADR 0033).
+**Build**: Triangle is vendored as the git submodule `third_party/triangle` (fork `bansan85/triangle`, commit `21a41f8`, decision D6 of `tasks.md`), which replaces the first choice, a `FetchContent` download. `core/CMakeLists.txt` adds its C sources to the backend target, with the C standard set on that target only. Nothing from Triangle is copied into the repository: the submodule stores only the pinned commit (research R15). Edited in the existing backend: `core/src/jobs/jobs.cpp` (the `compute_nails` rules of ADR 0033: count, seed, image, minimum distance) and `core/tests/jobs/test_jobs.cpp` (cases); in the docs submodule, `compute.schema.json` (ADR 0033).
 
 **Structure Decision**: one module per concern behind the placement entry point, as spec 004 does for its backend modules. The four placements are separate files, so each can be tested and reviewed alone. The shared pieces (generator, geometry, distance grid, raster) are used by all of them and do not know about the page.
 
@@ -151,7 +151,7 @@ Each step is a commit group sized for one agent task (under about 250,000 tokens
 4. **Assumptions in spec.md** that the owner should confirm before planning ends: the new layout (FR-003), the edge placement on the outline (FR-009), the density percentage meaning (FR-010), the mesh disabling the two contour targets (FR-012); and the grid spacing of the Delaunay mesh as the minimum distance between two kept nails (spec Assumptions, not yet confirmed by the owner).
 5. **Count and seed are stored (recommendation applied, 2026-11-25).** `compute_nails.count` (integer 5 to 100000) and `compute_nails.seed` (16 lowercase hex digits) are stored and required. Reason: FR-017 requires both to be saved, and FR-013 needs the seed to reproduce the nails. The "not stored" rule of ADR 0028 is lifted for `compute_nails` only; ADR 0026 point 1 keeps it for `compute_path`. The XAML text of the page that says the number of nails comes from the nail layout changes in step 6. Needs ADR 0033 (amendment of ADR 0028) and the `compute.schema.json` change, written with points 6 and 7.
 6. **Edge thresholds apply to both detectors (recommendation applied, 2026-11-25).** `high_threshold` below `low_threshold` is refused for Canny and Sobel, as ADR 0025 point 6 says; FR-002 is updated to match. The thresholds are required whatever the detector, so the page keeps the pair valid: Sobel disables them and keeps their values. Needs ADR 0033, as point 5.
-7. **Image only for image-based placements (recommendation applied, 2026-11-25).** `image` is required for `edge`, `density` and `mesh`, and optional for `outline`: the schema gets a conditional requirement. Reason: FR-002 already says only an image-based placement needs a picture, and a project without a picture must be able to store an outline computation. An id given for `outline` is kept and pruned like the others. Needs ADR 0033, as point 5.
+7. **Image only for image-based placements (recommendation applied, 2026-11-25).** `image` is required for `edge`, `density` and `mesh`, and optional for `outline`: the schema gets a conditional requirement. Reason: FR-002 already says only an image-based placement needs an image, and a project without an image must be able to store an outline computation. An id given for `outline` is kept and pruned like the others. Needs ADR 0033, as point 5.
 8. **Minimum distance strictly positive (recommendation applied, 2026-11-25).** FR-002 and the edge case require it. The placement refuses 0 with `field = "min_distance_mm"`, in `loomora_placement_check` and in the run; the stored `layouts` entry refuses it too (ADR 0033), where the schema allowed 0 before.
 
 ## Complexity Tracking
@@ -161,6 +161,6 @@ No constitution violation. Items to watch:
 | Item | Why needed | Simpler alternative rejected because |
 |---|---|---|
 | Own generator and integer edge pipeline | The same seed must give the same nails on every compiler (FR-013) | `<random>` distributions and a library Canny differ between compilers and would need a per-platform golden file, which hides the difference |
-| Working grid of 1024 for density and Voronoi | Lloyd iterations on a 4096 picture would take minutes | Full-resolution Lloyd: too slow for the 5 s budget at 200 nails, and no gain in the visible result |
+| Working grid of 1024 for density and Voronoi | Lloyd iterations on a 4096 image would take minutes | Full-resolution Lloyd: too slow for the 5 s budget at 200 nails, and no gain in the visible result |
 | Count-capped spacing for the mesh | The count is a cap (FR-008) and the mesh must stay whole | Taking the first N nodes cuts the mesh in half |
 | Triangle, a C dependency, with a licence exception | Robust Delaunay refinement is hard to write correctly; the only permissive candidate with it is archived (umeshu), and the others are GPL, C++17 or threaded (R15) | An own refinement on Shewchuk's public-domain predicates (R15 option B), rejected by the owner in favour of the reference implementation |

@@ -175,7 +175,7 @@ wait $!; echo "exit $?"
 python3 tools/trials/linux-ubuntu-24.04-x86_64/ppm2png.py $B/marie.ppm
 ```
 
-Expected (replayed 2026-11-14): `typed 5 characters`, `shot 480x320 -> ...`, `close sent`, UI exit status 0, no `loomora-xlib` process left; the picture shows `Marie` in the field and `Bonjour Marie` in the label (without the six BackSpace the typed text is appended: `CoucouMarie`). Other commands: `sym <hex>` (a keysym such as `0x7e1`), `size <w> <h>`, `wait <ms>`. The window is 480x320 for the Xlib UI.
+Expected (replayed 2026-11-14): `typed 5 characters`, `shot 480x320 -> ...`, `close sent`, UI exit status 0, no `loomora-xlib` process left; the image shows `Marie` in the field and `Bonjour Marie` in the label (without the six BackSpace the typed text is appended: `CoucouMarie`). Other commands: `sym <hex>` (a keysym such as `0x7e1`), `size <w> <h>`, `wait <ms>`. The window is 480x320 for the Xlib UI.
 
 **GTK UI** (`tools/trials/linux-ubuntu-24.04-x86_64/gtkmm-gui-driver.py`; real X11 key events through XTEST, the window found by title and `_NET_WM_PID`, closed with `WM_DELETE_WINDOW`; run inside WSL):
 

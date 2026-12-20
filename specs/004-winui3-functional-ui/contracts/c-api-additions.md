@@ -18,7 +18,7 @@ Additive functions over the conventions of `loomora.h` and `loomora_project.h`: 
 | `loomora_shape_validate(json_params, &report)` | ranges and the reason, by field |
 | `loomora_shape_frame_json(json_params, buf, cap)` | the `frame.json` outline and exclusion fields (parameters and resolved polyline), ready for `add_frame` / `replace_item` |
 
-## Picture (`loomora_image.h`)
+## Image (`loomora_image.h`)
 
 Work on RGBA8 buffers owned by the caller (research D2).
 

@@ -181,7 +181,7 @@ Owner: tick the box and write your choice under the question. When an answer is 
 
 - [ ] Answered
 
-**Context**: the picture is unknown, so the schema cannot require a composition (T004 report).
+**Context**: the image is unknown, so the schema cannot require a composition (T004 report).
 
 **Options**:
 - A (Recommended): accept it as a nailing-area-only grid.
@@ -189,11 +189,11 @@ Owner: tick the box and write your choice under the question. When an answer is 
 
 **Decision applied**: A. No change.
 
-## Q16 Composition without picture type
+## Q16 Composition without image type
 
 - [ ] Answered
 
-**Context**: the picture kind comes from the image entry, not from the composition (T002 and T004 reports).
+**Context**: the image kind comes from the image entry, not from the composition (T002 and T004 reports).
 
 **Options**:
 - A (Recommended): read the kind from `images.<id>.adjustments.type`, and skip the fill check when the image is absent.
@@ -342,11 +342,11 @@ Owner: tick the box and write your choice under the question. When an answer is 
 
 - [ ] Answered
 
-**Context**: "absent" means the `images.<id>` entry of `compute.json` is missing, not a missing picture file (T017c report).
+**Context**: "absent" means the `images.<id>` entry of `compute.json` is missing, not a missing image file (T017c report).
 
 **Options**:
 - A (Recommended): the entry check.
-- B: also check the picture file.
+- B: also check the image file.
 
 **Decision applied**: A.
 
@@ -354,7 +354,7 @@ Owner: tick the box and write your choice under the question. When an answer is 
 
 - [ ] Answered
 
-**Context**: `spec.md` US3 said "Solid shapes only: a photograph is refused". The core and the page say "the picture is not solid shapes" (T019 report).
+**Context**: `spec.md` US3 said "Solid shapes only: a photograph is refused". The core and the page say "the image is not solid shapes" (T019 report).
 
 **Options**:
 - A (Recommended): reword the spec to the core text.
@@ -374,11 +374,11 @@ Owner: tick the box and write your choice under the question. When an answer is 
 
 **Decision applied**: A.
 
-## Q31 Nailing area offset change and picture-dependent nails
+## Q31 Nailing area offset change and image-dependent nails
 
 - [ ] Answered
 
-**Context**: T015 left FR-010 silent on whether a nailing area offset change recomputes the picture-dependent nails. ADR 0044 point 3 implies that it does.
+**Context**: T015 left FR-010 silent on whether a nailing area offset change recomputes the image-dependent nails. ADR 0044 point 3 implies that it does.
 
 **Options**:
 - A (Recommended): a nailing area offset change recomputes them. FR-010 says so.
@@ -438,7 +438,7 @@ Owner: tick the box and write your choice under the question. When an answer is 
 
 - [ ] Answered
 
-**Context**: T017b held the nails of the last run in memory, and refuses Compute path after a restart (T017b report). ADR 0044 point 3 says that picture-dependent nails are recomputed on use.
+**Context**: T017b held the nails of the last run in memory, and refuses Compute path after a restart (T017b report). ADR 0044 point 3 says that image-dependent nails are recomputed on use.
 
 **Options**:
 - A (Recommended): Compute path runs the saved fill first, through `NailsSession.RunFillAsync`. No held state.

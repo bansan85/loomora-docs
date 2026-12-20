@@ -46,7 +46,7 @@ python tools/build.py windows modern
 2. Go to **Compute nails**. Choose the support, the layout, **Nails evenly spaced around the outline**, Number of nails 200.
 3. Press **Generate nails**. The progress shows; the report says `200 nails created in "Computed nails".`
 4. Go to **Nail layouts**: the new layout holds 200 nails. Save, close, reopen: the same 200 nails, the same parameters on the Compute nails page.
-5. Choose **Nails denser where the picture is dark** with a picture, Density 100 %, Interior checked, 300 nails. Generate twice with the same settings: the nails are identical (SC-003). Compare with the seed changed by hand in `compute.json`: the nails differ.
+5. Choose **Nails denser where the image is dark** with an image, Density 100 %, Interior checked, 300 nails. Generate twice with the same settings: the nails are identical (SC-003). Compare with the seed changed by hand in `compute.json`: the nails differ.
 6. With 100,000 nails, press **Stop** after a second: no new layout; the page says so.
 
 ## 4. Automated UI scenarios

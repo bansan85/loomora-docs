@@ -1,6 +1,6 @@
 # Contract: Compute path page and its session (Windows Modern UI)
 
-The page is `ui/modern/windows-winui3/Prototype/Pages/ComputePage.xaml(.cs)`, bound through a `PathComputationSession` in `Session/`, which owns the job handle and holds no application logic (constitution II, `tools/check_ui_logic.py`). The session only calls the C API, passes the name and the clock, and decodes the target picture through the system services. It depends on spec 004's `ProjectSession` (editor handle, dirty tracking, read-only state, dependents prompt); which is merged (archived in `docs/implementation/specs/004-winui3-functional-ui/`).
+The page is `ui/modern/windows-winui3/Prototype/Pages/ComputePage.xaml(.cs)`, bound through a `PathComputationSession` in `Session/`, which owns the job handle and holds no application logic (constitution II, `tools/check_ui_logic.py`). The session only calls the C API, passes the name and the clock, and decodes the target image through the system services. It depends on spec 004's `ProjectSession` (editor handle, dirty tracking, read-only state, dependents prompt); which is merged (archived in `docs/implementation/specs/004-winui3-functional-ui/`).
 
 Other UIs (Legacy, Android, web, Linux, Apple, Windows MAUI) are out of scope: the feature is not available there and is listed as such in requirements §2.3 (task T084).
 
@@ -15,7 +15,7 @@ Other UIs (Legacy, Android, web, Linux, Apple, Windows MAUI) are out of scope: t
 | Start nail (picker, default: first nail of the layout) | project editable, no run, layout chosen | "Choose a nail of the layout" |
 | Spools (list `compute.spool-list`, multi-select on the prototype; exactly one is allowed) | project editable and no run | "Add a spool first" when the project has none; "Select one spool" when the selection is not exactly one |
 | Opacity, in the Spools section (one value per spool, stored in the spool, ADR 0040) | project editable and no run | the allowed range, 0.001 to 1 |
-| Picture type: no control (ADR 0037). The mode of the job is `vector` for a solid-shapes picture and `photo` otherwise (`VectorDelivered` true, ADR 0042) | never changed in this feature; the picture type is changed on the Images page | none: the job text says "solid shapes" for a vector job |
+| Image type: no control (ADR 0037). The mode of the job is `vector` for a solid-shapes image and `photo` otherwise (`VectorDelivered` true, ADR 0042) | never changed in this feature; the image type is changed on the Images page | none: the job text says "solid shapes" for a vector job |
 | Algorithm ("Greedy line search" only; LSQR and metaheuristic disabled) | never changed in this feature | "Least squares: planned", "Metaheuristic: planned" |
 | Number of lines, Maximum string length (m), Error threshold (%), String diameter (mm), Contrast, Resolution, Engine (auto or CPU, GPU disabled) | no run | the field's allowed range from `loomora_path_validate` |
 | Weaving strategy (sequential only; interleaved disabled) | never changed in this feature | "Interleaved weaving: planned (several spools)" |
@@ -31,7 +31,7 @@ Automation ids (new, with the spec 004 convention `compute.<control>`): `compute
 
 Texts:
 - phase: "Preparing: checking the nails" / "Drawing: 1,234 lines" / "Finished" / "Stopped".
-- reason: "Line limit reached", "String limit reached", "Error threshold reached", "No line improves the picture", "Stopped by you", "No string can be drawn with these nails and parameters" (no admissible line from the start nail; nothing to save).
+- reason: "Line limit reached", "String limit reached", "Error threshold reached", "No line improves the image", "Stopped by you", "No string can be drawn with these nails and parameters" (no admissible line from the start nail; nothing to save).
 - level: when the job uses a lower level than requested, a notice is shown when the run starts (before the first line): "Lower resolution used: memory is limited".
 
 ## Strings on the stage

@@ -66,8 +66,8 @@ Note (2026-11-27): ADR 0034 (nail placement), ADR 0032 (Triangle build) and ADR 
 - [X] T012 [P] Write `core/tests/placement/test_geometry.cpp`: arc length of a closed polyline, even-odd point in polygon, rounding to 0.001 mm (half away from zero).
 - [X] T013 [P] Write `core/tests/placement/test_params.cpp`: one case per rule of `data-model.md` sections 1 and 2, with the field name checked in the error. Constraints quoted verbatim: `count`: "integer 5 to 100000, required (ADR 0033, amendment of ADR 0028; open point 5)"; `seed`: "16 lowercase hex digits, required (ADR 0033, amendment of ADR 0028; open point 5)"; `image`: "`image` required for `edge`, `density`, `mesh`, optional for `outline` (open point 7)"; `edge` thresholds: "integers 0 to 255; both required with `edge`, whatever the detector; `high_threshold` at least `low_threshold` for both detectors (open point 6)"; `min_distance_mm`: "greater than 0 and at most 1000 (data-model.md section 2; FR-002 requires greater than 0)"; `nail_diameter_mm`: "greater than 0 and at most 100 (data-model.md section 2)"; `computed_name`: "string, 1 to 256 bytes of UTF-8, unique among the layouts of the frame"; `targets.interior`: "bool; `true` only for `density` and `mesh` (schema; FR-012)"; `density.percent`: "number 0 to 100"; `mesh.grid_spacing_mm`: "number 1 to 100"; `frame` and `layout`: "integer id (0 to 4294967295) of an existing item". Also: "At least one target nailing area must be selected for `outline`, `edge` and `density`" (one case for each of the three); "`mesh` needs `targets.interior = true` and `targets.outer = targets.exclusions = false`"; "`density` with no nailing area selected is refused".
 - [X] T014 [P] Write `core/tests/placement/test_cancel.cpp`: a non-zero progress return gives `LOOMORA_ERR_CANCELLED` and no handle; the progress callback is called at least every 1,000 attempts (research R10).
-- [X] T015 [P] Write `core/tests/placement/test_c_api.cpp`: each row of the behaviour table of `contracts/c-api-placement.md` for `run`, `run` included with its editor; buffer sizing (`read` with a short buffer, `report` with `buf = NULL`); the handle is `NULL` after a failure; `free(NULL)` is accepted. For `check`: an empty name and a name used by a layout of the frame are refused with `field = "computed_name"`; `min_distance_mm` 0 is refused with `field = "min_distance_mm"`; `has_picture` 0 with `placement` `edge`, `density` or `mesh` is refused with `field = "image"`; a valid input returns 0 with no output and the editor's layouts unchanged; a NULL editor is refused with `LOOMORA_ERR_INVALID`. For `run`: a taken name is refused with `field = "computed_name"` before the progress callback is called.
-- [X] T016 [P] Write `core/tests/placement/test_raster.cpp`: darkness `d = 1 − Y/255`; the working grid is at most 1024 × 1024 by box filter; a pixel maps to its cell centre, top row at `+height/2` (spec Assumptions); the raster received is the adjusted one: a picture rotated or cropped on import reaches the backend already adjusted, and the placement uses that raster as given (spec Assumptions).
+- [X] T015 [P] Write `core/tests/placement/test_c_api.cpp`: each row of the behaviour table of `contracts/c-api-placement.md` for `run`, `run` included with its editor; buffer sizing (`read` with a short buffer, `report` with `buf = NULL`); the handle is `NULL` after a failure; `free(NULL)` is accepted. For `check`: an empty name and a name used by a layout of the frame are refused with `field = "computed_name"`; `min_distance_mm` 0 is refused with `field = "min_distance_mm"`; `has_image` 0 with `placement` `edge`, `density` or `mesh` is refused with `field = "image"`; a valid input returns 0 with no output and the editor's layouts unchanged; a NULL editor is refused with `LOOMORA_ERR_INVALID`. For `run`: a taken name is refused with `field = "computed_name"` before the progress callback is called.
+- [X] T016 [P] Write `core/tests/placement/test_raster.cpp`: darkness `d = 1 − Y/255`; the working grid is at most 1024 × 1024 by box filter; a pixel maps to its cell centre, top row at `+height/2` (spec Assumptions); the raster received is the adjusted one: an image rotated or cropped on import reaches the backend already adjusted, and the placement uses that raster as given (spec Assumptions).
 - [X] T017 [P] Write the cases of the stored entry in `core/tests/jobs/test_jobs.cpp` (`jobs_validate` tests, `[jobs]` tag): `compute_nails.count` refused outside "integer 5 to 100000, required (ADR 0033, amendment of ADR 0028; open point 5)" with `field = compute_nails.count`; a missing `count` is refused; `compute_nails.seed` refused unless it is "16 lowercase hex digits, required (ADR 0033, amendment of ADR 0028; open point 5)"; `image` absent is accepted for `outline` and refused for `edge`, `density`, `mesh` ("`image` required for `edge`, `density`, `mesh`, optional for `outline` (open point 7)"); `edge` with `high_threshold` below `low_threshold` refused for `sobel` too ("`high_threshold` at least `low_threshold` for both detectors (open point 6)"); `layouts.min_distance_mm` of 0 refused ("greater than 0 and at most 1000 (data-model.md section 2)"). The fixture `valid()` of the file is updated to carry `count` and `seed` (for `edge`, its `image`), so that the existing valid cases stay valid. The existing test "jobs_validate: edge, density and mesh follow the placement" stays green. The new cases fail before T028.
 
 ### Implementation
@@ -76,11 +76,11 @@ Note (2026-11-27): ADR 0034 (nail placement), ADR 0032 (Triangle build) and ADR 
 - [X] T019 [P] Implement `core/src/placement/prng.hpp` and `core/src/placement/prng.cpp` (SplitMix64, xoshiro256**, exact uniform doubles) to pass T011.
 - [X] T020 [P] Implement `core/src/placement/geometry.hpp` and `core/src/placement/geometry.cpp` (arc length, point in polygon, quantisation) to pass T012.
 - [X] T021 [P] Implement `core/src/placement/grid.hpp`: uniform grid with cell size `d_min`, squared-distance checks, no `sqrt` (research R9).
-- [X] T022 Implement `core/src/placement/params.hpp` and `core/src/placement/params.cpp`: parse `params_json` with the existing `format/json` reader, apply the rules of `data-model.md` sections 1 and 2 (the constraints of T013 included: `count`, `seed`, picture, thresholds, minimum distance greater than 0, target nailing areas for `outline`, `edge` and `density`) and report the field name. Depends on T018. Passes T013.
+- [X] T022 Implement `core/src/placement/params.hpp` and `core/src/placement/params.cpp`: parse `params_json` with the existing `format/json` reader, apply the rules of `data-model.md` sections 1 and 2 (the constraints of T013 included: `count`, `seed`, image, thresholds, minimum distance greater than 0, target nailing areas for `outline`, `edge` and `density`) and report the field name. Depends on T018. Passes T013.
 - [X] T023 Implement `core/src/placement/raster.hpp` and `core/src/placement/raster.cpp`: darkness, working grid, frame mapping (research R3). Passes T016. Depends on T018.
 - [X] T024 Implement `core/src/placement/placement.hpp` and `core/src/placement/placement.cpp`: dispatch by placement (`outline`, `edge`, `density`, `mesh`), progress and cancel every 1,000 attempts (research R10), output records `loomora_nail` with kind 1, 2 or 3 and flags 0, report JSON of `data-model.md` section 4 with the reason meanings of that section (`reason` one of `none`, `no_room`, `min_distance`, `no_edge`, `no_detail`, `no_nailing_area`). Depends on T014, T021, T022, T023.
 - [X] T025 Implement `core/include/loomora_placement.h` (the seven functions of `contracts/c-api-placement.md`, `validate` included, `run` with its editor) and `core/src/c_api_placement.cpp` with `loomora_placement_check`, `loomora_placement_validate`, `loomora_placement_run`, `loomora_placement_count`, `loomora_placement_read`, `loomora_placement_report` and `loomora_placement_free` (additive, `LOOMORA_ABI_VERSION` unchanged). The name rule of `run` goes through the editor before the computation. Depends on T024, T015.
-- [X] T026 Implement `loomora_placement_check` in `core/src/c_api_placement.cpp`: the rules of T022 and the picture rule with `has_picture`, then the name rule through the editor handle: an empty name is refused; otherwise the layouts are read with `loomora_editor_items_json(e, LOOMORA_KIND_LAYOUT, ...)` (length first, then the buffer), and a layout whose `frame` member is the frame of `params_json` and whose `name` member equals `computed_name` refuses it (layout JSON, spec 002 `layout.schema.json`); no computation, no output, the editor unchanged. Passes the check cases of T015. Depends on T022, T015.
+- [X] T026 Implement `loomora_placement_check` in `core/src/c_api_placement.cpp`: the rules of T022 and the image rule with `has_image`, then the name rule through the editor handle: an empty name is refused; otherwise the layouts are read with `loomora_editor_items_json(e, LOOMORA_KIND_LAYOUT, ...)` (length first, then the buffer), and a layout whose `frame` member is the frame of `params_json` and whose `name` member equals `computed_name` refuses it (layout JSON, spec 002 `layout.schema.json`); no computation, no output, the editor unchanged. Passes the check cases of T015. Depends on T022, T015.
 Note (2026-11-26): `loomora_placement_validate` (branch feat/nail-generation-validate) refuses everything the run refuses before its computation (outline, exclusions, raster, grid cap, Delaunay checks). The UI enablement of Generate nails uses it; `loomora_placement_check` stays the cheap check of the parameters and the name.
 - [X] T027 [P] Add `loomora_placement.h` to `core/tests/format/header_c89.c` and `core/tests/format/header_cpp98.cpp`, so the header with its seven functions is checked as C89 and C++98. Depends on T025.
 - [X] T028 Change `check_compute_nails` and the layouts check in `core/src/jobs/jobs.cpp` to the rules of ADR 0033: `count` and `seed` are checked as quoted in T017 (both required); `image` is required only for `edge`, `density` and `mesh` (today the loop requires it for every placement); `layouts.min_distance_mm` is greater than 0 (today the range is 0 to 1000); the pruning of a dangling `frame`, `layout` or `image` still drops the object as a whole (ADR 0026, point 2), for an `image` only when it is present. The `high_threshold` rule of `check_edge` already applies to both detectors and stays. Passes T017. Depends on T017.
@@ -92,7 +92,7 @@ Note (2026-11-26): `loomora_placement_validate` (branch feat/nail-generation-val
 
 ## Phase 3: User Story 1 - Nails evenly along the outline (Priority: P1) 🎯 MVP
 
-**Goal**: place nails at equal spacing along the outline of a support, with exclusion zones, no picture needed.
+**Goal**: place nails at equal spacing along the outline of a support, with exclusion zones, no image needed.
 
 **Independent Test**: on a circular support with no exclusion zone, 200 nails: each one 1/200 of the outline length after the previous one, within 0.1 % (SC-001); none in a zone (SC-002); the saved and reopened layout keeps every nail (SC-009).
 
@@ -125,15 +125,15 @@ Note (2026-11-26): `loomora_placement_validate` exists for the enablement of Gen
 
 ---
 
-## Phase 4: User Story 2 - Denser where the picture is darker (Priority: P1)
+## Phase 4: User Story 2 - Denser where the image is darker (Priority: P1)
 
-**Goal**: nails spread by one of the three density methods, denser where the picture is darker; Density 0 % ignores the picture.
+**Goal**: nails spread by one of the three density methods, denser where the image is darker; Density 0 % ignores the image.
 
 **Independent Test**: black left half, white right half, 300 nails, Density 100 %: the dark half gets at least twice the nails per unit area (SC-006).
 
 ### Tests for User Story 2
 
-- [X] T045 [P] [US2] Write `core/tests/placement/test_density.cpp`: dark/light ratio at least 2 (SC-006); minimum distance for each of the three methods (`blue_noise`, `voronoi_halftoning`, `poisson_disk_sampling`) over seeds 1 to 20 (SC-002); no nail in an exclusion zone; Density 0 % gives a uniform spread; same seed gives the same digest (SC-003); a white picture at Density 100 % falls back to uniform with reason `no_detail`; with "Interior" unchecked, every nail lies on the outer or exclusion contours (US2 AS4); each nail has its kind (`boundary`, `exclusion_boundary` or `interior`).
+- [X] T045 [P] [US2] Write `core/tests/placement/test_density.cpp`: dark/light ratio at least 2 (SC-006); minimum distance for each of the three methods (`blue_noise`, `voronoi_halftoning`, `poisson_disk_sampling`) over seeds 1 to 20 (SC-002); no nail in an exclusion zone; Density 0 % gives a uniform spread; same seed gives the same digest (SC-003); a white image at Density 100 % falls back to uniform with reason `no_detail`; with "Interior" unchecked, every nail lies on the outer or exclusion contours (US2 AS4); each nail has its kind (`boundary`, `exclusion_boundary` or `interior`).
 
 ### Implementation for User Story 2
 
@@ -146,21 +146,21 @@ Note (2026-11-26): `loomora_placement_validate` exists for the enablement of Gen
 
 ### UI for User Story 2
 
-- [X] T052 [US2] **[UI]** In `ui/modern/windows-winui3/Prototype/Pages/ComputeNailsPage.xaml.cs`, enable "Interior" only for density and mesh, bind the density method (`blue_noise`, `voronoi_halftoning`, `poisson_disk_sampling`) and Density (%) ("number 0 to 100"); the picture requirement is shown from `loomora_placement_validate`, not checked in the page. Depends on T051, T026.
+- [X] T052 [US2] **[UI]** In `ui/modern/windows-winui3/Prototype/Pages/ComputeNailsPage.xaml.cs`, enable "Interior" only for density and mesh, bind the density method (`blue_noise`, `voronoi_halftoning`, `poisson_disk_sampling`) and Density (%) ("number 0 to 100"); the image requirement is shown from `loomora_placement_validate`, not checked in the page. Depends on T051, T026.
 
 **Checkpoint**: US1 and US2 both work independently.
 
 ---
 
-## Phase 5: User Story 3 - Nails along the strong edges of the picture (Priority: P2)
+## Phase 5: User Story 3 - Nails along the strong edges of the image (Priority: P2)
 
-**Goal**: nails on the outline where the picture has strong edges, with Canny or Sobel.
+**Goal**: nails on the outline where the image has strong edges, with Canny or Sobel.
 
-**Independent Test**: a picture whose strong edges reach the outline only on its left side: at least twice as many nails on the left side (SC-007).
+**Independent Test**: an image whose strong edges reach the outline only on its left side: at least twice as many nails on the left side (SC-007).
 
 ### Tests for User Story 3
 
-- [X] T053 [P] [US3] Write `core/tests/placement/test_edges.cpp`: integer Gaussian, Sobel and Canny outputs equal the reference values of `core/tests/vectors-005.json` (bit exact); a low threshold above the high threshold is refused for Canny and for Sobel ("`high_threshold` at least `low_threshold` for both detectors (open point 6)"); Sobel does not use the thresholds in its computation; a flat picture gives `no_edge` and no nail from edges; on the picture whose strong edges reach the outline only on its left side, at least twice as many nails lie on the left side (SC-007); the minimum distance holds for the edge placement (FR-006); no nail lies inside an exclusion zone for the edge placement (SC-002).
+- [X] T053 [P] [US3] Write `core/tests/placement/test_edges.cpp`: integer Gaussian, Sobel and Canny outputs equal the reference values of `core/tests/vectors-005.json` (bit exact); a low threshold above the high threshold is refused for Canny and for Sobel ("`high_threshold` at least `low_threshold` for both detectors (open point 6)"); Sobel does not use the thresholds in its computation; a flat image gives `no_edge` and no nail from edges; on the image whose strong edges reach the outline only on its left side, at least twice as many nails lie on the left side (SC-007); the minimum distance holds for the edge placement (FR-006); no nail lies inside an exclusion zone for the edge placement (SC-002).
 
 ### Implementation for User Story 3
 
@@ -178,13 +178,13 @@ Note (2026-11-26): `loomora_placement_validate` exists for the enablement of Gen
 
 ## Phase 6: User Story 4 - Structured inner mesh (Priority: P3)
 
-**Goal**: nails inside the support on a mesh: an adaptive grid, or a Delaunay triangulation refined by Triangle so that triangles follow the density of the picture.
+**Goal**: nails inside the support on a mesh: an adaptive grid, or a Delaunay triangulation refined by Triangle so that triangles follow the density of the image.
 
-**Independent Test**: on a 100 mm square with 10 mm grid spacing and a flat picture, the adaptive grid gives neighbours 10 mm apart within 10 % (SC-008).
+**Independent Test**: on a 100 mm square with 10 mm grid spacing and a flat image, the adaptive grid gives neighbours 10 mm apart within 10 % (SC-008).
 
 ### Tests for User Story 4
 
-- [X] T058 [P] [US4] Write `core/tests/placement/test_mesh.cpp`: adaptive grid on a flat picture gives 10 mm spacing within 10 % (SC-008); exclusion zones respected; count cap grows the spacing in 2 % steps and reports `effective_spacing_mm`; minimum distance drops nodes in row-major order; each nail has kind `interior`. Structures: `adaptive_grid`, `delaunay_triangulation`.
+- [X] T058 [P] [US4] Write `core/tests/placement/test_mesh.cpp`: adaptive grid on a flat image gives 10 mm spacing within 10 % (SC-008); exclusion zones respected; count cap grows the spacing in 2 % steps and reports `effective_spacing_mm`; minimum distance drops nodes in row-major order; each nail has kind `interior`. Structures: `adaptive_grid`, `delaunay_triangulation`.
 - [X] T059 [P] [US4] Write `core/tests/placement/test_delaunay_refine.cpp`: no edge of the refined triangulation shorter than the grid spacing; a vertex that would create a shorter edge is dropped and counted with reason `min_distance` (FR-011, research R8); triangles smaller on the dark half; no nail in an exclusion zone; no triangle is in the output; same input gives the same digest; count cap as in T058.
 Note (2026-11-26): the initial points take the variable radius of rule R7 (poisson_disk at kVariable with the density field at 100 %). Counts on the flat setup (100 mm frame, 45 mm support, spacing 10 mm, seed 7), dark = nails left of the vertical axis, light = right. Before: uniform 128 gives 57 (dark 29, light 28), all black 58 (30, 28), black/white halves 57 (29, 28). After: 55 (26, 29), 55 (26, 29), 33 (28, 5); the halves ratio is 5.6, against the goal of 1.2.
 
@@ -208,7 +208,7 @@ Note (2026-11-26): the initial points take the variable radius of rule R7 (poiss
 
 **Purpose**: performance, determinism across toolchains, exports and the verification of the branch.
 
-- [X] T066 [P] Write `core/tests/bench_placement.cpp`: time for 100,000 nails per method, time for 200 nails on a 1,000 × 1,000 picture (SC-004), stop latency (SC-005).
+- [X] T066 [P] Write `core/tests/bench_placement.cpp`: time for 100,000 nails per method, time for 200 nails on a 1,000 × 1,000 image (SC-004), stop latency (SC-005).
   Note (2026-11-26): the Voronoi cancel check now runs every 1,000 candidates (the bench measured a 4.4 s stop latency before the fix).
 - [X] T067 Run the benchmark. Record only the new numbers in `docs/implementation/validation/results/005-nail-generation/` on a `docs/` branch of `../loomora-docs` (constitution principle V). Depends on T066.
 Note (2026-11-27): benchmark recorded in docs, validation/results/005-nail-generation/placement-bench.md (100,000 nails, GCC, loaded host).
@@ -276,7 +276,7 @@ Note (2026-11-27): walked through by reading; quickstart corrected (commit 4e3be
 - [ ] T078 Rerun the Delaunay stop latency on an idle host, then fix it or amend the bound, per SC-005 (contradicts, HIGH)
 - [X] T079 Remove the page clamps so the backend refusal reaches the user, or amend FR-002 and SC-010, per FR-002 and SC-010 (contradicts, HIGH)
 - [ ] T080 Add a UI scenario that stops a 100,000-nail Delaunay run, with no layout and the stop text, per FR-014 and SC-005 (missing, HIGH)
-  Note (2026-11-27): not done as written. A Delaunay run of 100,000 nails on a 3,000 mm square, with the nail layout Ring 50 and a picture, ends within about two seconds on the Windows host (47,553 nails, reason min_distance), before the scenario runner can read the progress or press Stop. The two scenarios were removed from tests/ui/scenarios. The stop latency is measured by the core benchmark (SC-005, T078). Open limit: the runner cannot hold such a run.
+  Note (2026-11-27): not done as written. A Delaunay run of 100,000 nails on a 3,000 mm square, with the nail layout Ring 50 and an image, ends within about two seconds on the Windows host (47,553 nails, reason min_distance), before the scenario runner can read the progress or press Stop. The two scenarios were removed from tests/ui/scenarios. The stop latency is measured by the core benchmark (SC-005, T078). Open limit: the runner cannot hold such a run.
 - [ ] T081 Run verify.py --changed and the MSVC and MinGW i686 digests, or record the accepted limit, per constitution IV and T068 (missing, HIGH)
 - [X] T082 Diff the Triangle fork against Triangle 1.6 and mark or correct the unmodified claim, per ADR 0032 and R15 (contradicts, HIGH)
   Note (2026-11-27): T082 done: fork 21a41f8 = Triangle 1.6 plus the 64-bit pointer fix (diff vs 67db8f2: triangle.c only). Open limit: triangle.c carries no notice of the change, while Triangle's licence requires modified versions to be clearly marked. The fix belongs in the fork (new commit, pin update); not done, because the fork is outside the repositories authorised for push.
@@ -287,6 +287,6 @@ Note (2026-11-27): walked through by reading; quickstart corrected (commit 4e3be
 - [ ] T086 Repeat the close test on a Delaunay run, per the Assumptions on closing during a run (partial, MEDIUM)
   Note (2026-11-27): not done. The close during a Delaunay run is the scenario removed under T080, for the same reason: the run ends before the runner can close during it. Open limit.
 - [X] T087 Check the Delaunay density response and the edge rule, and document the rule, per US4 AC3 and FR-011 (partial, MEDIUM)
-- [X] T088 Add the Sobel reason text, the zone rule for Inner edges and the picture text, per the UI contract (partial, LOW)
+- [X] T088 Add the Sobel reason text, the zone rule for Inner edges and the image text, per the UI contract (partial, LOW)
 - [X] T089 Align the docs: function count, ADR 0031 citations, spec status, quickstart nails-stop, per the plan and tasks (contradicts, LOW)
 - [ ] T090 Record the SC-004 timing on the Windows x64 build, per SC-004 (partial, LOW)

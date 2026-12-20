@@ -52,17 +52,17 @@ Each decision has a Decision, a Rationale and Alternatives. All items were decid
 
 - **Decision**: A new Motif placement, uniform variant (proposed):
   1. Outline nails: place nails at `spacing_mm` along each outline cycle, and add every outline corner as a nail.
-  2. Inside nails: Poisson disk points at `spacing_mm`, with a constant density. The picture is not read.
+  2. Inside nails: Poisson disk points at `spacing_mm`, with a constant density. The image is not read.
   3. Refinement: the existing Triangle refinement with a minimum angle of 20 degrees, with the outline cycles as constrained segments.
   4. Every vertex of the output is a nail.
   The random generator uses the fixed seed of R-14.
-- **Rationale**: The triangles get a size of `spacing_mm` whatever the picture shows, as the owner's notes ask. FR-005 requires each outline side between two nails to be an edge, so the outline must be constrained. Adding every corner keeps an outline chord from crossing a concave corner (K-3).
+- **Rationale**: The triangles get a size of `spacing_mm` whatever the image shows, as the owner's notes ask. FR-005 requires each outline side between two nails to be an edge, so the outline must be constrained. Adding every corner keeps an outline chord from crossing a concave corner (K-3).
 - **Correction**: The existing Delaunay method does place points. It places Poisson disk initial points and refines them with Triangle. The earlier note that it does not place points is wrong. The motif variant differs only in its density, which is constant here. The existing one reads darkness.
 - **Alternatives**: Reuse the existing Delaunay code with a flat density map, which would need no new placement code. `delaunay_nodes` (`core/src/placement/mesh.cpp:344`) takes a density field, so a constant field may give the flat density. Verify at implementation. If it does, the uniform variant is a parameter and not new code.
 
 ### R-07 Polygonal lattices (squares, diamonds, honeycomb)
 
-- **Decision**: Pure lattices, not the adaptive grid. The adaptive grid refines where the picture has edges, so it is not a regular lattice (owner's notes). The lattice centre is the centre of the outer outline's bounding box (proposed). For squares and diamonds a node lies at the centre. For honeycomb the centre of a hexagon lies there (proposed).
+- **Decision**: Pure lattices, not the adaptive grid. The adaptive grid refines where the image has edges, so it is not a regular lattice (owner's notes). The lattice centre is the centre of the outer outline's bounding box (proposed). For squares and diamonds a node lies at the centre. For honeycomb the centre of a hexagon lies there (proposed).
   - Squares: basis (s, 0) and (0, s), with s = `cell_size_mm`.
   - Diamonds: basis (s / √2, s / √2) and (−s / √2, s / √2), rounded to µm.
   - Honeycomb: hexagons of edge s. Nodes are the hexagon corners.

@@ -289,7 +289,7 @@
             }
           },
           "fill": {
-            "description": "The fill of a composition (ADR 0044): the placement, its count and seed, and the object of the placement. A fill that reads the picture is a dependent fill. A fill never stores a nail list.",
+            "description": "The fill of a composition (ADR 0044): the placement, its count and seed, and the object of the placement. A fill that reads the image is a dependent fill. A fill never stores a nail list.",
             "type": "object",
             "required": [
               "placement",
@@ -586,7 +586,7 @@
                 }
               },
               {
-                "description": "A dependent fill (ADR 0044) reads the picture of its composition, so its seed fixes its nails (ADR 0034).",
+                "description": "A dependent fill (ADR 0044) reads the image of its composition, so its seed fixes its nails (ADR 0034).",
                 "if": {
                   "anyOf": [
                     {

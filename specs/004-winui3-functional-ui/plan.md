@@ -8,8 +8,8 @@
 
 Turn the WinUI 3 prototype (spec 003) into a working application on the real `.loomora` project, except the nine features the spec leaves disabled (remote server, Generate nails, Start computation, AR, Transfer, 3D supports, workshop Voice mode, Voice narration option, Language option). The constitution forbids logic in a UI (principle II), so the work splits in two:
 
-1. **Backend (C++11, additive C API)** gets every piece of application logic the pages need and that the C API does not yet offer: outline resolution of shapes, picture adjustments on raw pixels, nail table import (CSV, TSV, JSON, SVG, DXF), nail files and path exports (PDF template, instructions, G-code, SVG, machine JSON / CSV), workshop step descriptions and the unweaving search, the workshop progress store, and the compute-parameter store. The project reader, editor, export and atomic save already exist (spec 002) and are used as they are.
-2. **UI (C#, WinUI 3)** becomes thin: a `ProjectSession` that owns the editor handle and calls the C API, pages bound to it instead of `SampleData`, system services only (file pickers, picture decoding and encoding, printing, file association, clock, random bytes, window and focus).
+1. **Backend (C++11, additive C API)** gets every piece of application logic the pages need and that the C API does not yet offer: outline resolution of shapes, image adjustments on raw pixels, nail table import (CSV, TSV, JSON, SVG, DXF), nail files and path exports (PDF template, instructions, G-code, SVG, machine JSON / CSV), workshop step descriptions and the unweaving search, the workshop progress store, and the compute-parameter store. The project reader, editor, export and atomic save already exist (spec 002) and are used as they are.
+2. **UI (C#, WinUI 3)** becomes thin: a `ProjectSession` that owns the editor handle and calls the C API, pages bound to it instead of `SampleData`, system services only (file pickers, image decoding and encoding, printing, file association, clock, random bytes, window and focus).
 
 The **test battery** is the first deliverable (principle IV): a field-matrix round-trip test in the backend, tests per new module, and an in-process `--ui-test` mode of the application that drives the real pages through their automation peers and reads the values back through the controls. Both run from `python tools/verify.py quick`.
 
@@ -19,7 +19,7 @@ Details of each decision: [research.md](research.md).
 
 **Language/Version**: Backend C++11 (target property, never global); UI C# on .NET 8 (Windows 10 1809 fallback) and .NET 10 (Windows 11), XAML, as in `Loomora.WinUI.csproj`. Host tools Python 3.8+ standard library.
 
-**Primary Dependencies**: Backend: vendored zlib and RapidJSON only (ADR 0022); no new third-party code (the PDF writer is ours, over zlib). UI: Microsoft.WindowsAppSDK.WinUI and Runtime 2.6.5 (unchanged) and the .NET base library (`System.Text.Json` for item JSON). Picture decode / encode through the Windows imaging API (system service).
+**Primary Dependencies**: Backend: vendored zlib and RapidJSON only (ADR 0022); no new third-party code (the PDF writer is ours, over zlib). UI: Microsoft.WindowsAppSDK.WinUI and Runtime 2.6.5 (unchanged) and the .NET base library (`System.Text.Json` for item JSON). Image decode / encode through the Windows imaging API (system service).
 
 **Storage**: the `.loomora` file (spec 002) for project data, including the compute parameters in one extension entry `x-loomora/jobs.json`; per-user application data folder for workshop progress, settings and recent projects (never in a project file).
 
@@ -98,7 +98,7 @@ ui/modern/windows-winui3/
 ├── Native.cs                    # edit: P/Invoke of the new functions (declarations only)
 ├── Program.cs, App.xaml.cs      # edit: file activation, --ui-test
 ├── Session/                     # new: ProjectSession, AppData, Settings, Recents, FileAssociation
-├── Services/                    # new: Pictures (decode / encode), Printing, Pickers, Clock
+├── Services/                    # new: Images (decode / encode), Printing, Pickers, Clock
 ├── UiTest/                      # new: automation-peer driver, scenario runner, result lines
 ├── Prototype/                   # edit: pages bound to the session; SampleData, ShapeOutline,
 │   │                            #   WorkshopModel, WorkshopUnweave logic removed (moved to backend)
@@ -120,7 +120,7 @@ tests/ui/                    # new: scenarios, automation-ids.md, matrix-values.
 ## Delivery order
 
 1. **Tests and fixtures**: field matrix generator and test, lossy double, reference vectors, `--ui-test` skeleton with one scenario (fails until the session exists).
-2. **Backend, project side**: extension entry and jobs store; shape resolution; picture operations; nail table import.
+2. **Backend, project side**: extension entry and jobs store; shape resolution; image operations; nail table import.
 3. **Backend, output side**: nail files, instructions, PDF, machine files; workshop steps, unweaving, progress store.
 4. **UI session**: open, save, save as, export, dirty tracking, recents, file association, settings.
 5. **UI pages**, in the order Project, Images, Supports, Nail layouts, Spools, Compute pages and Network, Path export and Nail positioning, Workshop, Settings; the nine disabled features last, with their scenarios.

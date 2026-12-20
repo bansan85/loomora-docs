@@ -19,10 +19,10 @@ Every generation takes the same input and then follows one of the four placement
 flowchart TD
     A["Generate nails button"] --> B{"Parameters valid?<br/>(FR-002, data-model section 1)"}
     B -- "no" --> E1["Message naming the field<br/>no computation, no layout"]
-    B -- "yes" --> C["Input: outline, exclusions,<br/>adjusted picture as luminance, parameters"]
+    B -- "yes" --> C["Input: outline, exclusions,<br/>adjusted image as luminance, parameters"]
     C --> D{"Placement?"}
     D -- "outline" --> O["Nails evenly spaced around the outline<br/>section 3"]
-    D -- "edge" --> G["Strong edges of the picture<br/>section 4"]
+    D -- "edge" --> G["Strong edges of the image<br/>section 4"]
     D -- "density" --> Dn["Denser where darker<br/>section 5"]
     D -- "mesh" --> M{"Structure?"}
     M -- "adaptive_grid" --> MA["Adaptive grid<br/>section 6"]
@@ -75,7 +75,7 @@ sequenceDiagram
 
 ## 3. Option "Nails evenly spaced around the outline"
 
-Placement without a picture. Nails are at equal distance along the outline, and along the exclusion contours when that box is ticked. Reference: R5.
+Placement without an image. Nails are at equal distance along the outline, and along the exclusion contours when that box is ticked. Reference: R5.
 
 ```mermaid
 flowchart TD
@@ -97,11 +97,11 @@ flowchart TD
 
 ## 4. Option "Along the strong edges of the image"
 
-Edges are detected on the adjusted picture. Nails sit on the contour, with more of them where strong edges reach the contour. Reference: R6. No random draw: the seed is not used.
+Edges are detected on the adjusted image. Nails sit on the contour, with more of them where strong edges reach the contour. Reference: R6. No random draw: the seed is not used.
 
 ```mermaid
 flowchart TD
-    A["Adjusted picture<br/>8-bit luminance"] --> B["Separable Gaussian blur<br/>[1 4 6 4 1], shift 8"]
+    A["Adjusted image<br/>8-bit luminance"] --> B["Separable Gaussian blur<br/>[1 4 6 4 1], shift 8"]
     B --> C["Sobel gradients gx, gy"]
     C --> D["Edge strength m = min(255, (abs(gx) + abs(gy)) >> 2)"]
     D --> E{"Detector?"}
@@ -122,16 +122,16 @@ flowchart TD
 
 ---
 
-## 5. Option "Nails denser where the picture is dark"
+## 5. Option "Nails denser where the image is dark"
 
 ### 5a. Density field shared by the three methods
 
 ```mermaid
 flowchart TD
-    A["Adjusted picture"] --> B["Darkness d = 1 − Y/255"]
+    A["Adjusted image"] --> B["Darkness d = 1 − Y/255"]
     B --> C["Working grid ≤ 1024 px<br/>(box filter)"]
     C --> D["ρ(p) = (1 − s) + s · d(p)<br/>s = density / 100, floor 0.02"]
-    D --> E{"ρ zero everywhere?<br/>(white picture at 100 %)"}
+    D --> E{"ρ zero everywhere?<br/>(white image at 100 %)"}
     E -- "yes" --> F["ρ = 1 everywhere<br/>reason: no_detail"]
     E -- "no" --> G["Field kept"]
     F --> H{"Method?"}
@@ -255,7 +255,7 @@ flowchart TD
 
 ## 10. Summary table of the options
 
-| Option | Picture required | Random (seed) | Allowed nailing areas | Possible reasons | Reference |
+| Option | Image required | Random (seed) | Allowed nailing areas | Possible reasons | Reference |
 |---|---|---|---|---|---|
 | Nails evenly spaced around the outline | no | no | Outer, exclusions | `no_nailing_area`, `min_distance` | R5, section 3 |
 | Along the strong edges | yes | no | Outer, exclusions | `no_edge`, `min_distance` | R6, section 4 |

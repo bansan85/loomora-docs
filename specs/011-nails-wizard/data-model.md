@@ -22,16 +22,16 @@ Meaning: a shape on one support, the place of its nails, and its nails when the 
 
 ## Composition (entry of `compositions` in `compute.json`)
 
-Meaning: a nailing area, at most one picture with its adjustments and the settings of one fill. The offset belongs to the nailing area (see the nailing area table).
+Meaning: a nailing area, at most one image with its adjustments and the settings of one fill. The offset belongs to the nailing area (see the nailing area table).
 
 | Field | Type | Rule |
 |---|---|---|
 | `id` | integer | Existing. |
 | `layout` | id of a nailing area | Required. Must be a nailing area of the same frame (FR-015). |
-| `image` | id of a picture, optional | Required when the fill reads the picture (FR-007). Absent for no picture. |
-| `adjustments` | object | Existing picture adjustments (brightness, contrast, and others of spec 007). |
+| `image` | id of an image, optional | Required when the fill reads the image (FR-007). Absent for no image. |
+| `adjustments` | object | Existing image adjustments (brightness, contrast, and others of spec 007). |
 
-**Validation**: a composition whose picture type does not allow its fill is refused (table in `contracts/nails-format.md`). A composition whose nailing area or picture is missing is kept and reported as incomplete (ADR 0035 point 3, unchanged).
+**Validation**: a composition whose image type does not allow its fill is refused (table in `contracts/nails-format.md`). A composition whose nailing area or image is missing is kept and reported as incomplete (ADR 0035 point 3, unchanged).
 
 ## Fill settings (object `compute_nails` in `compute.json`)
 
@@ -39,19 +39,19 @@ Meaning: the fill of one composition and its parameters. Stored with the composi
 
 | Field | Type | Rule |
 |---|---|---|
-| `composition` | id | Required for a picture-dependent fill (ADR 0044). Optional for a nailing-area-only fill, which uses the nailing area nails. |
+| `composition` | id | Required for an image-dependent fill (ADR 0044). Optional for a nailing-area-only fill, which uses the nailing area nails. |
 | `placement` | token | One of `outline`, `motif`, `edge`, `density`, `mesh`. The grid fill is `mesh` with `contours` false (nailing area only), and `mesh` with `contours` true is the grid following the contours (ADR 0033 point 6). |
 | `count` | integer 5 to 100000 | Requested number of nails (ADR 0033 point 1). |
 | `seed` | 16 hexadecimal digits | Set once, not shown (FR-012, ADR 0033 point 2). |
 | `min_distance_mm`, `diameter_mm` | numbers | As today. |
 | parameter objects (`edge`, `density`, `mesh`, `motif`) | as today | Only the object of the chosen placement (ADR 0025 point 6). |
-| `nails` | **not allowed** for a picture-dependent placement | The nails are computed when needed (ADR 0044). |
+| `nails` | **not allowed** for an image-dependent placement | The nails are computed when needed (ADR 0044). |
 
-**Validation**: a picture-dependent placement without `composition` is refused (`jobs.cpp`). A `nails` member on a picture-dependent placement is refused, so a file cannot hold nails that are not reproducible.
+**Validation**: an image-dependent placement without `composition` is refused (`jobs.cpp`). A `nails` member on an image-dependent placement is refused, so a file cannot hold nails that are not reproducible.
 
-## Picture (entry of `images`, existing)
+## Image (entry of `images`, existing)
 
-Meaning: the picture of the Images page, with its type (`photograph` or `solid_shapes`, ADR 0025 `adjustments.type`).
+Meaning: the image of the Images page, with its type (`photograph` or `solid_shapes`, ADR 0025 `adjustments.type`).
 
 Not changed by this spec. Its type limits the fills (table in `contracts/nails-format.md`).
 

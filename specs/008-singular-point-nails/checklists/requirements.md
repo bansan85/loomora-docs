@@ -1,4 +1,4 @@
-# Specification Quality Checklist: Nails at the singular points of the picture
+# Specification Quality Checklist: Nails at the singular points of the image
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2026-11-28

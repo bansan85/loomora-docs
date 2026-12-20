@@ -63,7 +63,7 @@
 **Tasks**:
 - [x] T006 [P] Failing validation tests for compositions in `core/tests/jobs/test_jobs.cpp`, quoting the rules of `data-model.md`: ids as decimal strings without leading zero, at most 10 digits; `next_composition_id` greater than every id and never decreasing; name "1 to 256 bytes of UTF-8; unique in the project"; a missing reference keeps the composition with the warning `jobs.composition_incomplete`, no pruning; closed objects refuse unknown members; a non-finite value is refused with a message starting with the field name.
 - [x] T007 [P] Failing compatibility test in `core/tests/format/test_version_skew.cpp`: a `compute.json` holding compositions is read and rewritten without changing the compositions (FR-033).
-- [x] T035 [P] Failing geometry and adjustment tests in `core/tests/jobs/test_jobs.cpp`, quoting `data-model.md`: zoom 50 to 200; crop width and height at least 16 px and inside the picture; rotation normalised to [0, 360); fit and centring from their closed lists; adjustment ranges of ADR 0025.
+- [x] T035 [P] Failing geometry and adjustment tests in `core/tests/jobs/test_jobs.cpp`, quoting `data-model.md`: zoom 50 to 200; crop width and height at least 16 px and inside the image; rotation normalised to [0, 360); fit and centring from their closed lists; adjustment ranges of ADR 0025.
 - [x] T026 [P] Failing containment tests in `core/tests/composition/test_c_api_composition.cpp` (register the file in `core/tests/CMakeLists.txt`): nails inside; one nail outside refused with field `offset`; nail exactly on the border; NaN offset refused; unknown layout refused with field `layout`; layout of another frame refused; NULL editor gives `LOOMORA_ERR_INVALID`; truncated buffers.
 - [x] T011 Declare `loomora_composition_fit_check` in `core/include/loomora_composition.h` (contracts/c-api.md, section 1), include it at the end of `core/include/loomora.h`, and add the stub `core/src/c_api_composition.cpp`. The tree must compile.
 - [x] T042 [P] Failing placement tests in `core/tests/placement/test_params.cpp`: `composition_offset_mm` as `[x, y]`, finite, default `[0, 0]`; a non-array, a length other than 2 or a non-finite value refused with field `composition_offset_mm`; zero offset gives the same nails as before.
@@ -134,20 +134,20 @@
 - [x] T020 Layout selector: only the layouts of the chosen support, read through `Session/LayoutStore.cs` (FR-006).
 - [x] T021 Image selector: enabled once a layout is chosen; "Import an image on the Images page first." when the project has none (FR-007, FR-042).
 - [x] T022 Name box and "Save composition" button: name required; saved through `JobsEntry`; "Composition saved"; the backend refusal for a duplicate name shown as is (FR-018).
-- [x] T023 Large preview: support outline and nails through `Prototype/NailPicture.xaml.cs` and `PlacementPreview.xaml.cs`, picture from the shared builder (FR-004).
+- [x] T023 Large preview: support outline and nails through `Prototype/NailImage.xaml.cs` and `PlacementPreview.xaml.cs`, image from the shared builder (FR-004).
 - [x] T024 Composition list: select a composition to reopen all its values (FR-019).
 - [x] T025 Rename and delete for a composition without results (FR-020).
 - [x] T030 x and y number boxes: step 0.1 mm; each value checked by `loomora_composition_fit_check` before it is accepted; refusal text; a value that is not a number keeps the previous one with a message naming the field (FR-009, FR-011, FR-012).
 - [x] T033 Default position x 0.0 and y 0.0 mm when a layout is chosen (FR-008); the move to the centre animates only on the choice and is skipped when Windows animation effects are off (FR-041).
 - [x] T038 Adjustments panel: brightness, contrast, gamma, blur, threshold (the step turns on when moved), grayscale, invert; written to `composition.adjustments` (FR-014).
-- [x] T039 Feed the geometry and the adjustments to the shared builder (T016), so the preview is the picture that Compute nails and Compute path use.
+- [x] T039 Feed the geometry and the adjustments to the shared builder (T016), so the preview is the image that Compute nails and Compute path use.
 - [x] T040 Guard: composition code never calls `loomora_editor_replace_image` (FR-016).
 
 **Tasks (5b, stage)**:
 - [x] T031 Layout drag in `Prototype/JobStage.xaml.cs`: starts on a nail or on the layout outline; checked on each move up to the threshold of T029, on release above it; a refused move keeps the last valid position (FR-010, FR-011).
 - [x] T032 Keyboard nudges: arrows 0.1 mm, Shift + arrow 1 mm; reached by Tab in the order of the steps (FR-038).
 - [x] T034 Hover readout: nail number and pointer position in mm (`contracts/ui-composition.md`, Stage).
-- [x] T037 Picture drag, crop frame drag (edges and corners, minimum 16 px), zoom 50 to 200, rotation slider and quarter-turn buttons, mirror, fit tool (circular frame saved as its bounding square), centring. Stage pixels converted to fractions of the picture on save (FR-013, FR-014, FR-015).
+- [x] T037 Image drag, crop frame drag (edges and corners, minimum 16 px), zoom 50 to 200, rotation slider and quarter-turn buttons, mirror, fit tool (circular frame saved as its bounding square), centring. Stage pixels converted to fractions of the image on save (FR-013, FR-014, FR-015).
 
 **Gate**: WinUI build for the four configurations. Then merge into `master`.
 
