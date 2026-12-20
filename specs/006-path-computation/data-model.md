@@ -16,7 +16,7 @@ Terms used in the spec, the contracts and the tasks, with one meaning each:
 
 - **Frame**: the support of the Compute page (the page calls it "Support").
 - **Photographic computation**: the mode `photo`, the only mode of this feature (the spec says "photographic").
-- **Residual error**: the squared difference between the target and the drawn picture over the mask (`E`); the page shows its percent form, the error percent defined above.
+- **Residual error**: the squared difference between the target and the drawn image over the mask (`E`); the page shows its percent form, the error percent defined above.
 
 ## Read from the project (no change to the format)
 

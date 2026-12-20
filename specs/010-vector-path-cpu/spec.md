@@ -10,7 +10,7 @@
 
 ## Scope
 
-Spec 006 delivered the photographic path computation on the CPU. A solid-shape picture is still computed as a photograph, because the vector mode is not delivered (spec 006, FR-018, and ADR 0037, point 3). This feature delivers the vector mode in the path engine: a solid-shape picture is drawn with one of the fill patterns of requirements §5.1, on the CPU.
+Spec 006 delivered the photographic path computation on the CPU. A solid-shape image is still computed as a photograph, because the vector mode is not delivered (spec 006, FR-018, and ADR 0037, point 3). This feature delivers the vector mode in the path engine: a solid-shape image is drawn with one of the fill patterns of requirements §5.1, on the CPU.
 
 The feature covers the engine and its tests, the Motif placements and the Compute nails page. The Compute path page keeps its current behaviour. Its fill pattern section stays hidden until the owner validates the engine and a later change enables it.
 
@@ -20,7 +20,7 @@ The feature covers the engine and its tests, the Motif placements and the Comput
 
 | What | Why |
 |---|---|
-| Fill pattern section, picture type and `VectorDelivered` on the Compute path page | Enabling the page is a separate change, made after the engine is validated (ADR 0037, point 3). |
+| Fill pattern section, image type and `VectorDelivered` on the Compute path page | Enabling the page is a separate change, made after the engine is validated (ADR 0037, point 3). |
 | GPU engine for the vector mode | CPU only, as requested for this feature. |
 | Least-squares and metaheuristic algorithms | Later features, as in spec 006. |
 | Vector mode on developable surfaces (requirements §17) | Later phase. |
@@ -33,7 +33,7 @@ The feature covers the engine and its tests, the Motif placements and the Comput
 ### Session 2026-12-06
 
 - Q: How does a pattern get its nail placement? → A: Both, combined. In Compute nails, the Motif placement creates the nails of one pattern with its parameters, and Compute path accepts that layout only for that pattern. With Along the contour of the shape, Compute path adds the nails the pattern needs inside the shape. The .loomora format may change for this.
-- Q: Which pictures can use a pattern? → A: Solid shapes only.
+- Q: Which images can use a pattern? → A: Solid shapes only.
 - Q: What happens when a motif setting breaks the admissibility rule (step, spacing or cell size below the layout minimum distance)? → A: Compute nails refuses the setting and shows the number of strings the engine would refuse.
 - Q: How are doubled strings chosen? → A: Two algorithms, selected in the core request until the Compute path page is enabled, then in its algorithm options: greedy with local exchanges (default) and an exact minimum (LEMON, master branch, commit 38f64dd324c7a6c4d08fca0f75e54700e5e56329).
 - Q: Which parameters does each pattern take? → A: The parameters of the "Fill Pattern Parameters" table. Triangulation takes spacing_mm, the nail spacing of its motif. Hatching takes the angle and the step. Polygonal patterns take the shape and the cell size.
@@ -47,7 +47,7 @@ The feature covers the engine and its tests, the Motif placements and the Comput
 
 ### User Story 1 - Draw a solid shape with a fill pattern (Priority: P1)
 
-A person has a solid-shape picture, a nail layout and a spool. The stored fill pattern is hatching, triangulation, polygonal patterns or the Eulerian path. The engine computes that pattern on the shape. The result is a sequence of steps that can be saved like a photographic result.
+A person has a solid-shape image, a nail layout and a spool. The stored fill pattern is hatching, triangulation, polygonal patterns or the Eulerian path. The engine computes that pattern on the shape. The result is a sequence of steps that can be saved like a photographic result.
 
 **Why this priority**: it is the feature. Without it, a solid shape can only be drawn as a photograph.
 
@@ -55,21 +55,21 @@ A person has a solid-shape picture, a nail layout and a spool. The stored fill p
 
 **Acceptance Scenarios**:
 
-1. **Given** a solid-shape picture of a black square and a layout of 40 nails on its outline (a contour layout), **When** hatching is computed at 45 degrees with a step of 5 mm, **Then** the steps draw parallel lines across the square, each line joins two nails of the layout or of the nails the run adds (FR-019 b), and consecutive lines are 5 mm apart.
-2. **Given** the same picture, **When** triangulation is computed, **Then** the steps draw a network of triangles whose corners are nails of the layout, and every side of the outline that joins two nails is one of its edges.
-3. **Given** the same picture, **When** polygonal patterns are computed with squares of 10 mm, **Then** the steps draw the edges of those squares that lie inside the shape and join two nails.
-4. **Given** the same picture, **When** the Eulerian path is computed, **Then** the steps draw the outline of the square in one continuous route that covers every side at least once, and each side drawn a second time is reported.
+1. **Given** a solid-shape image of a black square and a layout of 40 nails on its outline (a contour layout), **When** hatching is computed at 45 degrees with a step of 5 mm, **Then** the steps draw parallel lines across the square, each line joins two nails of the layout or of the nails the run adds (FR-019 b), and consecutive lines are 5 mm apart.
+2. **Given** the same image, **When** triangulation is computed, **Then** the steps draw a network of triangles whose corners are nails of the layout, and every side of the outline that joins two nails is one of its edges.
+3. **Given** the same image, **When** polygonal patterns are computed with squares of 10 mm, **Then** the steps draw the edges of those squares that lie inside the shape and join two nails.
+4. **Given** the same image, **When** the Eulerian path is computed, **Then** the steps draw the outline of the square in one continuous route that covers every side at least once, and each side drawn a second time is reported.
 
 ### User Story 2 - Refuse a vector request with its reason (Priority: P2)
 
-A person starts a vector computation that cannot run: a wrong engine, a picture that is not a solid shape, an invalid pattern parameter or token, or a layout with no nail inside the shape. The engine refuses it before the run and gives the reason, so that the page can show it.
+A person starts a vector computation that cannot run: a wrong engine, an image that is not a solid shape, an invalid pattern parameter or token, or a layout with no nail inside the shape. The engine refuses it before the run and gives the reason, so that the page can show it.
 
 **Why this priority**: a refusal with a reason is the only feedback the person gets before the page is enabled.
 
 **Acceptance Scenarios**:
 
 1. **Given** a vector request with the engine GPU, **When** the computation is requested, **Then** it is refused with the reason "vector runs on the CPU only". With the engine auto or CPU, it runs on the CPU.
-2. **Given** a composition whose picture is a photograph, **When** a vector computation is requested, **Then** it is refused with the reason "the picture is not solid shapes".
+2. **Given** a composition whose image is a photograph, **When** a vector computation is requested, **Then** it is refused with the reason "the image is not solid shapes".
 3. **Given** a hatching step of 0.5 mm, **When** the computation is requested, **Then** it is refused with a reason that names the step and its range of 1 to 100 mm.
 4. **Given** a layout with no nail inside the solid shape, **When** the computation is requested, **Then** it is refused with the reason "no nail of the layout lies in the shape".
 
@@ -89,13 +89,13 @@ A person runs the same vector computation twice and gets the same sequence. Stop
 - **Parameters larger than the shape**: a step or a cell size that fits no string makes the request refused with the reason "no string of the pattern fits the shape".
 - **Missing nail at a string end**: the string is left out and the number of strings left out is reported (FR-008).
 - **Limit reached early**: when the line limit or the maximum string length is reached before the pattern is complete, the run stops with that reason, as in spec 006 (FR-005).
-- **No solid shape in the layout**: a picture with no outline inside the layout is refused with the reason "no solid shape lies in the layout".
+- **No solid shape in the layout**: an image with no outline inside the layout is refused with the reason "no solid shape lies in the layout".
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
 
-- **FR-001**: A vector run MUST compute the solid-shape picture of the chosen composition with the fill pattern stored in the project (`compute_path.fill_pattern`) and the parameters that the table of "Fill Pattern Parameters" lists for that pattern, as ADR 0028 stores them.
+- **FR-001**: A vector run MUST compute the solid-shape image of the chosen composition with the fill pattern stored in the project (`compute_path.fill_pattern`) and the parameters that the table of "Fill Pattern Parameters" lists for that pattern, as ADR 0028 stores them.
 - **FR-002**: Every string of a vector run MUST join two different nails of the chosen layout, and MUST satisfy the admissibility rules of spec 006, FR-002.
 - **FR-003**: Every string of a vector run MUST lie inside the solid shape or on its outline. A string that would leave the shape is not drawn.
 - **FR-004**: Hatching MUST draw parallel lines across the whole shape at the stored angle, measured from the horizontal axis of the frame, with consecutive lines the stored step apart. A line cut by a hole is drawn in each part that joins two nails.
@@ -107,7 +107,7 @@ A person runs the same vector computation twice and gets the same sequence. Stop
 - **FR-010**: Each step MUST record the nail it leaves, the nail it reaches, the winding direction and the spool, as spec 006, FR-003 requires. A vector result is stored, saved and exported like a photographic result (spec 006, FR-008 and FR-009).
 - **FR-011**: The residual error of a vector run MUST be the transmittance error of ADR 0039, point 4, computed over the pixels of the shape.
 - **FR-012**: A vector run MUST stop at the first of these conditions, checked in this order after each string: a Stop requested by the person, the end of its pattern, the error threshold, the line limit, or the maximum string length. The stop reason MUST be recorded in the result, and the end of the pattern has the reason "pattern complete". The stop reason "no_improvement" does not apply to vector runs.
-- **FR-013**: A vector request MUST be refused before the run, with the reason, when the picture of its composition is not solid shapes, when its fill pattern is not one of the four, when a parameter is out of range, when the layout has no nail inside the shape, when no string of the pattern fits the shape, or when the layout is the motif of another pattern or of other parameters (FR-019 a), or when a token is not in its list (`unknown_token`).
+- **FR-013**: A vector request MUST be refused before the run, with the reason, when the image of its composition is not solid shapes, when its fill pattern is not one of the four, when a parameter is out of range, when the layout has no nail inside the shape, when no string of the pattern fits the shape, or when the layout is the motif of another pattern or of other parameters (FR-019 a), or when a token is not in its list (`unknown_token`).
 - **FR-014**: A vector run MUST compute on the CPU only. An engine choice of GPU for a vector request MUST be refused with the reason "vector runs on the CPU only". The engine choices auto and CPU run the vector mode on the CPU.
 - **FR-015**: The same project and the same parameters MUST always produce the same sequence on the same platform and toolchain, as spec 006, FR-014 requires.
 - **FR-016**: During and after a vector run, the engine MUST report the line count, the string length, the residual error, the stop reason, the counts of FR-008 and FR-009, the count of joining strings of FR-009, with the data the photographic run reports (spec 006, FR-006). The progress reports during the run carry the same counts as the result.
@@ -159,7 +159,7 @@ The Motif placements marked new do not exist in spec 005 yet. Each one is chosen
 
 ### Measurable Outcomes
 
-- **SC-001**: In 100 % of the vector reference cases (each pattern on each reference picture), every step is admissible and every string lies inside the shape or on its outline, as the independent verification of FR-018 confirms.
+- **SC-001**: In 100 % of the vector reference cases (each pattern on each reference image), every step is admissible and every string lies inside the shape or on its outline, as the independent verification of FR-018 confirms.
 - **SC-002**: In 100 % of the vector results, each step leaves the nail where the previous step reached.
 - **SC-003**: Two vector runs with the same project and parameters give identical sequences in 100 % of the repeated runs, on each platform and toolchain.
 - **SC-004**: On the reference bench of spec 006 (SC-001: a layout of 250 nails at the standard resolution), a vector run finishes within 2 minutes.

@@ -9,9 +9,9 @@
 One Nails page with a six-tab wizard replaces the Nail layouts, Composition and Compute nails pages. The rules of ADR 0044 decide where nails live:
 
 - A nailing-area-only fill (outline, grid, file import) stores its nails in the layout (the nailing area). Every composition that uses the nailing area shares them, shifted by the nailing area offset.
-- A picture-dependent fill (along the contour of the picture, density, motif, grid following the contours) is computed from its composition when needed. The project file stores only its settings. Same inputs and seed give the same nails (ADR 0034).
+- An image-dependent fill (along the contour of the image, density, motif, grid following the contours) is computed from its composition when needed. The project file stores only its settings. Same inputs and seed give the same nails (ADR 0034).
 
-The technical approach keeps the backend rules in the C++ core (principle II) and the page in WinUI 3. The core gains a composition-aware check of the fill settings and of the storage rule. The UI computes picture-dependent nails with the existing placement run, and passes them to Compute path as it does today. The file format keeps version 1.0. Files written before this change are not converted (ADR 0044).
+The technical approach keeps the backend rules in the C++ core (principle II) and the page in WinUI 3. The core gains a composition-aware check of the fill settings and of the storage rule. The UI computes image-dependent nails with the existing placement run, and passes them to Compute path as it does today. The file format keeps version 1.0. Files written before this change are not converted (ADR 0044).
 
 ## Technical Context
 
@@ -27,7 +27,7 @@ The technical approach keeps the backend rules in the C++ core (principle II) an
 
 **Project Type**: desktop application (WinUI 3) on a C++ library with a C API.
 
-**Performance Goals**: no hard target yet. The recomputation time of a picture-dependent fill is measured on the reference project before release (spec assumption). The measurement is recorded in the verdict notes, not stored as evidence.
+**Performance Goals**: no hard target yet. The recomputation time of an image-dependent fill is measured on the reference project before release (spec assumption). The measurement is recorded in the verdict notes, not stored as evidence.
 
 **Constraints**: determinism (ADR 0034, same inputs and seed, same nails to the millimetre). C API ABI unchanged (constitution II, `LOOMORA_ABI_VERSION` not bumped). No fallback needed (constitution III).
 
@@ -76,19 +76,19 @@ specs/011-nails-wizard/
 core/src/format/model/layout.hpp, layout.cpp   # nailing area entry: stored nails are nailing-area-only (ADR 0044 point 2)
 core/src/format/codec/nails_codec.cpp          # nails.json read and write (unchanged format, new rules on use)
 core/src/format/validate/                      # rules of compute_nails and layouts (dependent fill needs its composition)
-core/src/jobs/jobs.cpp                         # compute_nails checks: composition for picture-dependent fills, no nail list
+core/src/jobs/jobs.cpp                         # compute_nails checks: composition for image-dependent fills, no nail list
 core/src/c_api_placement.cpp                   # run and report: unchanged API, rule of storage documented
 core/src/path/ (request, job)                  # unchanged: Compute path receives the nails from the UI (as today)
 
 ui/modern/windows-winui3/Prototype/Pages/
 ├── NailsPage.xaml, NailsPage.xaml.cs          # NEW: list and wizard (six tabs)
-├── NailsPage.Stage.cs                         # NEW: stage (support, picture, nailing area, nails)
-├── NailsPage.Fills.cs                         # NEW: fill availability by picture type, parameters
+├── NailsPage.Stage.cs                         # NEW: stage (support, image, nailing area, nails)
+├── NailsPage.Fills.cs                         # NEW: fill availability by image type, parameters
 ├── LayoutsPage.*, CompositionPage*.cs, ComputeNailsPage.*   # REMOVED
 ├── JobStage.xaml.cs                           # stage drawing reused where it fits
 ui/modern/windows-winui3/Prototype/Navigation.cs, ShellWindow.xaml   # one Nails entry in Computation
 ui/modern/windows-winui3/Session/
-├── LayoutStore.cs                             # nailing-area-only nails written; picture-dependent not written
+├── LayoutStore.cs                             # nailing-area-only nails written; image-dependent not written
 ├── PlacementRun.cs, ProjectSession.Placement.cs  # run of a fill for a composition, result not stored when dependent
 ├── CompositionFit.cs, JobsEntry.cs            # fit check and job request, as today
 
@@ -97,8 +97,8 @@ tests/ui/automation-ids.md                     # nails.* ids replace layouts.*, 
 tools/gen_ui_scenarios.py, tools/check_ui_logic.py
 
 core/tests/format/                             # nailing-area-only storage, dependent fill without nail list, refusals
-core/tests/jobs/test_jobs.cpp                  # compute_nails composition rule, pruning of picture-dependent jobs
-core/tests/placement/                          # nailing-area-only and picture-dependent runs, determinism (same seed)
+core/tests/jobs/test_jobs.cpp                  # compute_nails composition rule, pruning of image-dependent jobs
+core/tests/placement/                          # nailing-area-only and image-dependent runs, determinism (same seed)
 core/tests/path/test_c_api_path.cpp            # Compute path takes the nails it is given
 tools/gen_field_matrix.py, core/tests/format/field_matrix.json
 tools/check_loomora.py

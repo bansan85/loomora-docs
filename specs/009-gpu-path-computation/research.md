@@ -25,14 +25,14 @@ Owner decisions of 2026-12-06 that shape this document: the GPU engine is Direct
 - **Rationale**: the search is the cost center (about 60 s of the reference computation, against 1.3 s for the admissibility table, spec 006 spike S-P1). The preparation runs once. Moving it adds code and risk for little time. It also removes three problems of the earlier plan: Clipper2 cannot run on the GPU, `image_ops::adjust` uses `double`, `exp` and `pow`, and a GPU preview would not match the CPU bytes.
 - **Consequence**: the GPU receives, once, the canvas the CPU already builds (`GreedyCanvas`), the admissibility bits, the nails and the tables of the layer model. The host canvas still exists at start, so the host memory estimate of spec 006 holds.
 
-## D3 - Arithmetic: integers for the picture, floats for the geometry
+## D3 - Arithmetic: integers for the image, floats for the geometry
 
 - **Decision**:
   - **Exact integers** (as the CPU): the coverage test of a pixel, the sum and count over a segment, the gain, the residual, the error sum, the string length, the tie rule. These use 32-bit integers and a 64-bit emulation (D5). They are order independent, so a parallel reduction gives the exact sum.
   - **Floats** (new on the GPU): the tangent geometry. Exactness is kept where cancellation would hurt: the squared tangent length `D2 - S2` (squared distance minus squared radius sum or difference, doubled units) is computed in exact 64-bit integers, then converted. The offset from the nail centre to the tangent point (a few thousand micrometres at most) is computed in float, rounded half away from zero to whole micrometres, then added to the integer centre. Float error is then about 10^-3 micrometre, so a rounding differs from the CPU only when the exact value is within that of a half micrometre.
   - **Angles**: `atan2` of the HLSL intrinsic, in float, for the arc around the current nail. The arc is at most a few millimetres of string, the error is far below a micrometre.
   - **No `double` in shaders**: HLSL `double` support is optional and its rounding is not specified.
-- **Rationale**: the owner accepts differences ("we will see"). The integer part is where equality is cheap, and it is the part that decides the picture. The float part can change a rounding by 1 micrometre or flip a near tie, which can change one step and the steps after it. The comparison battery measures that (D12).
+- **Rationale**: the owner accepts differences ("we will see"). The integer part is where equality is cheap, and it is the part that decides the image. The float part can change a rounding by 1 micrometre or flip a near tie, which can change one step and the steps after it. The comparison battery measures that (D12).
 - **Not reproducible across GPUs**: float intrinsics are not required to give the same bits on every vendor. FR-007 therefore holds per machine and driver.
 
 ## D4 - Software structure: one interface, two engines

@@ -4,10 +4,10 @@ Each decision lists what was chosen, why, and what was rejected. No open clarifi
 
 ## D1. Offset of a layout on its support
 
-- **Decision**: layout nails stay stored relative to the support centre, as today (no convention change). The offset of the layout (`x_mm`, `y_mm`, mm, stored in `layout.json`) is applied rigidly: when the nails are drawn, when a path is computed, and when containment is checked. Compute nails samples the picture and the outline shifted by minus the offset, so the nails it generates match the image under their final position. The offset belongs to the layout, not to the composition (spec 002 `layout.json`).
+- **Decision**: layout nails stay stored relative to the support centre, as today (no convention change). The offset of the layout (`x_mm`, `y_mm`, mm, stored in `layout.json`) is applied rigidly: when the nails are drawn, when a path is computed, and when containment is checked. Compute nails samples the image and the outline shifted by minus the offset, so the nails it generates match the image under their final position. The offset belongs to the layout, not to the composition (spec 002 `layout.json`).
 - **Why**: the §9.1 convention ("origin at the centre of the support") stays true for every file; FR-023 ("computed at the position of the composition's layout") is met by sampling, not by storing shifted nails.
 - **Rejected**: storing nails at their final position (every move would rewrite the nails); a new origin for each layout (changes the convention of the whole file); an offset on the composition (a layout would then have one offset per composition, and the position would not be a property of the layout).
-- **Consequence**: moving a layout after its nails were generated moves the pattern rigidly; the image is not sampled again. The person regenerates to follow the picture at the new position. Stated in the UI copy.
+- **Consequence**: moving a layout after its nails were generated moves the pattern rigidly; the image is not sampled again. The person regenerates to follow the image at the new position. Stated in the UI copy.
 
 ## D2. Where the compositions are stored
 
@@ -31,10 +31,10 @@ Status: amended on 2026-12-18, the fit and centring members are removed.
 
 ## D5. Pixels: geometry and adjustments in the backend
 
-- **Decision**: the target of a composition is built from the imported picture by the existing `loomora_image_crop_rotate` (geometry) and `loomora_image_adjust` (adjustments), through one builder in `ImageEditPipeline.cs`. Compute nails (the grayscale raster, at most 4096 px a side) and Compute path (the target raster) use that same builder. The path job reads the adjustments of `compositions.<id>` when the request names a composition; a request without one keeps the current behaviour (`images.<id>.adjustments`).
+- **Decision**: the target of a composition is built from the imported image by the existing `loomora_image_crop_rotate` (geometry) and `loomora_image_adjust` (adjustments), through one builder in `ImageEditPipeline.cs`. Compute nails (the grayscale raster, at most 4096 px a side) and Compute path (the target raster) use that same builder. The path job reads the adjustments of `compositions.<id>` when the request names a composition; a request without one keeps the current behaviour (`images.<id>.adjustments`).
 - **Why**: one rule, one place (constitution II); the operations already exist in the backend.
 - **Rejected**: a second builder for Compute nails (two targets that can differ); moving the adjustments only into the UI (the path job would not see them).
-- **Note**: the position and the crop are stored as fractions of the picture, not as stage pixels (see data-model.md). The conversion from stage pixels is presentation only.
+- **Note**: the position and the crop are stored as fractions of the image, not as stage pixels (see data-model.md). The conversion from stage pixels is presentation only.
 
 ## D6. Containment check and drag cost
 
@@ -77,7 +77,7 @@ Status: amended on 2026-12-18, the fit and centring members are removed.
 
 ## D9. UI: one stage, not a copy
 
-- **Decision**: the stage and its controls (drag, crop frame and corners, rulers, zoom, rotation) of the job mode of `ImageEditorWindow` move to a shared control `JobStage`, used by the Composition tab. `ImageEditorWindow` keeps the import mode. The nails are drawn by the existing `NailPicture` and `PlacementPreview` components. The support default (FR-001) is one line in `SupportsPage.xaml.cs`.
+- **Decision**: the stage and its controls (drag, crop frame and corners, rulers, zoom, rotation) of the job mode of `ImageEditorWindow` move to a shared control `JobStage`, used by the Composition tab. `ImageEditorWindow` keeps the import mode. The nails are drawn by the existing `NailImage` and `PlacementPreview` components. The support default (FR-001) is one line in `SupportsPage.xaml.cs`.
 - **Why**: FR-013 asks for the same controls as the Compute path editor, and copying them would create two stages that drift apart.
 - **Rejected**: a copy of the job mode in the new page.
 

@@ -48,7 +48,7 @@ Rules (checked by the backend before any computation, FR-002; the error names th
 - A value outside its range or its set is refused with `LOOMORA_ERR_INVALID_ITEM` and the field name.
 - `edge.high_threshold` below `edge.low_threshold` is refused for both detectors (ADR 0025, point 6; FR-002, open point 6). The page keeps the pair valid whichever detector is chosen: Sobel disables the two thresholds and keeps their values.
 - `targets.interior = true` with `placement` other than `density` or `mesh` is refused (schema).
-- `image` is required when `placement` is `edge`, `density` or `mesh`; a missing picture is refused with `LOOMORA_ERR_INVALID_ITEM` and `field = "image"`. For `outline` it is optional; an id given is kept and pruned like the others (open point 7).
+- `image` is required when `placement` is `edge`, `density` or `mesh`; a missing image is refused with `LOOMORA_ERR_INVALID_ITEM` and `field = "image"`. For `outline` it is optional; an id given is kept and pruned like the others (open point 7).
 - `mesh` needs `targets.interior = true` and `targets.outer = targets.exclusions = false`: the mesh is an inner structure. The page disables the two contour checkboxes for `mesh` and says why.
 - At least one target nailing area must be selected for `outline`, `edge` and `density`.
 - Validation prunes, it does not refuse: an id that names no item is pruned with a warning, and a `compute_nails` object whose `frame`, `layout` or `image` is dangling is dropped as a whole, one warning per dangling id (ADR 0026, point 2). This runs when the entry is validated, not on save.
@@ -69,7 +69,7 @@ Assembled by the UI from the page and from the spec 004 shape and image modules;
 | `width_mm`, `height_mm` | frame dimensions | finite, > 0 |
 | `outline` | resolved outline of the frame | closed polygon, 3 to 100000 vertices, finite, non-degenerate (area > 0), each coordinate at most 1,000,000 mm in absolute value (research R5; `LOOMORA_ERR_INVALID_ITEM`, `field = "outline"` beyond) |
 | `exclusions` | resolved exclusion polygons | each inside the outline (checked by the frame validator, spec 002), each coordinate at most 1,000,000 mm in absolute value (research R5; `field = "exclusions"` beyond) |
-| `gray` | adjusted picture as 8-bit luminance, row 0 at the top | present for `edge`, `density`, `mesh`; side at most 4096; `NULL` for `outline` |
+| `gray` | adjusted image as 8-bit luminance, row 0 at the top | present for `edge`, `density`, `mesh`; side at most 4096; `NULL` for `outline` |
 
 A refusal of `loomora_placement_check` has the message `<field>: <why>`: the JSON name of the first refused member (also written to `field`), then `": "`, then the reason in English, for example `computed_name: a layout of the project already has this name`.
 
@@ -105,7 +105,7 @@ A JSON object, read by the UI to write the text of FR-015. The backend writes it
 - `no_room`: the selected nailing areas have length, but no further nail fits at the minimum distance (for example a support covered by its exclusion zones, with the interior target; or the density placement after 50 consecutive failed iterations).
 - `min_distance`: some candidate nails were dropped because they would be closer than the minimum distance (outline, edge and mesh).
 - `no_edge`: no strong edge is found in the chosen nailing areas (edge placement).
-- `no_detail`: the picture has no structure for the density placement; the nails are spread evenly.
+- `no_detail`: the image has no structure for the density placement; the nails are spread evenly.
 
 `effective_spacing_mm` is present for `mesh` only. `placed_per_nailing_area` lists only the nailing areas that were selected for the run: an unselected nailing area is absent (not 0), and each listed nailing area gives the nails placed in it.
 

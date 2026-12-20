@@ -67,7 +67,7 @@ Refusals, by `loomora_path_validate` and `loomora_path_job_create`:
 - `loomora_path_progress`: unchanged (48 bytes, `reserved` stays 0).
 - `loomora_progress_fn` in `advance`: the CPU engine calls it after each line, as in spec 006. The GPU engine calls it after each batch of lines with the lines done so far (`done` jumps by the batch size). A non-zero return stops the run after the current batch, so Stop takes effect within one second (spec FR-006). The batch is sized by the backend, not by the caller.
 - `loomora_path_job_settings`: the new members of data-model.md ("Result settings").
-- `loomora_path_job_preview`, `loomora_path_job_thumbnail_png`, `loomora_path_job_canvas_png`: same signatures. The picture is drawn on the CPU from the recorded steps with both engines (research D2), so two identical sequences give identical bytes.
+- `loomora_path_job_preview`, `loomora_path_job_thumbnail_png`, `loomora_path_job_canvas_png`: same signatures. The image is drawn on the CPU from the recorded steps with both engines (research D2), so two identical sequences give identical bytes.
 
 ## Threading
 

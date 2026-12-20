@@ -60,7 +60,7 @@ python tools/verify.py ui-full
 
 ## 5. Manual checks (not covered by the scenarios)
 
-1. Create a project, import a picture, choose a support, add nails by hand and by a CSV file, add three spools, save, close the application, double-click the `.loomora` file: the application opens it with everything in place (User Story 1, FR-014).
+1. Create a project, import an image, choose a support, add nails by hand and by a CSV file, add three spools, save, close the application, double-click the `.loomora` file: the application opens it with everything in place (User Story 1, FR-014).
 2. Open a reference project with results; open the workshop, go to a late step, close the application, reopen: it resumes; the file's modification time did not change (User Story 5).
 3. Print the PDF template to a real printer and to "Microsoft Print to PDF" (research D7); a machine with no PDF handler shows the message.
 4. Visit Network, Compute nails, Compute path, Nail positioning, Transfer, Supports (3D), Workshop (Voice mode) and Settings (Voice, Language): the nine features are disabled with their reason, by keyboard; Settings lists them (User Story 6). A manual Narrator pass is not required in this feature.

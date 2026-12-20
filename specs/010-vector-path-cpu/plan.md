@@ -8,7 +8,7 @@
 
 ## Summary
 
-The vector mode draws a solid-shape picture as one continuous sequence of steps with one fill pattern: hatching, triangulation, polygonal patterns (squares, diamonds, honeycomb) or the Eulerian path. The CPU engine computes the sequence and reuses the photographic run for its stop conditions, result, storage and export (spec 006).
+The vector mode draws a solid-shape image as one continuous sequence of steps with one fill pattern: hatching, triangulation, polygonal patterns (squares, diamonds, honeycomb) or the Eulerian path. The CPU engine computes the sequence and reuses the photographic run for its stop conditions, result, storage and export (spec 006).
 
 Nails come from a Motif placement in Compute nails. The motif stores the pattern and its parameters in the layout. Compute path accepts that layout only for that pattern and those parameters (owner's answer of 2026-12-06). A contour layout gets the nails its pattern needs added by the run (FR-019 b). The format changes additively: an optional layout member `motif`, optional result members for added nails and counts, and stop reason 6 `pattern_complete`.
 
@@ -132,7 +132,7 @@ Slices are the input of Phase 2. Each slice writes its tests first, then its cod
 | Slice | Tests written first (not run) | Code (proposed) |
 |---|---|---|
 | A. Format | `core/tests/format/test_motif_member.cpp`: `test_layout_motif_round_trips`, `test_motif_rejects_unknown_member`, `test_result_added_nails_round_trip`, `test_stop_reason_6_round_trips`, `test_format_stays_1_0` | `core/src/format` |
-| B. Motif placement | `core/tests/placement/test_motif.cpp`: `test_hatching_lines_are_centred_and_step_apart`, `test_hatching_parts_stop_at_holes`, `test_hatching_drops_short_parts`, `test_triangulation_ignores_picture_density`, `test_triangulation_outline_sides_are_edges`, `test_squares_spacing_equals_cell_size`, `test_diamonds_edge_within_one_micrometre`, `test_honeycomb_edge_equals_cell_size`, `test_motif_refuses_empty_result`, `test_motif_refuses_above_cap`, `test_motif_is_deterministic` | `core/src/placement/motif.*` |
+| B. Motif placement | `core/tests/placement/test_motif.cpp`: `test_hatching_lines_are_centred_and_step_apart`, `test_hatching_parts_stop_at_holes`, `test_hatching_drops_short_parts`, `test_triangulation_ignores_image_density`, `test_triangulation_outline_sides_are_edges`, `test_squares_spacing_equals_cell_size`, `test_diamonds_edge_within_one_micrometre`, `test_honeycomb_edge_equals_cell_size`, `test_motif_refuses_empty_result`, `test_motif_refuses_above_cap`, `test_motif_is_deterministic` | `core/src/placement/motif.*` |
 | C. Pattern strings | `core/tests/path/test_vector_pattern.cpp`: `test_hatching_strings_join_two_nails`, `test_lattice_edges_inside_shape_only`, `test_missing_end_nail_leaves_string_out`, `test_outline_sides_join_consecutive_nails` | `core/src/path/vector_pattern.*` |
 | D. Route | `core/tests/path/test_vector_route.cpp`: `test_zigzag_visits_each_part_once`, `test_pairing_is_deterministic`, `test_shared_duplicate_edge_counted_once`, `test_euler_walk_draws_every_string`, `test_joining_strings_counted_as_added` | `core/src/path/vector_route.*` |
 | E. Run | `core/tests/path/test_vector_run.cpp`: `test_gpu_engine_refused`, `test_photograph_refused`, `test_parameter_mismatch_names_parameter`, `test_motif_of_other_pattern_refused`, `test_pattern_complete_reports_6`, `test_stop_keeps_strings_drawn`, `test_same_input_same_sequence` | `core/src/path/request.cpp`, `job.cpp` |
@@ -189,7 +189,7 @@ Open items:
   4. Stop reason 6 `pattern_complete`.
   5. Format version: stays 1.0, no bump (owner decision).
   6. Joining strings are new strings, counted in `added_strings` (O-6, option A). Every pattern except the Eulerian path adds the nails it needs on a contour layout, and keeps the layout's nails (O-5, option A).
-  7. Amendment: ADR 0037 point 3 (the engine accepts vector runs on the CPU, and the Compute path page keeps `VectorDelivered` false) and spec 006 FR-018 (the vector picture type is delivered by spec 010).
+  7. Amendment: ADR 0037 point 3 (the engine accepts vector runs on the CPU, and the Compute path page keeps `VectorDelivered` false) and spec 006 FR-018 (the vector image type is delivered by spec 010).
 - **Consequences**: Files written before this change may stop opening. This is accepted during development (owner decision). compute.json and the `.loomora` schema change in the docs submodule.
 - **Alternatives**: The options of O-5 and O-6, not chosen.
 

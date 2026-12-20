@@ -6,7 +6,7 @@ Phase 0 output. Each decision names the requirement it answers and the alternati
 
 - **Decision**: iterative greedy line search (requirements §5.2, item 1). The error is the squared residual `E = Σ m_p r_p²` over the mask `m` (D2). A candidate segment with coverage `c_p` has gain `ΔE = Σ m_p (2 c_p r_p − c_p²)`; the best candidate is applied when `ΔE > 0`, then `r_p ← r_p − c_p` and `E ← E − ΔE` exactly.
 - **Rationale**: every accepted line lowers the error, so SC-005 holds by construction; the arithmetic is exact in integers (D3); it is the "error reduction" of §5.2 step 3 made precise.
-- **Alternative rejected**: the plain sum of covered darkness of §5.2 step 3. It favours long segments and does not guarantee that the picture improves.
+- **Alternative rejected**: the plain sum of covered darkness of §5.2 step 3. It favours long segments and does not guarantee that the image improves.
 - **OWNER**: the error threshold is reported as `100 × sqrt(E / E0)` (relative RMS error), so that the page's "Error threshold (%)" reads as a percentage of the initial error.
 
 ## D2 - Canvas, target and darkness

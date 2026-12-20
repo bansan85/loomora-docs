@@ -4,9 +4,9 @@
 
 Each entry gives the decision, the reason and the alternatives. No `NEEDS CLARIFICATION` is left open in the plan.
 
-## R1. Picture-dependent nails are computed by the placement run, not by the path engine
+## R1. Image-dependent nails are computed by the placement run, not by the path engine
 
-**Decision**: the UI asks `loomora_placement_run` for the nails of a picture-dependent fill, with the picture of the composition (as edited), the nailing area offset and the fill settings. The result is kept in memory for the run. The UI passes it to Compute path as it passes nailing area nails today.
+**Decision**: the UI asks `loomora_placement_run` for the nails of an image-dependent fill, with the image of the composition (as edited), the nailing area offset and the fill settings. The result is kept in memory for the run. The UI passes it to Compute path as it passes nailing area nails today.
 
 **Reason**: the run contract already returns the nails in a handle, and the caller decides what to store (`c_api_placement.cpp`: "the caller keeps its layout as it was"). Correction (T006): the path request does not receive its nails from the caller. The path job reads the nails of the project layout (`core/src/path/check.cpp`). Task T013 adds an optional `nails` member to the request. No C signature changes (constitution II).
 
@@ -14,13 +14,13 @@ Each entry gives the decision, the reason and the alternatives. No `NEEDS CLARIF
 
 **Verified in T006**: the path job reads the layout nails. The test `core/tests/path/test_c_api_path.cpp` checks that it uses exactly those nails. Task T013 adds the `nails` member.
 
-## R2. Storage of picture-dependent nails: none
+## R2. Storage of image-dependent nails: none
 
-**Decision**: nothing is stored for a picture-dependent fill (ADR 0044, point 3). Generate nails writes the settings in `compute_nails` only.
+**Decision**: nothing is stored for an image-dependent fill (ADR 0044, point 3). Generate nails writes the settings in `compute_nails` only.
 
-**Reason**: the placement is deterministic (ADR 0034: same picture, settings and seed, same nails). A stored copy would need rewriting at each change of the picture or its adjustments.
+**Reason**: the placement is deterministic (ADR 0034: same image, settings and seed, same nails). A stored copy would need rewriting at each change of the image or its adjustments.
 
-**Alternatives**: a per-composition nails file or a nails member in `compute.json` (rejected: invalidation on every picture change). Measured cost of recomputation is the reason to revisit, not a reason to store now.
+**Alternatives**: a per-composition nails file or a nails member in `compute.json` (rejected: invalidation on every image change). Measured cost of recomputation is the reason to revisit, not a reason to store now.
 
 ## R3. Nailing-area-only nails stay in the layout
 
@@ -33,7 +33,7 @@ Each entry gives the decision, the reason and the alternatives. No `NEEDS CLARIF
 ## R4. Format: layout nails are nailing-area-only, compute_nails refers to its composition
 
 **Decision**:
-- `compute_nails` of a picture-dependent placement (`edge` with a photograph or solid shapes, `density`, `mesh` with contours, `motif`) requires its `composition` member, and holds no nail list.
+- `compute_nails` of an image-dependent placement (`edge` with a photograph or solid shapes, `density`, `mesh` with contours, `motif`) requires its `composition` member, and holds no nail list.
 - The rules of `jobs.cpp` (`check_compute_nails`) and of the validator enforce this for new saves.
 - `layout.schema.json` and `compute.schema.json` are updated in the submodule, on a docs branch (constitution VIII).
 
@@ -43,7 +43,7 @@ Each entry gives the decision, the reason and the alternatives. No `NEEDS CLARIF
 
 ## R5. Old files: no conversion, no forced refusal
 
-**Decision**: a file written before this change is loaded when it still passes the rules above. Its layout nails for a picture-dependent fill are ignored: the page shows the fill as "recomputed on use" and does not read those nails. No conversion is written.
+**Decision**: a file written before this change is loaded when it still passes the rules above. Its layout nails for an image-dependent fill are ignored: the page shows the fill as "recomputed on use" and does not read those nails. No conversion is written.
 
 **Reason**: the owner accepts that old files may become unreadable (ADR 0044, point 6). Forcing a refusal would need a version bump or a new rule that no current file breaks, which adds work for no benefit.
 
@@ -51,7 +51,7 @@ Each entry gives the decision, the reason and the alternatives. No `NEEDS CLARIF
 
 ## R6. Fill availability is a rule of the core, the page only shows it
 
-**Decision**: the availability table of the spec (picture type against fill) is written once, in the core (`placement/params.cpp` or a new table next to it), and the page reads it through the existing check call. The page does not hold its own copy of the rule.
+**Decision**: the availability table of the spec (image type against fill) is written once, in the core (`placement/params.cpp` or a new table next to it), and the page reads it through the existing check call. The page does not hold its own copy of the rule.
 
 **Reason**: constitution II (no rule in the UI). A second copy would drift.
 

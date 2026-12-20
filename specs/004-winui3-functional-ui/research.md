@@ -8,7 +8,7 @@ All unknowns of the Technical Context are resolved below. Each decision has its 
 - **Rationale**: constitution principles I and II; functional parity of every UI (§2.2.1) needs one implementation; the logic is testable without a display, which is what makes the test battery cheap and reliable. The prototype already holds some logic in C# (`ShapeOutline`, `WorkshopUnweave`, `ImageEdit` maths): it moves.
 - **Alternatives**: logic in C# now, move later (rejected: duplicated work, `check_ui_logic.py` fails, risk that parity never happens); a managed library shared by C# UIs only (rejected: not usable by the other UIs).
 
-## D2 - Picture decode and encode
+## D2 - Image decode and encode
 
 - **Decision**: the UI decodes and encodes with the Windows imaging API (system service) and hands the backend raw RGBA8 buffers for the pixel operations, and encoded bytes (original source, PNG target, PNG thumbnail) to the existing `loomora_editor_add_image`, which already strips metadata.
 - **Rationale**: PNG, JPEG and WebP codecs are not in the backend and ADR 0022 limits its dependencies; decoding is a platform service, not application logic; the pixel maths (brightness, contrast, gamma, blur, grayscale, threshold, inversion, crop, rotation, thumbnail scaling, type detection) are in the backend and so identical on every UI.
@@ -93,12 +93,12 @@ The project must keep the parameters of the Compute nails and Compute path pages
 
 ## D15 - Prototype code reuse
 
-- **Decision**: pages, dialogs, `Notice`, navigation, previews, `StageCanvas`, `NailPicture`, spool icons and the editor window stay (they are presentation); `SampleData`, `ProjectState` (replaced by the session), and the logic classes named in D1 are removed. Notices for "not connected" are removed from every working page (FR-030) and kept only for errors and confirmations.
+- **Decision**: pages, dialogs, `Notice`, navigation, previews, `StageCanvas`, `NailImage`, spool icons and the editor window stay (they are presentation); `SampleData`, `ProjectState` (replaced by the session), and the logic classes named in D1 are removed. Notices for "not connected" are removed from every working page (FR-030) and kept only for errors and confirmations.
 - **Rationale**: the owner reviewed the interface; the change must not redraw it.
 
 ## D16 - Fallbacks that remain (principle III)
 
-- **Decision**: two run-time, per-case fallbacks, each declared in `docs/implementation/validation/fallbacks.json` and listed in §2.3: **WebP import** (the Pictures service asks the imaging API whether a WebP decoder exists; where it does not, which is Windows 10 1809 without the extension, only the WebP choice is disabled with its reason) and **direct printing** (the Printing service checks for a PDF handler; where none exists, only "Print" is disabled; "Export PDF" stays). Speech recognition and narration are scope decisions, not fallbacks.
+- **Decision**: two run-time, per-case fallbacks, each declared in `docs/implementation/validation/fallbacks.json` and listed in §2.3: **WebP import** (the Images service asks the imaging API whether a WebP decoder exists; where it does not, which is Windows 10 1809 without the extension, only the WebP choice is disabled with its reason) and **direct printing** (the Printing service checks for a PDF handler; where none exists, only "Print" is disabled; "Export PDF" stays). Speech recognition and narration are scope decisions, not fallbacks.
 - **Rationale**: the project rule "apply a fallback only to the problematic case, use the modern version everywhere else", and principle III.
 - **Alternatives**: disable WebP or printing for everyone (rejected by the rule); no declaration (rejected by principle III).
 

@@ -1,4 +1,4 @@
-# Implementation Plan: Nails at the singular points of the picture
+# Implementation Plan: Nails at the singular points of the image
 
 **Branch**: `008-singular-point-nails` (merged into master at 13315aa) | **Date**: 2026-11-28 | **Spec**: [spec.md](spec.md)
 
@@ -6,7 +6,7 @@
 
 ## Summary
 
-The placement "Along the contour of the shape" (renamed from "Along the singular points of the image", owner decision 2026-12-01; before that "Along the strong edges of the image", owner decision 4B) stops placing nails along the outline. It finds the singular points of the picture and puts one nail on each, keeping those inside the layout (outline included, exclusion zones excluded). For Solid shapes, the singular points are the sharp corners of the shape outlines (strength `-dot`, larger = sharper turn) and the curvature extrema of their smooth parts (bumps, rounded tips), found on the flat-colour mask with integer turn tests; an extremum next to a corner is dropped. Sharp corners rank above curvature extrema; within each class, the strength is `-dot` (larger = sharper turn). When there are fewer singular points than requested nails, the missing nails are spread along the outline of the shape, on its part inside the layout, by the outline rule (equal arc length, layout minimum distance), for Solid shapes and Photographs. For a Photograph, that outline comes from the picture converted to black and white at `edge.black_white_threshold` (default: the Otsu value computed by the core). For a Photograph, they are the corners of the chosen edge map, found with a Harris-type response on the picture's gradients. The nailing areas of each placement are no longer chosen on the page: they follow the placement (spec FR-012), so the stored `targets` member goes. The detection is integer-only, so the same inputs always give the same nails. New work items: the Otsu default function in the core (additive C API) and the threshold control in every UI (the WinUI 3 page is the only one today).
+The placement "Along the contour of the shape" (renamed from "Along the singular points of the image", owner decision 2026-12-01; before that "Along the strong edges of the image", owner decision 4B) stops placing nails along the outline. It finds the singular points of the image and puts one nail on each, keeping those inside the layout (outline included, exclusion zones excluded). For Solid shapes, the singular points are the sharp corners of the shape outlines (strength `-dot`, larger = sharper turn) and the curvature extrema of their smooth parts (bumps, rounded tips), found on the flat-colour mask with integer turn tests; an extremum next to a corner is dropped. Sharp corners rank above curvature extrema; within each class, the strength is `-dot` (larger = sharper turn). When there are fewer singular points than requested nails, the missing nails are spread along the outline of the shape, on its part inside the layout, by the outline rule (equal arc length, layout minimum distance), for Solid shapes and Photographs. For a Photograph, that outline comes from the image converted to black and white at `edge.black_white_threshold` (default: the Otsu value computed by the core). For a Photograph, they are the corners of the chosen edge map, found with a Harris-type response on the image's gradients. The nailing areas of each placement are no longer chosen on the page: they follow the placement (spec FR-012), so the stored `targets` member goes. The detection is integer-only, so the same inputs always give the same nails. New work items: the Otsu default function in the core (additive C API) and the threshold control in every UI (the WinUI 3 page is the only one today).
 
 ## Technical Context
 
@@ -22,11 +22,11 @@ The placement "Along the contour of the shape" (renamed from "Along the singular
 
 **Project Type**: library (core) with one new placement module, plus the page of one UI.
 
-**Performance Goals**: none set in the spec. The quickstart records the run time of one placement on a reference picture; no gate.
+**Performance Goals**: none set in the spec. The quickstart records the run time of one placement on a reference image; no gate.
 
 **Constraints**: integer arithmetic only in the detection (no floating point), as in `edges.cpp` and ADR 0034 (integer micrometres): the output is deterministic (spec FR-008, SC-005). No seed.
 
-**Scale/Scope**: the picture is the adjusted luminance raster of the placement. Nail counts 5 to 100,000 (existing limits).
+**Scale/Scope**: the image is the adjusted luminance raster of the placement. Nail counts 5 to 100,000 (existing limits).
 
 ## Constitution Check
 
@@ -67,7 +67,7 @@ specs/008-singular-point-nails/
 
 ```text
 core/src/placement/
-├── singular.hpp / singular.cpp   NEW: singular points of a picture (Solid shapes: sharp corners and curvature extrema; Photograph: corners), ranked; the outline fill (FR-007a) reuses `place_on_contour` and `allocate_by_length` of outline.hpp; the Photograph fill outline comes from the threshold (R10)
+├── singular.hpp / singular.cpp   NEW: singular points of an image (Solid shapes: sharp corners and curvature extrema; Photograph: corners), ranked; the outline fill (FR-007a) reuses `place_on_contour` and `allocate_by_length` of outline.hpp; the Photograph fill outline comes from the threshold (R10)
 ├── placement.cpp                 method_of: edge method replaced by singular; reason no_singular; mesh keeps contour nodes
 ├── outline.cpp                   place_edge (equal mass along the outline) removed; place_outline unchanged
 ├── params.cpp / params.hpp       nailing areas derived from the placement; the targets member is no longer read
@@ -79,7 +79,7 @@ core/tests/placement/test_params.cpp, test_mesh*.cpp, test_outline.cpp, test_vec
 core/tests/jobs/test_jobs.cpp            targets ignored, never written
 core/tests/format/field_matrix.json      regenerated by tools/gen_field_matrix.py
 tools/gen_placement_vectors.py, gen_field_matrix.py, gen_ui_scenarios.py, check_loomora.py   no targets member
-tests/ui/automation-ids.md, tests/ui/scenarios/*.json   three checkboxes removed; the four placement labels as in FR-012 of the spec: "Nails evenly spaced around the outline", "Along the contour of the shape" (renamed from "Along the singular points of the image"), "Nails denser where the picture is dark", "Nails on a regular grid across the shape"
+tests/ui/automation-ids.md, tests/ui/scenarios/*.json   three checkboxes removed; the four placement labels as in FR-012 of the spec: "Nails evenly spaced around the outline", "Along the contour of the shape" (renamed from "Along the singular points of the image"), "Nails denser where the image is dark", "Nails on a regular grid across the shape"
 ui/modern/windows-winui3/Prototype/Pages/ComputeNailsPage.xaml (+ .cs)   checkboxes removed; threshold number box (Photograph only); label renamed
 ui/modern/windows-winui3/Session/JobsEntry.cs                            targets default removed
 core/include/loomora_placement.h                                       additive Otsu default function (T017d; no ABI bump)

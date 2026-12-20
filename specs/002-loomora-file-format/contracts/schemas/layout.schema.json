@@ -217,7 +217,7 @@
       ],
       "properties": {
         "nails": {
-          "description": "Nailing-area-only nails (ADR 0044): the nails of the layout nailing area, written by the outline and grid fills. A picture-dependent fill stores no nails here, and a reader ignores any nails it finds for such a fill.",
+          "description": "Nailing-area-only nails (ADR 0044): the nails of the layout nailing area, written by the outline and grid fills. An image-dependent fill stores no nails here, and a reader ignores any nails it finds for such a fill.",
           "type": "array",
           "items": {
             "type": "object",
@@ -256,7 +256,7 @@
               },
               "corner": {
                 "type": "boolean",
-                "description": "Sharp corner of the picture contour, placed by a motif placement (spec 010, ADR 0043). Written only when true. Absent: false."
+                "description": "Sharp corner of the image contour, placed by a motif placement (spec 010, ADR 0043). Written only when true. Absent: false."
               },
               "label": {
                 "type": "string",

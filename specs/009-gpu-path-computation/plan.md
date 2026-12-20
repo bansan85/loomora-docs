@@ -24,7 +24,7 @@ The "GPU" choice of the Compute path page works end to end. A second engine, `Gp
 
 **Performance Goals**: SC-001, 5 times faster than the CPU on the reference computation (first target, confirmed by spike S-G1 and by the final measurement). SC-007, at most one CPU wait per 10 lines.
 
-**Constraints**: picture arithmetic in exact integers, tangent geometry in float, no `double` in shaders (research D3). No CPU wait inside the line loop (research D6). Dispatches bounded (research D7). One GPU buffer at most 128 MB (research D10). Backend stays strict C++11 on every target.
+**Constraints**: image arithmetic in exact integers, tangent geometry in float, no `double` in shaders (research D3). No CPU wait inside the line loop (research D6). Dispatches bounded (research D7). One GPU buffer at most 128 MB (research D10). Backend stays strict C++11 on every target.
 
 **Scale/Scope**: nails from 2 to about 16,000 and canvas up to 33.5 million pixels on the GPU. Above that, or when the CPU is faster, the CPU engine (spec 006 allows up to 100,000 nails).
 
