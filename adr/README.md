@@ -81,12 +81,12 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0034 | deterministic nail placement: integer micrometres, own generator, no transcendental function (accepted) |
 | 0035 | compositions in `compute.json`: kept when incomplete (exception to 0026), result snapshot, `loomora_composition_fit_check`; `LOOMORA_ABI_VERSION` stays 1 (accepted) |
 | 0036 | singular-point nails: the `targets` member removed (point 1 of 0028, fixed nailing areas per placement), `edge.black_white_threshold` added (accepted) |
-| 0037 | amendment of 0026: `compute_path.mode` follows the picture of the composition (`vector` for solid shapes), no picture type control on the Compute path page (accepted) |
+| 0037 | amendment of 0026: `compute_path.mode` follows the image of the composition (`vector` for solid shapes), no image type control on the Compute path page (accepted) |
 | 0038 | amendment of 0029 and 0033: optional `offset_mm` member of the `layouts` entries of `compute.json`, no version bump (proposed, pending owner validation) |
 | 0039 | amendment of 0026: Compute path transparency layers over the support colour, spool diameter per step, `compute_path.string_diameter_mm` and `compute_path.contrast` not required and ignored when present, no version bump (proposed, pending owner validation) |
 | 0040 | amendment of 0039: the transparency of a Compute path job is the spool's opacity, `compute_path.transparency` removed from `compute.json` and from the path request, the job result reports `opacity` (accepted) |
 | 0041 | GPU compute with Direct3D 12 and HLSL kernels loaded at run time, the exception to principle I for the kernels (accepted) |
 | 0042 | vector mode: Motif placement, optional layout member `motif`, result counts and stop reason 6, format stays 1.0, amends 0037 point 3, 0028 point 2 and spec 006 FR-018 (proposed, pending owner validation) |
 | 0043 | motif corner nails: optional nail member `corner` in `nails.json`, never paired by a vector run, amends 0042 point 2 and 0028 (accepted) |
-| 0044 | nailing areas shared, picture-dependent nails per composition and recomputed on use, one Nails page, amends 0033 points 1 to 3 and 6 and 0035 points 1 and 4, format stays 1.0, files saved before are not converted (accepted) |
+| 0044 | nailing areas shared, image-dependent nails per composition and recomputed on use, one Nails page, amends 0033 points 1 to 3 and 6 and 0035 points 1 and 4, format stays 1.0, files saved before are not converted (accepted) |
 | 0045 | path strings drawn as tangents between the effective circles, nails in the preview, thumbnails and real-size drawing, new function `loomora_path_job_segments` (proposed, pending owner validation) |

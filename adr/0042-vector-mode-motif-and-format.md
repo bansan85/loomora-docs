@@ -7,7 +7,7 @@
 
 ## Context
 
-Spec 006 FR-018 and ADR 0037 point 3 say that the vector picture type is not delivered and that the engine refuses `vector`. Spec 010 delivers it. A vector run draws a solid-shape picture as one continuous sequence of steps with one fill pattern: hatching, triangulation, polygonal patterns or the Eulerian path. The run reuses the stop conditions, the result and the storage of the photographic run of spec 006.
+Spec 006 FR-018 and ADR 0037 point 3 say that the vector image type is not delivered and that the engine refuses `vector`. Spec 010 delivers it. A vector run draws a solid-shape image as one continuous sequence of steps with one fill pattern: hatching, triangulation, polygonal patterns or the Eulerian path. The run reuses the stop conditions, the result and the storage of the photographic run of spec 006.
 
 The nails of a pattern come from a **Motif placement** in the Nails page. The placement stores the pattern and its parameters in the layout, which makes it a motif layout. A layout placed along the contour of the shape is a contour layout. A run on a contour layout adds the nails that its pattern needs (FR-019).
 
@@ -30,7 +30,7 @@ The format needs three additions: the motif of a layout, the counts of a vector 
 ## Amendments
 
 - **ADR 0037 point 3.** The engine computes vector runs on the CPU for the engine choices `auto` and `cpu`. The choice `gpu` is refused with the reason "vector runs on the CPU only" (FR-014). The Compute path page sets `VectorDelivered` to true, so a solid-shapes composition is computed in the `vector` mode on that page.
-- **Spec 006 FR-018.** The vector picture type is delivered by spec 010. The Compute path page shows it as on (`VectorDelivered` true).
+- **Spec 006 FR-018.** The vector image type is delivered by spec 010. The Compute path page shows it as on (`VectorDelivered` true).
 - **ADR 0028 point 2.** Triangulation takes the object `triangulation` with the member `spacing_mm` (default 10). Spec 010 gives triangulation this parameter (spec 010, Fill Pattern Parameters). The rule that triangulation takes no object no longer holds.
 
 ## Consequences

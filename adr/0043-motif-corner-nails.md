@@ -15,7 +15,7 @@ The outline of a solid shape must pass through every corner of the shape. Otherw
 
 1. **Layout nail member `corner`.** The nail object of a layout in `nails.json` gets the optional boolean member `corner`. It is written only when true. When absent, the nail is an ordinary nail (false). Any other type is refused. Development phase: the format may change without a version bump and without migration. The format version stays 1.
 
-2. **Corner nails of a motif placement.** The motif placement of hatching adds a nail on each sharp corner of the picture contours, the outer contour and the holes. Corners are found on the traced pixel outline, with the sharp corner test of `collect_corners` in `core/src/placement/singular.cpp` (4-pixel arm, 30 degrees). Each corner nail has `corner` true. Its kind is `boundary` on the outer contour and `exclusion_boundary` on a hole.
+2. **Corner nails of a motif placement.** The motif placement of hatching adds a nail on each sharp corner of the image contours, the outer contour and the holes. Corners are found on the traced pixel outline, with the sharp corner test of `collect_corners` in `core/src/placement/singular.cpp` (4-pixel arm, 30 degrees). Each corner nail has `corner` true. Its kind is `boundary` on the outer contour and `exclusion_boundary` on a hole.
 
 3. **The run keeps corner nails out of the pairs.** The vector run never pairs a corner nail in a hatching part. The outline of the run keeps every nail, corners included.
 
