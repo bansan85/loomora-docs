@@ -56,7 +56,7 @@ python tools/verify.py all
 python tools/verify.py ui-full
 ```
 
-`ui-full` runs only the long scenarios, on a Windows host with an interactive desktop: `ui-test-large-project` (`--timeout 1800`) and `ui-test-lossy-double` (it first builds the test-double build with `python tools/build.py windows modern --ui-test-double`, then runs with `--double-exe build/windows-modern-testdouble/net10-x64/Loomora.WinUI.exe`); it takes over an hour. When `ui-test-large-project` needs the regular executable and it is missing, the mode first builds it with `python tools/build.py windows modern` (own line, time and exit code; a failed build makes the step `FAIL`). Like `all` and `full`, it runs only when the owner asks for it.
+`ui-full` runs only the long scenarios, on a Windows host with an interactive desktop: `ui-test-large-project` (`--timeout 1800`) and `ui-test-lossy-double` (it first builds the test-double build with `python tools/build.py windows modern --ui-test-double`, then runs with `--double-exe build/windows-modern-testdouble/net11-x64/Loomora.WinUI.exe`); it takes over an hour. When `ui-test-large-project` needs the regular executable and it is missing, the mode first builds it with `python tools/build.py windows modern` (own line, time and exit code; a failed build makes the step `FAIL`). Like `all` and `full`, it runs only when the owner asks for it.
 
 ## 5. Manual checks (not covered by the scenarios)
 
