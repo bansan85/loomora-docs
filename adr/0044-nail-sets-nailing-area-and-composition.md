@@ -5,6 +5,8 @@
 - **Amends**: ADR 0033 points 1 to 3 and 6, ADR 0035 points 1 and 4, ADR 0038 (no change to the offset itself)
 - **Spike / requirement**: spec `specs/011-nails-wizard` (in the main repository), its FR-001 to FR-022
 
+> **Points 1, 3 and 5 amended by ADR 0046 (2026-12-22).** The Nails page is replaced by the String tab, and the Supports and Images pages gain their sub-tabs (point 1). Image-dependent nails are still not stored: the fill is an anchored rule of the image, `images.<id>.anchored`, and an anchored run stores its nails in its result (point 3). The format rule of point 5 is replaced by the exclusive nail sources of ADR 0046. The text below is kept as it was.
+
 ## Context
 
 The Nails page holds that job. It replaces the three pages: Nail layouts, Composition and Compute nails. A layout stores its nailing area and its nails. Generate nails replaces the nails of the layout, so a layout shared by two compositions cannot hold nails that depend on their images.

@@ -6,6 +6,8 @@
 
 > Amended (2026-12-18): the fit and centring members of a composition are removed. The composition keeps its image crop and its adjustments.
 
+> **Points 1, 3 and 6 amended by ADR 0046 (2026-12-22).** A composition is a String: `strings` and `next_string_id` replace `compositions` and `next_composition_id`, and the top-level `compute_path` and the `composition` member are removed (point 1). The exception to pruning covers Strings, with the warning `jobs.string_incomplete` (point 3). The result snapshot is the member `string` (point 6). The text below is kept as it was.
+
 ## Context
 
 Spec 007 adds a Composition tab (WinUI 3 only, FR-036). The Composition tab was merged into the Nails page by spec 011 (ADR 0044), and the composition rules of this ADR still hold. A composition is a named project item that combines a support, a nail layout placed on that support, and an image with its geometry and adjustments. The Nails page and Compute path take a composition as their input, and a result records the composition it was computed with (FR-030), so that editing a composition never silently changes an existing result.
