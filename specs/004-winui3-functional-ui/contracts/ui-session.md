@@ -57,7 +57,7 @@ Results, layouts and frames that depend on a 3D frame are listed read-only and a
 
 | Service | Role |
 |---|---|
-| Pictures | decode PNG, JPEG, WebP to RGBA8; encode PNG for the target and thumbnail; keep the original bytes as source |
+| Images | decode PNG, JPEG, WebP to RGBA8; encode PNG for the target and thumbnail; keep the original bytes as source |
 | Pickers | open, save, folder and printer pickers (window handle supplied) |
 | Printing | PDF to the chosen printer through the shell (research D7) |
 | Clock and random | UTC time and 16 random bytes |

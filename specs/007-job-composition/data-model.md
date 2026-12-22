@@ -10,14 +10,12 @@
 | `name` | string | Required; 1 to 256 bytes of UTF-8; unique in the project (FR-018). |
 | `frame` | id | The support: the frame of `layout`, set from it so that the two always agree. Must be a 2D frame (3D is out of scope). |
 | `layout` | id | The nail layout. Must exist. Its offset (`x_mm`, `y_mm`, spec 002 `layout.json`) is the position (x, y) of the composition; the layout must fit its support: refusal otherwise (FR-011). |
-| `image` | id | The picture. Must exist. |
+| `image` | id | The image. Must exist. |
 | `geometry.rotation` | degrees | Finite; normalised to [0, 360) when saved. |
 | `geometry.flip_horizontal`, `geometry.flip_vertical` | bool | Mirror. |
 | `geometry.zoom` | percent | 5 to 2000 (the Size slider is logarithmic, FR-013). |
-| `geometry.pan` | `{x, y}` as fractions of the picture | Finite. Independent of the stage size. |
-| `geometry.crop` | `{left, top, width, height}` as fractions of the picture after rotation | `width` and `height` at least 16 px of the source picture (FR-013, minimum size); the origin and the frame may lie outside the picture (left and top from -10 to 10, width and height from 0 (excluded) to 10); the uncovered part is transparent in the target and gives no nail. |
-| `geometry.fit` | `"rectangular"` or `"circular"` | Closed list (D3). |
-| `geometry.centring` | `"subject"`, `"frame"` or `"manual"` | Closed list (D3). |
+| `geometry.pan` | `{x, y}` as fractions of the image | Finite. Independent of the stage size. |
+| `geometry.crop` | `{left, top, width, height}` as fractions of the image after rotation | `width` and `height` at least 16 px of the source image (FR-013, minimum size); the origin and the frame may lie outside the image (left and top from -10 to 10, width and height from 0 (excluded) to 10); the uncovered part is transparent in the target and gives no nail. |
 | `adjustments` | object | Same keys and ranges as `images.<id>.adjustments` (ADR 0025, ranges as amended by ADR 0026): `brightness` −100 to 100, `contrast` −100 to 100, `gamma` 0.1 to 3, `blur` 0 to 10, `threshold` integer 0 to 255 present only while the step is on, `grayscale` bool, `invert` bool, `invert_mode` `auto` or `manual`. |
 
 **Derived state (not stored)**: `complete`, or `incomplete` with one reason: `missing_frame`, `missing_layout`, `missing_image`, `layout_outside` (the layout no longer fits its support, for instance after a support change). An incomplete composition is kept (D4) and cannot be computed.
@@ -28,7 +26,7 @@ Nails stay relative to the support centre (D1). The offset of the layout (`x_mm`
 
 ### Support, Image (existing)
 
-Unchanged. `images.<id>.adjustments` keeps the picture type (`type`, `mode`) and the adjustments used as starting values of a new composition (spec assumption). Its adjustments are no longer the ones a job uses when the job names a composition.
+Unchanged. `images.<id>.adjustments` keeps the image type (`type`, `mode`) and the adjustments used as starting values of a new composition (spec assumption). Its adjustments are no longer the ones a job uses when the job names a composition.
 
 ### Compute nails parameters (existing `compute_nails`, additive member)
 

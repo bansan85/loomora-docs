@@ -4,6 +4,8 @@
 - **Date**: 2026-11-25
 - **Spike / requirement**: spec 002 (`.loomora` format: `specs/002-loomora-file-format/contracts/project-format.md`, `contracts/schemas/compute.schema.json`), FR-020 (extension entries); spec `specs/004-winui3-functional-ui` (in the main repository), FR-022, FR-034
 
+> **The single `compute_path` amended by ADR 0046 (2026-12-22).** The compute parameters of a path belong to each String (`strings.<id>.compute`). The top-level `compute_path` member is removed, and no code reads it. The other points of this record are unchanged. The text below is kept as it was.
+
 ## Context
 
 ADR 0025 stored the compute parameters in the extension entry `x-loomora/jobs.json`, so that the format would not change: no new byte-level rule, no new schema and no new checker rule (rejected alternative B of that record). The owner now authorises the change: the parameters are the product's own data, and an entry of the reserved product namespace must not depend on a reader's extension mechanism. A light project keeps the layouts and the images that the parameters point to, so the parameters are kept in a light project too.

@@ -27,9 +27,7 @@
         "flip_vertical": false,
         "zoom": 120.0,
         "pan": { "x": 0.05, "y": -0.02 },
-        "crop": { "left": 0.1, "top": 0.1, "width": 0.8, "height": 0.8 },
-        "fit": "circular",
-        "centring": "subject"
+        "crop": { "left": 0.1, "top": 0.1, "width": 0.8, "height": 0.8 }
       },
       "adjustments": {
         "brightness": 10, "contrast": 0, "gamma": 1.0, "blur": 0,

@@ -129,7 +129,7 @@ Rules V1 to V6 come from the owner's notes. Texts with `<...>` are filled in at 
 | Code | Rule | Checked at | Reason text |
 |---|---|---|---|
 | `gpu_engine` | Engine GPU is refused for a vector request (FR-014). | Run | vector runs on the CPU only |
-| `not_solid_shapes` | The picture is a photograph (FR-013, ADR 0037). | Compute nails, run | the picture is not solid shapes |
+| `not_solid_shapes` | The image is a photograph (FR-013, ADR 0037). | Compute nails, run | the image is not solid shapes |
 | `no_solid_shape` | The layout has no outline inside it. | Run | no solid shape lies in the layout |
 | `no_nail_in_shape` | No nail of the job lies in the shape. The nails are those of the layout, or those of the `nails` member of the request when it gives one. | Run | no nail of the layout lies in the shape |
 | `pattern_not_vector` | `fill_pattern` is `none`. | Run | fill_pattern `<token>` is not a vector pattern: choose hatching, triangulation, polygonal_patterns or eulerian_path |
@@ -151,7 +151,7 @@ Detail texts for V4:
 - `triangulation needs at least 3 nails, found <n>`
 - `an outline has fewer than 2 nails`
 
-Order of checks: the parameter checks (range, decimals, foreign member, unknown token) run first. Then V1 to V4 at Compute nails. Then at the run: the engine (`gpu_engine`), the picture, the pattern token, V5, V5b, V6, and V4 for contour layouts.
+Order of checks: the parameter checks (range, decimals, foreign member, unknown token) run first. Then V1 to V4 at Compute nails. Then at the run: the engine (`gpu_engine`), the image, the pattern token, V5, V5b, V6, and V4 for contour layouts.
 
 ## 4. Invariants
 

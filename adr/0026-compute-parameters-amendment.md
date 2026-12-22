@@ -29,7 +29,7 @@ ADR 0025 froze the schema of `x-loomora/jobs.json` and left a known gap in its d
 
 Decision (owner, 2026-11-24): option A. `compute_path.mode` is `photo` or `vector` (the drawing mode of spec 006); `compute_path.algorithm` is `greedy`, `least_squares` or `metaheuristic`. The code and the tests follow this decision.
 
-> **Amended by ADR 0037 (2026-12-01).** `compute_path.mode` is no longer chosen on the Compute path page: it is `vector` when the picture of the composition is solid shapes and the vector mode is delivered, `photo` otherwise. The decision above is kept as it was recorded on 2026-11-24.
+> **Amended by ADR 0037 (2026-12-01).** `compute_path.mode` is no longer chosen on the Compute path page: it is `vector` when the image of the composition is solid shapes and the vector mode is delivered, `photo` otherwise. The decision above is kept as it was recorded on 2026-11-24.
 
 ### 2. Pruning of dangling ids happens at validation, not at save
 
@@ -52,7 +52,7 @@ The maxima of ADR 0025 decision 8 and its "Practical maxima" rule are the ones t
 | `adjustments.blur` | number, 0 to 100 (the table said 0 to 100; this amendment had set 0 to 10, raised again on 2026-12-18) |
 | `compute_path.line_count` | integer, 1 to 100000 (the table said 1 to 10000000) |
 
-The blur maximum of 100 was set on 2026-12-18 by the owner, for the Nails picture page (spec 012, FR-015). The cost of a large blur is the business of the blur algorithm in the core, not of this bound.
+The blur maximum of 100 was set on 2026-12-18 by the owner, for the Nails image page (spec 012, FR-015). The cost of a large blur is the business of the blur algorithm in the core, not of this bound.
 
 The other ranges of ADR 0025 are unchanged.
 
@@ -66,7 +66,7 @@ ADR 0025 gave the pattern `^[0-9]+$` for the keys of `layouts` and `images`. The
 
 ### 6. Scope
 
-This amendment closes the known gap of decision 7 for the parameters of the compute pages that depend on the list above. It unblocks T086 and T087 (the Compute nails and Compute path pages) and T083 (the removal of `SampleData`, which the pages replace). The other UI parameters that decision 7 lists (target zones, hatching angle and step, polygon shape, algorithm parameters) are still not stored and need their own amendment when a page needs them.
+This amendment closes the known gap of decision 7 for the parameters of the compute pages that depend on the list above. It unblocks T086 and T087 (the Compute nails and Compute path pages) and T083 (the removal of `SampleData`, which the pages replace). The other UI parameters that decision 7 lists (target nailing areas, hatching angle and step, polygon shape, algorithm parameters) are still not stored and need their own amendment when a page needs them.
 
 > **Replaced by ADR 0028 (2026-11-24).** The owner decided that the parameters of the Compute pages that have no member are stored in the project; ADR 0028 gives them their members. The sentence above no longer applies. The nail count stays not stored (point 1).
 

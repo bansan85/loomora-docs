@@ -111,16 +111,19 @@ Stored together in `spools.json` as a list. `{id, name, color, opacity, diameter
 
 | Edit of … | Removes the results that … | Also removes | Keeps |
 |---|---|---|---|
-| Frame removed | belong to the frame | its layouts and their results | other frames |
+| Frame removed | belong to the frame | its layouts, the Strings that use it, and their results | other frames |
 | Frame geometry changed (outline, exclusions, dimensions, surface, mesh) | use any layout of the frame | nothing else | the layouts (a nail may now be outside: validation reports it) |
 | Frame renamed or background changed | none | | everything |
-| Layout removed or its nails changed | use the layout | | the frame, other layouts |
+| Layout removed | use the layout | the Strings that name it | the frame, other layouts |
+| Layout nails changed | use the layout | | the frame, other layouts, the Strings |
 | Layout renamed | none | | |
-| Image removed or its pixels, shape or color mode changed | use the image | | the image slot of the result if only the thumbnail changed |
+| Image removed | use the image | the Strings that use it | |
+| Image pixels, shape or color mode changed | use the image | | the image slot of the result if only the thumbnail changed |
 | Image renamed or thumbnail replaced | none | | |
 | Spool removed, or color, opacity or diameter changed | select the spool | | |
 | Spool renamed, `available_length_mm` changed, material or domain changed | none (a length now above the available one is a validation **error** the application must resolve before saving) | | |
 | Result removed | none | | everything else |
+| String removed | none | | everything, its results included |
 
 **Which changes count.** The rows above apply to these fields (the editor compares the old and the new value; a change to any other field removes nothing):
 

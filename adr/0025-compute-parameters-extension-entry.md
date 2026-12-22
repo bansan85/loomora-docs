@@ -6,7 +6,9 @@
 
 > **Amended by ADR 0026 (2026-11-24).** The members `algorithm`, `max_length_m`, `error_threshold_pct` and `start_nail` are added to `compute_path` and `nail_count` is no longer stored; pruning of dangling ids is done by the validation, not by the save; the ranges of `gamma`, `blur` and `line_count` are the practical maxima; the keys of `layouts` and `images` have no leading zero. The text below is kept as it was.
 
-> **Amended by ADR 0037 (2026-12-01).** `compute_path.mode` follows the picture of the composition: `vector` for solid shapes once the vector mode is delivered, `photo` until then. The Compute path page has no picture type control; the picture type stays on the Images page.
+> **Amended by ADR 0037 (2026-12-01).** `compute_path.mode` follows the image of the composition: `vector` for solid shapes once the vector mode is delivered, `photo` until then. The Compute path page has no image type control; the image type stays on the Images page.
+
+> Amended (2026-12-18): the fit and centring members of a composition are removed. The composition keeps its image crop and its adjustments.
 
 ## Context
 
@@ -81,11 +83,11 @@ Sources (all paths are in the main repository unless stated):
 
 The token is written in lower case, the words joined by `_` (it matches `^[a-z0-9_-]+$`). The "UI label" column is the text of the control; the token spelling follows the owner's decision (see "Decisions of the owner" below).
 
-### `adjustments.type` (picture type)
+### `adjustments.type` (image type)
 
 | Token | UI label | Source |
 | --- | --- | --- |
-| `solid_shapes` | Solid shapes | `PATH` 226-233 (Picture type); `REQ` 332 (flat 100% opaque black and white areas), 349 (§5.1) |
+| `solid_shapes` | Solid shapes | `PATH` 226-233 (Image type); `REQ` 332 (flat 100% opaque black and white areas), 349 (§5.1) |
 | `photograph` | Photograph | `PATH` 239-251; `REQ` 332 (photo with shades), 356 (§5.2) |
 
 ### `compute_nails.placement`
@@ -101,7 +103,7 @@ The token is written in lower case, the words joined by `_` (it matches `^[a-z0-
 
 | Token | UI label | Source |
 | --- | --- | --- |
-| `none` | (no fill pattern; the value for a `photograph` picture) | Decision 3 below |
+| `none` | (no fill pattern; the value for a `photograph` image) | Decision 3 below |
 | `hatching` | Hatching | `PATH` 273; `REQ` 351 |
 | `triangulation` | Triangulation | `PATH` 282; `REQ` 352 |
 | `polygonal_patterns` | Polygonal patterns | `PATH` 291; `REQ` 353 |
@@ -157,7 +159,7 @@ Each is an object with exactly the members below; an unknown member, a missing m
 
 ### Decisions of the owner (2026-11-22)
 
-> **Amended by ADR 0035 (2026-11-27).** Decision 7 below no longer applies to the fit (rectangular or circular) and the centring (subject, frame or manual) of a composition: both are stored as members of `compositions.<id>` in `compute.json` (ADR 0035, decision 2). The other UI parameters of decision 7 are still not stored. The text below is kept as it was.
+> **Amended by ADR 0035 (2026-11-27).** Decision 7 below no longer applies to the fit (rectangular or circular) and the centring (subject, frame or manual) of a composition: both are stored as members of `compositions.<id>` in `compute.json` (ADR 0035, decision 2, no longer applies). The other UI parameters of decision 7 are still not stored. The text below is kept as it was.
 
 Rule applied: security and stability first, so the smaller closed set and the lower bound.
 
@@ -167,7 +169,7 @@ Rule applied: security and stability first, so the smaller closed set and the lo
 4. Every token is lower snake_case, and the photograph type is spelled `photograph` (not `photo`). Reason: one spelling rule, the same as the UI label.
 5. The member names of `edge`, `density` and `mesh` are the names written in the section `compute_nails.edge, .density, .mesh`; the `GEN` placeholders (`edge.count`, `density.levels`, `mesh.subdivisions`) are dropped. Reason: those names come from the UI controls.
 6. The members of `edge`, `density` and `mesh` are required by `placement`: `edge` for `placement` `edge`, `density` for `density`, `mesh` for `mesh`; `outline` takes none of the three. `high_threshold` must be at least `low_threshold`. An object present for another placement, or a value out of range, is refused with `LOOMORA_ERR_INVALID_ITEM` naming the field. Reason: no ignored data, so what is stored is what is used.
-7. The UI parameters that have no member in the frozen schema (nail count, target zones, computed layout name, hatching angle and step, polygon shape, algorithm parameters, maximum string length, error threshold) are NOT added in this freeze. Known gap: they must be added by an amendment of this ADR before tasks T086 and T087 (compute pages) are implemented. Reason: the schema stays frozen; extending it needs its own decision.
+7. The UI parameters that have no member in the frozen schema (nail count, target nailing areas, computed layout name, hatching angle and step, polygon shape, algorithm parameters, maximum string length, error threshold) are NOT added in this freeze. Known gap: they must be added by an amendment of this ADR before tasks T086 and T087 (compute pages) are implemented. Reason: the schema stays frozen; extending it needs its own decision.
 8. Lower bounds: `gamma` 3, `blur` 10, `line_count` 100000 (the stricter prototype values). Reason: the smaller accepted range limits the cost and the risk of a hostile or corrupt file.
 
 ## Rejected alternatives

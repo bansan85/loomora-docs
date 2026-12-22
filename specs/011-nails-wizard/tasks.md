@@ -1,6 +1,6 @@
-# Tasks: Nails wizard (zones, compositions and fills)
+# Tasks: Nails wizard (nailing areas, compositions and fills)
 
-**Input**: `specs/011-nails-wizard/` (spec.md, plan.md, research.md, data-model.md, contracts/, quickstart.md) and ADR 0044 (`docs/implementation/adr/0044-nail-sets-zone-and-composition.md`)
+**Input**: `specs/011-nails-wizard/` (spec.md, plan.md, research.md, data-model.md, contracts/, quickstart.md) and ADR 0044 (`docs/implementation/adr/0044-nail-sets-nailing-area-and-composition.md`)
 
 **Prerequisites**: plan.md (required), spec.md (required), research.md, data-model.md, contracts/
 
@@ -36,7 +36,7 @@ These names are the contract between parallel tasks. A task uses them exactly as
 
 The fill is the pair (placement token, contours flag). `data-model.md` lists `grid` as a placement token. The code has no such token: the grid fill is `mesh` with `contours` false (ADR 0033 point 6). Use the pair below everywhere.
 
-| Fill (UI) | Placement token | `mesh.contours` | Dependent on the picture |
+| Fill (UI) | Placement token | `mesh.contours` | Dependent on the image |
 |---|---|---|---|
 | `outline` | `outline` | not applicable | no |
 | `grid` | `mesh` | `false` (or absent for a photograph) | no |
@@ -47,15 +47,15 @@ The fill is the pair (placement token, contours flag). `data-model.md` lists `gr
 
 For `mesh`, an absent `contours` member means `true` for a solid shape and `false` for a photograph (ADR 0033 point 6).
 
-### B. Picture kinds and allowed fills (`core/src/placement/fill_rules.hpp`, created by T002)
+### B. Image kinds and allowed fills (`core/src/placement/fill_rules.hpp`, created by T002)
 
 ```text
-enum class PictureKind { kPhotograph, kSolidShapes, kNone };
+enum class ImageKind { kPhotograph, kSolidShapes, kNone };
 enum class FillKind { kOutline, kGrid, kEdge, kDensity, kMotif, kMeshContours };
-bool fill_allowed(PictureKind picture, FillKind fill);        // table of contracts/nails-format.md section 2
+bool fill_allowed(ImageKind image, FillKind fill);        // table of contracts/nails-format.md section 2
 bool fill_is_dependent(FillKind fill);                        // kEdge, kDensity, kMotif, kMeshContours
-const char *fill_refusal_reason(PictureKind picture, FillKind fill);   // "a fill needs a picture" or
-                                                                       // "the picture is not solid shapes"
+const char *fill_refusal_reason(ImageKind image, FillKind fill);   // "a fill needs an image" or
+                                                                       // "the image is not solid shapes"
 ```
 
 ### C. Session interface (`ui/modern/windows-winui3/Session/NailsSession.cs`, created by T007)
@@ -63,7 +63,7 @@ const char *fill_refusal_reason(PictureKind picture, FillKind fill);   // "a fil
 ```csharp
 namespace Loomora.WinUI.Session;
 
-internal sealed record ZoneSummary(int Id, string Name, int FrameId, double OffsetXmm, double OffsetYmm, int UseCount);
+internal sealed record NailingAreaSummary(int Id, string Name, int FrameId, double OffsetXmm, double OffsetYmm, int UseCount);
 internal sealed record CompositionSummary(int Id, string Name, int FrameId, int LayoutId, int? ImageId, string Fill, bool Dependent);
 internal sealed record FillAvailability(string Fill, bool Allowed, string Reason, bool Dependent);
 internal sealed record FillRunResult(bool Succeeded, string Report, IReadOnlyList<LoomoraNail> Nails, bool Stored);
@@ -71,18 +71,18 @@ internal sealed record SaveResult(bool Succeeded, string Message);
 
 internal sealed class NailsSession
 {
-    IReadOnlyList<ZoneSummary> ZonesOf(int frameId);
+    IReadOnlyList<NailingAreaSummary> NailingAreasOf(int frameId);
     IReadOnlyList<CompositionSummary> CompositionsOf(int frameId);
-    // pictureType: "photograph", "solid_shapes" or "none"; one entry per fill of section A, in the order of section A
-    IReadOnlyList<FillAvailability> FillsFor(string pictureType);
-    // Dependent fill: Nails are kept in memory, Stored is false. Zone-only fill: nails are stored in the zone, Stored is true.
+    // imageType: "photograph", "solid_shapes" or "none"; one entry per fill of section A, in the order of section A
+    IReadOnlyList<FillAvailability> FillsFor(string imageType);
+    // Dependent fill: Nails are kept in memory, Stored is false. Nailing-area-only fill: nails are stored in the nailing area, Stored is true.
     Task<FillRunResult> RunFillAsync(CompositionDraft draft, CancellationToken ct);
-    Task<SaveResult> SaveZoneAsync(ZoneDraft draft, CancellationToken ct);
+    Task<SaveResult> SaveNailingAreaAsync(NailingAreaDraft draft, CancellationToken ct);
     Task<SaveResult> SaveCompositionAsync(CompositionDraft draft, CancellationToken ct);
-    Task<SaveResult> DeleteZoneAsync(int layoutId, CancellationToken ct);   // refused while a composition uses it
+    Task<SaveResult> DeleteNailingAreaAsync(int layoutId, CancellationToken ct);   // refused while a composition uses it
 }
 
-internal sealed record ZoneDraft(int? Id, int FrameId, string Name, string Shape, double WidthMm, double HeightMm,
+internal sealed record NailingAreaDraft(int? Id, int FrameId, string Name, string Shape, double WidthMm, double HeightMm,
                                  double OffsetXmm, double OffsetYmm, double MinDistanceMm);
 internal sealed record CompositionDraft(int? Id, int FrameId, int LayoutId, int? ImageId, double OffsetXmm, double OffsetYmm,
                                         string Fill, string DensityMethod, string MotifPattern, double GridSpacingMm,
@@ -100,15 +100,15 @@ All ids of the Nails page start with `nails.`. The old prefixes `layouts.`, `com
 | navigation item | `shell.nav-nails` |
 | add button | `nails.add-button` |
 | list of compositions | `nails.composition-list` |
-| list of zones | `nails.zone-list` |
+| list of nailing areas | `nails.nailing-area-list` |
 | step button 1 to 5 | `nails.step-1` to `nails.step-5` |
 | back, next | `nails.back-button`, `nails.next-button` |
 | support option | `nails.support-option-a`, `nails.support-option-b` |
-| zone option | `nails.zone-option-<zone id>`, `nails.zone-option-new` |
-| picture option | `nails.picture-option-photograph`, `nails.picture-option-solid`, `nails.picture-option-none` |
-| zone shape option | `nails.shape-option-rectangle`, `nails.shape-option-circle`, `nails.shape-option-file` |
-| zone width, height | `nails.zone-width-number`, `nails.zone-height-number` |
-| zone offset | `nails.zone-offset-x-number`, `nails.zone-offset-y-number` |
+| nailing area option | `nails.nailing-area-option-<nailing area id>`, `nails.nailing-area-option-new` |
+| image option | `nails.image-option-photograph`, `nails.image-option-solid`, `nails.image-option-none` |
+| nailing area shape option | `nails.shape-option-rectangle`, `nails.shape-option-circle`, `nails.shape-option-file` |
+| nailing area width, height | `nails.nailing-area-width-number`, `nails.nailing-area-height-number` |
+| nailing area offset | `nails.nailing-area-offset-x-number`, `nails.nailing-area-offset-y-number` |
 | brightness | `nails.brightness-slider` |
 | fill option | `nails.fill-option-outline`, `nails.fill-option-grid`, `nails.fill-option-edge`, `nails.fill-option-density`, `nails.fill-option-motif`, `nails.fill-option-mesh` |
 | density method option | `nails.density-option-blue`, `nails.density-option-voronoi`, `nails.density-option-poisson` |
@@ -116,7 +116,7 @@ All ids of the Nails page start with `nails.`. The old prefixes `layouts.`, `com
 | grid spacing | `nails.grid-spacing-number` |
 | count, diameter, minimum distance | `nails.count-number`, `nails.diameter-number`, `nails.min-distance-number` |
 | generate, save | `nails.generate-button`, `nails.save-button` |
-| storage note, summary, zone note | `nails.storage-text`, `nails.summary-text`, `nails.zone-note-text` |
+| storage note, summary, nailing area note | `nails.storage-text`, `nails.summary-text`, `nails.nailing-area-note-text` |
 | refusal reason, run report | `nails.refusal-text`, `nails.report-text` |
 
 ### E. Refusal codes (created by T002, read by T005 and T009)
@@ -125,8 +125,8 @@ All ids of the Nails page start with `nails.`. The old prefixes `layouts.`, `com
 |---|---|
 | `jobs.composition_required` | retired (Q22): a fill is stored in its composition, so it cannot lack one |
 | `jobs.nails_not_allowed` | a `nails` member is present on a dependent fill |
-| `jobs.fill_not_allowed` | the fill is not allowed for the picture kind (section B) |
-| `jobs.zone_in_use` | a zone is deleted while a composition uses it |
+| `jobs.fill_not_allowed` | the fill is not allowed for the image kind (section B) |
+| `jobs.nailing_area_in_use` | a nailing area is deleted while a composition uses it |
 
 ---
 
@@ -140,7 +140,7 @@ internal sealed class NailsSession
     public NailsSession(ProjectSession session, XamlRoot xamlRoot);   // replaces the constructor of section C
 }
 
-// OffsetXmm and OffsetYmm are removed: the offset belongs to the zone (ADR 0038).
+// OffsetXmm and OffsetYmm are removed: the offset belongs to the nailing area (ADR 0038).
 // MotifStepMm is the motif step in millimetres, 1 to 100 (spec 010). GridSpacingMm is used by the grid only.
 // Seed is 16 lower-case hexadecimal digits (ADR 0034). The page draws it once, when a composition is created.
 internal sealed record CompositionDraft(int? Id, int FrameId, int LayoutId, int? ImageId, string Fill, string DensityMethod,
@@ -156,10 +156,10 @@ internal sealed record CompositionSummary(int Id, string Name, int FrameId, int 
 ### G. Native fill check (C function created by T016, declared in `Native.cs` by T016)
 
 ```c
-int loomora_fill_check(const char *picture_type, const char *fill, char *reason, size_t reason_size);
+int loomora_fill_check(const char *image_type, const char *fill, char *reason, size_t reason_size);
 ```
 
-- `picture_type`: `photograph`, `solid_shapes` or `none`. `fill`: the UI names of section A (`outline`, `grid`, `edge`, `density`, `motif`, `mesh`).
+- `image_type`: `photograph`, `solid_shapes` or `none`. `fill`: the UI names of section A (`outline`, `grid`, `edge`, `density`, `motif`, `mesh`).
 - Returns 1 when the fill is allowed, 0 when it is refused. On refusal the reason text is written to `reason`, NUL-terminated and truncated to `reason_size`. Returns -1 for a NULL argument or an unknown name.
 - The rule is the one of `fill_allowed` (section B). `mesh` is the grid following the contours, so it is refused on a photograph.
 
@@ -167,7 +167,7 @@ int loomora_fill_check(const char *picture_type, const char *fill, char *reason,
 
 - The member `compute_nails` is removed from `compute.json`.
 - Each entry of `compositions` gets a member `fill`: an object holding the members that `compute_nails` had, except `frame`, `layout`, `image`, `composition` and `computed_name`. `fill.seed` is required for a dependent fill.
-- The refusal codes keep their names (section E). Their field path is `compositions.<id>.fill` for the three fill codes and `compositions.<id>` for `jobs.zone_in_use`.
+- The refusal codes keep their names (section E). Their field path is `compositions.<id>.fill` for the three fill codes and `compositions.<id>` for `jobs.nailing_area_in_use`.
 
 ## Iteration 1: setup (sequential)
 
@@ -175,7 +175,7 @@ int loomora_fill_check(const char *picture_type, const char *fill, char *reason,
   1. From the main checkout, run `git worktree add ../loomora-nails-wizard -b feat/nails-wizard master`.
   2. In the worktree, run `git -c protocol.file.allow=always submodule update --init docs/implementation`.
   3. Copy `specs/011-nails-wizard/` from the main checkout into the worktree at the same path. Do not commit.
-  4. Copy `docs/implementation/adr/0044-nail-sets-zone-and-composition.md` and the index line of ADR 0044 from `docs/implementation/adr/README.md` into the worktree's submodule at the same paths. Do not commit.
+  4. Copy `docs/implementation/adr/0044-nail-sets-nailing-area-and-composition.md` and the index line of ADR 0044 from `docs/implementation/adr/README.md` into the worktree's submodule at the same paths. Do not commit.
   5. Create the branch `docs/nails-wizard` in the worktree's `docs/implementation` submodule. Do not commit.
   6. Check that the Motif placement of spec 010 exists in the worktree: `grep -n "motif" core/src/c_api_placement.cpp`. Write the result in the report of T001: `motif: present` or `motif: absent`. Tasks T008 and T009 read this result.
 
@@ -185,21 +185,21 @@ int loomora_fill_check(const char *picture_type, const char *fill, char *reason,
 
 Every task of this iteration is `[P]`: it edits only the files it names. Each task writes its tests first, in the files it names, then the code. No task runs a build or a test.
 
-- [X] T002 [P] [US1] [US2] [US3] [US4] Implement the fill rules and the storage checks of the composition. Test files first: create `core/tests/placement/test_fill_rules.cpp` (table of section B, all cases of contracts/nails-format.md section 2) and add cases to `core/tests/jobs/test_jobs.cpp` for the four codes of section E. Then code: create `core/src/placement/fill_rules.hpp` and `core/src/placement/fill_rules.cpp` (interface of section B). In `core/src/jobs/jobs.cpp`, function `check_compute_nails`: refuse a dependent fill without `composition` (`jobs.composition_required`), refuse a `nails` member on a dependent fill (`jobs.nails_not_allowed`), refuse a fill the picture kind does not allow (`jobs.fill_not_allowed`, reason from `fill_refusal_reason`). In the layout delete path of `core/src/format/project_editor.cpp` and `core/src/c_api_project_edit.cpp` (whichever deletes a layout), refuse the deletion while a composition of `compute.json` uses the layout (`jobs.zone_in_use`). Keep C++11 (constitution I). Do not change the C API signatures (constitution II). `core/CMakeLists.txt` needs no edit: `placement/*.cpp` is globbed.
+- [X] T002 [P] [US1] [US2] [US3] [US4] Implement the fill rules and the storage checks of the composition. Test files first: create `core/tests/placement/test_fill_rules.cpp` (table of section B, all cases of contracts/nails-format.md section 2) and add cases to `core/tests/jobs/test_jobs.cpp` for the four codes of section E. Then code: create `core/src/placement/fill_rules.hpp` and `core/src/placement/fill_rules.cpp` (interface of section B). In `core/src/jobs/jobs.cpp`, function `check_compute_nails`: refuse a dependent fill without `composition` (`jobs.composition_required`), refuse a `nails` member on a dependent fill (`jobs.nails_not_allowed`), refuse a fill the image kind does not allow (`jobs.fill_not_allowed`, reason from `fill_refusal_reason`). In the layout delete path of `core/src/format/project_editor.cpp` and `core/src/c_api_project_edit.cpp` (whichever deletes a layout), refuse the deletion while a composition of `compute.json` uses the layout (`jobs.nailing_area_in_use`). Keep C++11 (constitution I). Do not change the C API signatures (constitution II). `core/CMakeLists.txt` needs no edit: `placement/*.cpp` is globbed.
 
-- [X] T003 [P] [US1] [US2] Test the shared zone and the determinism of the picture-dependent nails. Create `core/tests/composition/test_shared_zone_offset.cpp`: two compositions that share one zone with offsets, check that the nails of each equal the zone nails shifted by its offset (ADR 0035 point 4). Create `core/tests/placement/test_fill_determinism.cpp`: the same picture, settings and seed give identical nails on two runs; a picture whose pixels differ gives different nails for `density`. Write the tests first. Change code only if a test shows that the existing code does not do this: then fix it in `core/src/composition/fit.cpp` or `core/src/placement/density.cpp`, the file the test points to. Do not run the tests.
+- [X] T003 [P] [US1] [US2] Test the shared nailing area and the determinism of the image-dependent nails. Create `core/tests/composition/test_shared_nailing_area_offset.cpp`: two compositions that share one nailing area with offsets, check that the nails of each equal the nailing area nails shifted by its offset (ADR 0035 point 4). Create `core/tests/placement/test_fill_determinism.cpp`: the same image, settings and seed give identical nails on two runs; an image whose pixels differ gives different nails for `density`. Write the tests first. Change code only if a test shows that the existing code does not do this: then fix it in `core/src/composition/fit.cpp` or `core/src/placement/density.cpp`, the file the test points to. Do not run the tests.
 
-- [X] T004 [P] [US1] [US2] Update the format schemas and the file checker for ADR 0044. Test first: create `tools/test_check_loomora_nails.py` with one case per row of `contracts/nails-format.md` section 1 (dependent fill without composition, dependent fill with a `nails` member, zone-only fill with a composition is accepted, mesh with contours on a photograph is refused). Then change `docs/implementation/specs/002-loomora-file-format/contracts/schemas/compute.schema.json`: `composition` required for placements `edge`, `density`, `motif` and `mesh` with `contours` true; `nails` not allowed for those placements. Change `docs/implementation/specs/002-loomora-file-format/contracts/schemas/layout.schema.json`: the `nails` member is documented as zone-only. Then change `tools/check_loomora.py` so that it applies the same rules. Do not regenerate `core/tests/format/field_matrix.json` here (iteration 3).
+- [X] T004 [P] [US1] [US2] Update the format schemas and the file checker for ADR 0044. Test first: create `tools/test_check_loomora_nails.py` with one case per row of `contracts/nails-format.md` section 1 (dependent fill without composition, dependent fill with a `nails` member, nailing-area-only fill with a composition is accepted, mesh with contours on a photograph is refused). Then change `docs/implementation/specs/002-loomora-file-format/contracts/schemas/compute.schema.json`: `composition` required for placements `edge`, `density`, `motif` and `mesh` with `contours` true; `nails` not allowed for those placements. Change `docs/implementation/specs/002-loomora-file-format/contracts/schemas/layout.schema.json`: the `nails` member is documented as nailing-area-only. Then change `tools/check_loomora.py` so that it applies the same rules. Do not regenerate `core/tests/format/field_matrix.json` here (iteration 3).
 
-- [X] T005 [P] [US4] Test the refusals of values that the Nails page shows. Create `core/tests/placement/test_nails_refusals.cpp`: a count of 4 is refused with the range 5 to 100,000; a minimum distance of 0 is refused; a zone with no nail inside the shape gives the reason "no nail of the layout lies in the shape"; a motif step outside 1 to 100 mm is refused with the reason of spec 010 (skip the motif case when `motif: absent` in T001). Write the tests first. Change code only where the reason text is missing: in `core/src/placement/params.cpp`, the function that refuses the value.
+- [X] T005 [P] [US4] Test the refusals of values that the Nails page shows. Create `core/tests/placement/test_nails_refusals.cpp`: a count of 4 is refused with the range 5 to 100,000; a minimum distance of 0 is refused; a nailing area with no nail inside the shape gives the reason "no nail of the layout lies in the shape"; a motif step outside 1 to 100 mm is refused with the reason of spec 010 (skip the motif case when `motif: absent` in T001). Write the tests first. Change code only where the reason text is missing: in `core/src/placement/params.cpp`, the function that refuses the value.
 
 - [X] T006 [P] [US5] Test that Compute path uses the nails it is given. Add cases to `core/tests/path/test_c_api_path.cpp` (already registered by glob): a path job built from a nail list uses exactly that list, and a nail list that differs in one nail gives a different job. Write the tests first. No code change expected: the path request takes its nails from the caller (plan R1). If a test fails, fix the path request reader in `core/src/path/request.cpp` and report it.
 
-- [X] T007 [P] [US1] [US2] [US5] Implement the session layer of the Nails page. Create `ui/modern/windows-winui3/Session/NailsSession.cs` with the exact names of section C. Each method calls the existing native functions through `PlacementRun.cs`, `LayoutStore.cs`, `CompositionFit.cs`, `JobsEntry.cs` and `ProjectSession.Placement.cs`. In `LayoutStore.cs`: write nails only for a zone-only fill. In `PlacementRun.cs`: return the nails of a dependent fill in memory with `Stored` false. In `JobsEntry.cs`: a Compute path request takes the in-memory nails of a dependent composition. Keep every existing public signature of these files, because `PositioningPage`, `WorkshopPage`, `PrintExport.cs` and `PlacementCheck.cs` call them. No new test file (UI tests are scenarios, task T009). Do not change the C API.
+- [X] T007 [P] [US1] [US2] [US5] Implement the session layer of the Nails page. Create `ui/modern/windows-winui3/Session/NailsSession.cs` with the exact names of section C. Each method calls the existing native functions through `PlacementRun.cs`, `LayoutStore.cs`, `CompositionFit.cs`, `JobsEntry.cs` and `ProjectSession.Placement.cs`. In `LayoutStore.cs`: write nails only for a nailing-area-only fill. In `PlacementRun.cs`: return the nails of a dependent fill in memory with `Stored` false. In `JobsEntry.cs`: a Compute path request takes the in-memory nails of a dependent composition. Keep every existing public signature of these files, because `PositioningPage`, `WorkshopPage`, `PrintExport.cs` and `PlacementCheck.cs` call them. No new test file (UI tests are scenarios, task T009). Do not change the C API.
 
 - [X] T008 [P] [US1] [US2] [US3] [US4] Build the Nails page and remove the three old pages. Create `ui/modern/windows-winui3/Prototype/Pages/NailsPage.xaml`, `NailsPage.xaml.cs`, `NailsPage.Stage.cs` (stage, reusing `Prototype/JobStage.xaml.cs`) and `NailsPage.Fills.cs` (fill list from `FillsFor`, parameters of the chosen fill). Use the automation ids of section D exactly. The page holds no rule of placement: availability, refusals and storage come from `NailsSession` (contracts/nails-page.md). The motif fill is enabled only when T001 reported `motif: present`; otherwise it is disabled with the reason "needs the Motif placement of spec 010". In `Prototype/Navigation.cs`, keep one section with tag `nails` in the Computation part, and remove the sections `layouts`, `composition` and `computenails`. In `Prototype/ShellWindow.xaml`, keep one `NavigationViewItem` with id `shell.nav-nails`. Delete `Prototype/Pages/LayoutsPage.xaml`, `LayoutsPage.xaml.cs`, `CompositionPage.xaml`, `CompositionPage.xaml.cs`, `CompositionPage.Geometry.cs`, `CompositionPage.List.cs`, `CompositionPage.Position.cs`, `ComputeNailsPage.xaml`, `ComputeNailsPage.xaml.cs`. Delete `Prototype/Pages/CompositionStage.cs` and `Prototype/FieldRules.cs` only if no remaining file references them (check with grep, and report the result). No test file: the scenarios are task T009.
 
-- [X] T009 [P] [US1] [US2] [US3] [US4] Rewrite the UI scenarios for the Nails page. Delete the scenarios that test the removed pages: every file of `tests/ui/scenarios/` whose name starts with `layouts-`, `composition-`, `compute-nails-`, and the nails scenarios `nails-outline-200.json`, `nails-refused-values.json`, `nails-report-texts.json`. Create `tests/ui/scenarios/nails-zone-shared.json` (US1 acceptance 1 and 2), `nails-density-recomputed.json` (US2 acceptance 1 and 3), `nails-fill-availability.json` (US3, the four acceptance scenarios), `nails-refusals.json` (US4), `nails-compute-path-source.json` (US5). Each scenario uses only the ids of section D. Update `tests/ui/automation-ids.md` to the ids of section D, and `tools/gen_ui_scenarios.py` to generate the new scenarios and not the removed ones. Remove the references to removed ids in `tests/ui/matrix-values.json` if present. Write the scenarios first (they are the tests). The motif scenario is generated only when T001 reported `motif: present`.
+- [X] T009 [P] [US1] [US2] [US3] [US4] Rewrite the UI scenarios for the Nails page. Delete the scenarios that test the removed pages: every file of `tests/ui/scenarios/` whose name starts with `layouts-`, `composition-`, `compute-nails-`, and the nails scenarios `nails-outline-200.json`, `nails-refused-values.json`, `nails-report-texts.json`. Create `tests/ui/scenarios/nails-nailing-area-shared.json` (US1 acceptance 1 and 2), `nails-density-recomputed.json` (US2 acceptance 1 and 3), `nails-fill-availability.json` (US3, the four acceptance scenarios), `nails-refusals.json` (US4), `nails-compute-path-source.json` (US5). Each scenario uses only the ids of section D. Update `tests/ui/automation-ids.md` to the ids of section D, and `tools/gen_ui_scenarios.py` to generate the new scenarios and not the removed ones. Remove the references to removed ids in `tests/ui/matrix-values.json` if present. Write the scenarios first (they are the tests). The motif scenario is generated only when T001 reported `motif: present`.
 
 - [X] T010 [P] Update the documents that describe the nail screens. In `docs/requirements-specification.md` (main repository), replace the wording of §2.2 about the nail layouts, the composition and the compute nails by the Nails page of spec 011, and state the fills by their UI names of section A. In the worktree's `docs/implementation` submodule, add to `specs/005-nail-generation/contracts/ui-generate-nails.md` and to `specs/007-job-composition/contracts/ui-composition.md` a first line "Superseded by spec 011 (ADR 0044) for the nail pages." Do not commit. Do not remove the files.
 
@@ -209,19 +209,19 @@ Every task of this iteration follows the rules of iteration 2: its own worktree 
 
 - [X] T013 [P] [US5] Add the optional `nails` member to the compute path request. Test first: create `core/tests/path/test_path_nails_member.cpp`. A request with a `nails` array gives a path job that uses exactly those nails. A request without it uses the layout nails, as now. A `nails` member that is not an array is refused with the code the request reader already uses for a malformed member. Code: read the member in `core/src/path/request.cpp`. In `core/src/path/check.cpp`, around line 213 (`project.load_nails`), use the member when it is present. Each nail has the object form of the layout `nails` entries (ADR 0033). Contract: add the member to the path request contract of spec 006 in the docs submodule, on the branch `docs/nails-wizard-t013`. No C signature changes.
 
-- [X] T014 [P] [US4] Refuse the motif fill when no nail of the layout lies in the zone. Test first: create `core/tests/placement/test_motif_zone_nails.cpp`. A motif request on a zone with no nail inside the shape is refused with the reason "no nail of the layout lies in the shape" (the text of `core/src/path/job.cpp`, line 1349). A zone with a nail inside is accepted. Code: in `core/src/c_api_placement.cpp`, the motif request checks the zone before it runs. If the text must be shared, put one constant in a header that both modules include, and keep the vector run behaviour.
+- [X] T014 [P] [US4] Refuse the motif fill when no nail of the layout lies in the nailing area. Test first: create `core/tests/placement/test_motif_nailing_area_nails.cpp`. A motif request on a nailing area with no nail inside the shape is refused with the reason "no nail of the layout lies in the shape" (the text of `core/src/path/job.cpp`, line 1349). A nailing area with a nail inside is accepted. Code: in `core/src/c_api_placement.cpp`, the motif request checks the nailing area before it runs. If the text must be shared, put one constant in a header that both modules include, and keep the vector run behaviour.
 
-- [X] T015 [P] [US1] [US2] Use the zone offset only (ADR 0038). Documents in the main worktree: `specs/011-nails-wizard/spec.md` (remove the composition offset from US1 acceptance 2, SC-003, FR-010 and the Key Entities), `data-model.md` (the composition row) and `contracts/nails-format.md` and `contracts/nails-page.md` (no composition offset). ADR 0044 in the docs submodule, on the branch `docs/nails-wizard-t015`: point 2 says that shared zone nails are shifted by the zone offset of ADR 0038. Test: rewrite `core/tests/composition/test_shared_zone_offset.cpp`. Two compositions on one zone share the zone nails shifted by the zone offset. A zone offset beyond the tolerance is refused by the fit check. No code change.
+- [X] T015 [P] [US1] [US2] Use the nailing area offset only (ADR 0038). Documents in the main worktree: `specs/011-nails-wizard/spec.md` (remove the composition offset from US1 acceptance 2, SC-003, FR-010 and the Key Entities), `data-model.md` (the composition row) and `contracts/nails-format.md` and `contracts/nails-page.md` (no composition offset). ADR 0044 in the docs submodule, on the branch `docs/nails-wizard-t015`: point 2 says that shared nailing area nails are shifted by the nailing area offset of ADR 0038. Test: rewrite `core/tests/composition/test_shared_nailing_area_offset.cpp`. Two compositions on one nailing area share the nailing area nails shifted by the nailing area offset. A nailing area offset beyond the tolerance is refused by the fit check. No code change.
 
-- [X] T016 [P] [US1] [US3] Export the fill table through one C function (section G). Test first: create `core/tests/placement/test_c_api_fill.cpp`. `outline` is allowed on any picture. `mesh` is refused on a photograph, with its reason text. A NULL argument gives -1. A reason longer than `reason_size` is truncated and NUL-terminated. Code: create the function in `core/src/c_api_fill.cpp` (or in the placement C API file, and report which), declare it in the public C API header, and add the `[DllImport]` declaration in `ui/modern/windows-winui3/Native.cs`. Use `fill_allowed` and `fill_refusal_reason` of `core/src/placement/fill_rules.hpp`. Constitution II: additive only.
+- [X] T016 [P] [US1] [US3] Export the fill table through one C function (section G). Test first: create `core/tests/placement/test_c_api_fill.cpp`. `outline` is allowed on any image. `mesh` is refused on a photograph, with its reason text. A NULL argument gives -1. A reason longer than `reason_size` is truncated and NUL-terminated. Code: create the function in `core/src/c_api_fill.cpp` (or in the placement C API file, and report which), declare it in the public C API header, and add the `[DllImport]` declaration in `ui/modern/windows-winui3/Native.cs`. Use `fill_allowed` and `fill_refusal_reason` of `core/src/placement/fill_rules.hpp`. Constitution II: additive only.
 
 - [X] T017a [P] [US1] [US2] Store the fills per composition in the format (section H). Test first: create `core/tests/format/test_compute_fill.cpp`. A composition with a `fill` member reads its members. A `compute_nails` member is handled as the format reader handles other removed members (report which). Documents: change `docs/implementation/specs/002-loomora-file-format/contracts/schemas/compute.schema.json` (remove `compute_nails`, add `fill` to the `compositions` entries, section H) on the branch `docs/nails-wizard-t017a`. Code: change `core/src/format/` only where the codec or the editor reads `compute_nails` (grep for it). Do not change `core/src/jobs/` (task T017e).
 
-- [X] T017c [P] [US1] Align the file checker with section H and with Q14 and Q16. Files: `tools/check_loomora.py` and `tools/test_check_loomora_nails.py`. Update the cases to the field path `compositions.<id>.fill`. Rules: a `nails` member on any fill is refused with `jobs.nails_not_allowed`. A dependent fill without composition is refused with `jobs.composition_required`. A fill the picture kind does not allow is refused with `jobs.fill_not_allowed`, the picture kind coming from `images.<id>.adjustments.type`; the fill check is skipped when the image is absent. No other change.
+- [X] T017c [P] [US1] Align the file checker with section H and with Q14 and Q16. Files: `tools/check_loomora.py` and `tools/test_check_loomora_nails.py`. Update the cases to the field path `compositions.<id>.fill`. Rules: a `nails` member on any fill is refused with `jobs.nails_not_allowed`. A dependent fill without composition is refused with `jobs.composition_required`. A fill the image kind does not allow is refused with `jobs.fill_not_allowed`, the image kind coming from `images.<id>.adjustments.type`; the fill check is skipped when the image is absent. No other change.
 
-- [X] T017e [P] [US1] [US2] Check the per-composition fills in the core (section H). Test first: update `core/tests/jobs/test_jobs.cpp`. Cover the four codes of section E for a `fill`. A dependent fill whose composition id names no composition is refused with `jobs.composition_required` (Q12). A `nails` member on any fill is refused (Q14). A motif object is validated with `placement::parse_motif` (Q13), so an out-of-range step is refused with `jobs.value`. A composition without `fill` is incomplete (ADR 0035, existing behaviour). Code: in `core/src/jobs/jobs.cpp` and `jobs.hpp`, replace `check_compute_nails` by a check of each composition fill, with the field path `compositions.<id>.fill`. Do not change the codec (task T017a). In `core/src/c_api_project_edit.cpp`, the `jobs.zone_in_use` check reads the compositions, not `compute_nails`.
+- [X] T017e [P] [US1] [US2] Check the per-composition fills in the core (section H). Test first: update `core/tests/jobs/test_jobs.cpp`. Cover the four codes of section E for a `fill`. A dependent fill whose composition id names no composition is refused with `jobs.composition_required` (Q12). A `nails` member on any fill is refused (Q14). A motif object is validated with `placement::parse_motif` (Q13), so an out-of-range step is refused with `jobs.value`. A composition without `fill` is incomplete (ADR 0035, existing behaviour). Code: in `core/src/jobs/jobs.cpp` and `jobs.hpp`, replace `check_compute_nails` by a check of each composition fill, with the field path `compositions.<id>.fill`. Do not change the codec (task T017a). In `core/src/c_api_project_edit.cpp`, the `jobs.nailing_area_in_use` check reads the compositions, not `compute_nails`.
 
-- [X] T019 [P] [US1] [US2] [US3] [US4] Fix the generators and the UI ids of the Nails page (Q17, Q18). Files: `tools/gen_field_matrix.py` and `tools/gen_roundtrip_scenario.py` (remove the removed layout ids; the layout fields are blocked in `tests/ui/matrix-values.json`), `tests/ui/matrix-values.json` (regenerate with `python tools/gen_field_matrix.py`; do not regenerate `core/tests/format/field_matrix.json`), `tests/ui/automation-ids.md` (add `nails.zone-delete-button` and `nails.motif-step-number`), `tools/gen_ui_scenarios.py` and the scenarios `tests/ui/scenarios/nails-zone-shared.json` (the zone offset is set when the zone is created, not on a composition), `nails-refusals.json` (delete a zone with `nails.zone-delete-button`; the motif step with `nails.motif-step-number`) and `nails-fill-availability.json`. Also `tools/verify.py` line 1131: map `ComputeNailsPage` to `NailsPage`. Generate the scenario files with `tools/gen_ui_scenarios.py`. A generator run is not a test run.
+- [X] T019 [P] [US1] [US2] [US3] [US4] Fix the generators and the UI ids of the Nails page (Q17, Q18). Files: `tools/gen_field_matrix.py` and `tools/gen_roundtrip_scenario.py` (remove the removed layout ids; the layout fields are blocked in `tests/ui/matrix-values.json`), `tests/ui/matrix-values.json` (regenerate with `python tools/gen_field_matrix.py`; do not regenerate `core/tests/format/field_matrix.json`), `tests/ui/automation-ids.md` (add `nails.nailing-area-delete-button` and `nails.motif-step-number`), `tools/gen_ui_scenarios.py` and the scenarios `tests/ui/scenarios/nails-nailing-area-shared.json` (the nailing area offset is set when the nailing area is created, not on a composition), `nails-refusals.json` (delete a nailing area with `nails.nailing-area-delete-button`; the motif step with `nails.motif-step-number`) and `nails-fill-availability.json`. Also `tools/verify.py` line 1131: map `ComputeNailsPage` to `NailsPage`. Generate the scenario files with `tools/gen_ui_scenarios.py`. A generator run is not a test run.
 
 ## Iteration 2c: interface and cleanup (parallel, after iteration 2b)
 
@@ -260,8 +260,8 @@ Both tasks run after every task of iteration 2c is complete. Their file scopes d
 
 These tasks ran after iteration 3, from the reports of its runs. Each task has its own branch, merged into `master` on its own. The decisions are in `question.md`.
 
-- [X] T022 [US2] [US3] Accept a zone-only grid nail with no picture. The core refused it, but the grid needs no picture (section B). Code: `core/src/placement/params.hpp`, `params.cpp`, `core/src/placement/mesh.cpp`. Tests: `core/tests/placement/`.
-- [X] T024 [US4] Name the compositions that use a zone when its deletion is refused. Code: `loomora_editor_remove_item_report` in `core/src/c_api_project_edit.cpp` and `core/include/loomora_project.h`, using `jobs::compositions_using_layout`. UI: `ui/modern/windows-winui3/Native.cs`.
+- [X] T022 [US2] [US3] Accept a nailing-area-only grid nail with no image. The core refused it, but the grid needs no image (section B). Code: `core/src/placement/params.hpp`, `params.cpp`, `core/src/placement/mesh.cpp`. Tests: `core/tests/placement/`.
+- [X] T024 [US4] Name the compositions that use a nailing area when its deletion is refused. Code: `loomora_editor_remove_item_report` in `core/src/c_api_project_edit.cpp` and `core/include/loomora_project.h`, using `jobs::compositions_using_layout`. UI: `ui/modern/windows-winui3/Native.cs`.
 - [X] T025 [US4] Draw the vector hatching thumbnail on a contour layout without an internal error. Code: `core/src/c_api_path.cpp`, `core/src/path/`.
 - [X] T026 [US5] Make the exports checker read the `definitions` of the schemas and the kind byte of `sequence.bin`. Code: `tools/check_loomora.py`, `tools/check_exports_content.py`, `tools/test_check_loomora_sequence.py`.
 - [X] T027 [US5] Make the selftest of `tools/check_loomora.py` pass: no `type` in composition adjustments, `seed` required on a dependent fill. Code: `tools/`, and the docs submodule (`layout.schema.json`, `compute.schema.json`, `project-format.md` section 5.1).
@@ -284,7 +284,7 @@ These tasks ran after iteration 3, from the reports of its runs. Each task has i
 ```text
 Run together after T001:
   T002 core fill rules and storage checks        (core/src/placement, core/src/jobs, core/src/format)
-  T003 shared zone and determinism tests          (core/tests/composition, core/tests/placement)
+  T003 shared nailing area and determinism tests          (core/tests/composition, core/tests/placement)
   T004 schemas and file checker                   (docs submodule schemas, tools/check_loomora.py)
   T005 refusal tests                              (core/tests/placement/test_nails_refusals.cpp, core/src/placement/params.cpp)
   T006 path nails source tests                    (core/tests/path/test_c_api_path.cpp)
@@ -296,7 +296,7 @@ Run together after T001:
 
 ## Implementation Strategy
 
-- MVP: the core rules of T002 and the shared zone of T003 (User Story 1 and 2 at the core level). The page (T008) is not needed to show that zone-only nails are shared and dependent nails are not stored.
+- MVP: the core rules of T002 and the shared nailing area of T003 (User Story 1 and 2 at the core level). The page (T008) is not needed to show that nailing-area-only nails are shared and dependent nails are not stored.
 - Full delivery: all nine tasks of iteration 2, then the two validation tasks of iteration 3.
 - No task waits for a test run. Failures found in iteration 3 are fixed in that iteration, or reported in its final report when outside its scope.
 

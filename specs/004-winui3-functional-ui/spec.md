@@ -98,7 +98,7 @@ A person exports the project, choosing the profile (full or light) and the resul
 
 ### User Story 4 - Prepare the inputs: images, supports, nail layouts, spools (Priority: P1)
 
-A person imports a picture, crops and adjusts it, picks the support shape and its zones, defines nails by hand or by import, and defines the spools and palette. Each choice is kept in the project and shown back on its page and in its previews.
+A person imports an image, crops and adjusts it, picks the support shape and its zones, defines nails by hand or by import, and defines the spools and palette. Each choice is kept in the project and shown back on its page and in its previews.
 
 **Why this priority**: these pages are the content of a project; without them there is nothing to save, export or weave.
 
@@ -106,8 +106,8 @@ A person imports a picture, crops and adjusts it, picks the support shape and it
 
 **Acceptance Scenarios**:
 
-1. **Given** a PNG, JPEG or WebP picture, **When** the person imports it, **Then** it appears in the project with its detected type, suggested mode and a thumbnail; a file that is not a readable picture is refused with a message.
-2. **Given** an imported picture, **When** the person crops, rotates and adjusts brightness, contrast, gamma, blur, grayscale, threshold and inversion, **Then** the preview and the stored target image follow, and the source picture is kept unchanged.
+1. **Given** a PNG, JPEG or WebP image, **When** the person imports it, **Then** it appears in the project with its detected type, suggested mode and a thumbnail; a file that is not a readable image is refused with a message.
+2. **Given** an imported image, **When** the person crops, rotates and adjusts brightness, contrast, gamma, blur, grayscale, threshold and inversion, **Then** the preview and the stored target image follow, and the source image is kept unchanged.
 3. **Given** a support shape of any listed type and its parameters, **When** the person edits them, **Then** the outline and the resolved polyline stored in the project match the preview.
 4. **Given** a layout, **When** the person adds, moves, relabels, removes or lists nails, or imports a CSV, TSV, JSON, SVG or DXF table, **Then** the layout holds exactly those nails; invalid rows are reported with their line and nothing is half-imported.
 5. **Given** the spools page, **When** the person adds, edits, reorders or removes a spool or chooses a palette (up to 12 colours), **Then** each spool keeps its name, colour, diameter and available length. Colours always have a text name. The opacity of a spool is set on the Compute path page.
@@ -182,7 +182,7 @@ The team can run one command and know, for each kind of item and each field, tha
 ## Edge Cases
 
 - A project that holds a 3D frame, its layouts and results: opened, listed read-only, never altered; Save and export carry it unchanged; its results are not offered to the workshop or the exports.
-- A picture with EXIF orientation: shown and stored upright; metadata not stored.
+- An image with EXIF orientation: shown and stored upright; metadata not stored.
 - The application closed while a save is running: the previous file stays complete and no temporary file is left; the close waits for the save or the person cancels it.
 - The same project and result open in two workshop windows: each step write is atomic; the last writer wins; no partial write.
 - WebP import on a system without a WebP decoder (Windows 10 1809 without the extension): the WebP choice is disabled with its reason; PNG and JPEG work.
@@ -195,7 +195,7 @@ The team can run one command and know, for each kind of item and each field, tha
 - A result whose sequence uses several spools, a rotation change at each nail, or the escape spool index.
 - Deleting an item then adding another: the new identifier is never one used before in this project.
 - Very large layouts (100,000 nails) and sequences (5,000,000 steps): the window stays responsive; memory stays bounded.
-- A picture with EXIF orientation: shown and stored upright; metadata not stored.
+- An image with EXIF orientation: shown and stored upright; metadata not stored.
 - A project saved by this application on one architecture and opened on the other (x64, ARM64): same content.
 - Closing the application during a save: the previous file stays complete.
 - Opening the same project in the workshop in two windows: progress is not corrupted (last writer wins on a step, never a partial write).
@@ -207,7 +207,7 @@ The team can run one command and know, for each kind of item and each field, tha
 
 **Project file**
 
-- **FR-001**: The application MUST create, open, save, save as, close and export projects in the `.loomora` format of spec 002, with the commands of the Project page. The "Current project" section of that page (with its Results and export options) is shown only once a project is created or opened; a new project is titled "Project title" by default.
+- **FR-001**: The application MUST create, open, save, save as, close and export projects in the `.loomora` format of spec 002, with the commands of the Project page. The "Current project" section of that page (with its Results and export options) is shown only once a project is created or opened; a new project is titled "Project title" by default. The first-run flow: a new project opens the Supports page on its Add action. The first support opens the Images tab on its Add action, the first image opens the Spools tab on its Add action, and the first spool opens the Nails tab on its Add action, with the only support and the only image selected, on the Image view. "First" means the count was zero before the OK. An object that is not the first of its kind opens nothing. Cancel starts nothing.
 - **FR-002**: Saving MUST be atomic: the previous file stays complete until the new one is fully written; a failed save MUST report the reason and keep the previous file.
 - **FR-003**: Opening MUST validate the file with the mandatory checks of §9.1 and show every issue (errors refuse the file; warnings do not). A refused file MUST NOT change the current project.
 - **FR-004**: Opening a project for use (workshop, instructions, exports) MUST NOT change a byte of the file nor its modification time.
@@ -227,7 +227,7 @@ The team can run one command and know, for each kind of item and each field, tha
 
 **Working pages**
 
-- **FR-018**: Images: import PNG, JPEG and WebP; crop (circular or rectangular) and rotate; adjust brightness, contrast, gamma, blur, grayscale, threshold and inversion; show the detected type and suggested mode; keep the source unchanged and store the processed target.
+- **FR-018**: Images: import PNG, JPEG and WebP; crop (rectangular) and rotate; adjust brightness, contrast, gamma, blur, grayscale, threshold and inversion; show the detected type and suggested mode; keep the source unchanged and store the processed target.
 - **FR-019**: Supports: choose and edit every listed outer shape and its parameters; add, order and remove exclusion zones; store the parameters and the resolved outline. A click on a row does nothing; each row has a "..." button whose menu holds Edit… and Remove, as the Images list does.
 - **FR-020**: Nail layouts: each layout is linked to its support, which the page shows; the x and y (mm) fields give the offset of the layout. Set the "Maximum number of nails", the "Nail diameter (mm)" and, beside it, the "Minimum distance (mm)"; choose the "Initial shape"; add, move, relabel, remove and list nails; import CSV, TSV, JSON, SVG and DXF; reject invalid rows with their position and import nothing from a table that has an error.
 - **FR-021**: Spools: add, edit, reorder and remove spools; choose palettes (CMYK, grayscale, custom up to 12); choose the weaving strategy.
@@ -252,7 +252,7 @@ The team can run one command and know, for each kind of item and each field, tha
 
 - **FR-035**: Every working control MUST be operable by keyboard, have an accessible name, and announce status changes (progress, errors, saved, refused) to screen readers; colours MUST come with a text label.
 - **FR-036**: The three themes (system, light, dark) and high contrast MUST work on every page; texts follow the system text size; the layout adapts down to 500 epx.
-- **FR-037**: Every error (open, save, export, import of a picture or of a nail table, print, workshop file) MUST be shown as a message with the reason, what stayed unchanged and the next step, and announced to screen readers; no error leaves the project in a half-changed state.
+- **FR-037**: Every error (open, save, export, import of an image or of a nail table, print, workshop file) MUST be shown as a message with the reason, what stayed unchanged and the next step, and announced to screen readers; no error leaves the project in a half-changed state.
 
 **Test battery**
 

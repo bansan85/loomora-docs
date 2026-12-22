@@ -4,7 +4,7 @@
 
 ## 1. Setup
 
-- Picture: a solid black square, 50 mm (proposed size). It is the spec US1 picture.
+- Image: a solid black square, 50 mm (proposed size). It is the spec US1 image.
 - Spool: a string diameter well below 1 mm (proposed), so V1 does not interfere except in its own scenario.
 - Layouts: Q-1 to Q-6 use a new motif layout. Q-11 and Q-12 use a contour layout (Outline method).
 
@@ -16,18 +16,18 @@ Each scenario gives the steps, then the expected result.
 
 ### Q-1 Motif hatching placed in Compute nails
 
-1. Open the square picture. Choose Compute nails, then Motif, then Hatching.
+1. Open the square image. Choose Compute nails, then Motif, then Hatching.
 2. Set angle 45 and step 5. Place the motif with min distance 2 mm.
 3. Expected: the layout is saved with `motif` = `{ "pattern": "hatching", "hatching": { "angle_deg": 45, "step_mm": 5 } }`. The nail count and `dropped_lines` = 0 are shown. Two lines chosen by eye are about 5 mm apart, and their ends lie on the outline.
 
 ### Q-2 Refusal: step out of range
 
-1. Same picture. Set step 0.5 mm.
+1. Same image. Set step 0.5 mm.
 2. Expected: refused, text "hatching.step_mm (0.5 mm) is outside the range 1 to 100 mm". The layout is unchanged.
 
 ### Q-3 Refusal: step larger than the shape
 
-1. Same picture. Set step 100 mm.
+1. Same image. Set step 100 mm.
 2. Expected: refused, text "no string of the pattern fits the shape: no line of hatching crosses the shape at this step". The layout is unchanged.
 
 ### Q-4 Refusal: GPU engine
@@ -38,8 +38,8 @@ Each scenario gives the steps, then the expected result.
 
 ### Q-5 Refusal: photograph
 
-1. Same motif, a photographic picture of the same square.
-2. Expected: refused, text "the picture is not solid shapes".
+1. Same motif, a photographic image of the same square.
+2. Expected: refused, text "the image is not solid shapes".
 
 ### Q-6 Refusal: parameter of the motif
 
@@ -85,7 +85,7 @@ Each scenario gives the steps, then the expected result.
 
 ### Q-14 Two separate squares
 
-1. Triangulation motif on a picture with two separate solid squares.
+1. Triangulation motif on an image with two separate solid squares.
 2. Expected: one `joining` step between the two parts. Its count is in `added_strings` (O-6). Every string stays inside one of the squares (FR-003).
 
 ## 3. Commands (Not Run Now)

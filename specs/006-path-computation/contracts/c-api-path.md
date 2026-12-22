@@ -28,6 +28,10 @@ uint32_t loomora_path_api_version(void);   /* 1 */
 typedef struct loomora_path_job loomora_path_job;
 ```
 
+## Request
+
+The request JSON names a String with the member `string` (ADR 0046). The frame, layout, image, spools and the path parameters come from the String. A member that the request also gives must agree with it, else the refusal names the field. A request with the earlier member `composition` is refused as an unknown member. Without `string`, the request keeps its explicit `nails` list. For an anchored String, `start_nail` must be null.
+
 ## Estimate and validation
 
 ```c
@@ -66,6 +70,8 @@ int32_t loomora_path_job_advance(loomora_path_job *job, uint32_t max_lines,
                                  loomora_progress_fn cb, void *user);
 ```
 
+**Anchored placement (phase 0).** For an anchored String, the first `advance` calls of phase 0 place the nails before the admissibility table. The placement uses the rules of `images.<id>.anchored`, puts the nails inside the frame outline and outside its exclusion zones, and places at most `max_nails` nails (ADR 0046). The progress callback receives (placed nails, `max_nails`) during that step. Fewer than 2 nails placed fails the job with `LOOMORA_ERR_INVALID_ITEM` on the field `string`. A stop during the placement ends the job in phase 3 with no nail.
+
 ## Progress and output
 
 ```c
@@ -85,6 +91,11 @@ int32_t loomora_path_job_progress(const loomora_path_job *job, loomora_path_prog
 
 /* Number of steps (lines + 1 when at least one line exists, else 0). */
 int64_t loomora_path_job_step_count(const loomora_path_job *job);
+
+/* The number of nails of the job (ADR 0046): the nails of the layout for fixed nails, the nails placed by
+   the placement step for anchored nails, 0 before that step ends. LOOMORA_ERR_INVALID when job is NULL.
+   Same thread use as loomora_path_job_progress. */
+int64_t loomora_path_job_nail_count(const loomora_path_job *job);
 
 /* Steps from `first`, at most `count`, into out (loomora_step of spec 002: first record type 1
    start, the others type 0 segment, rotation as the nail visit's). Returns the number written,
@@ -142,8 +153,10 @@ int64_t loomora_path_job_canvas_png(const loomora_path_job *job, uint8_t *buf, s
 int64_t loomora_path_job_settings(const loomora_path_job *job, char *buf, size_t cap);
 
 /* The result object of the computation (data-model "Result object"), as UTF-8 JSON,
-   NUL-terminated: name, created_at, frame, layout, images, spools (with length_mm = the length
-   used, rounded up to the millimetre by the backend), levels false. `name` and `created_at`
+   NUL-terminated: name, created_at, frame, images, spools (with length_mm = the length
+   used, rounded up to the millimetre by the backend), levels false, then `layout` (fixed nails) or `nails`
+   (the nails of an anchored run, in the element form of a layout nails.json, with no `layout`), and `string`,
+   the snapshot of the String when the job named one (ADR 0046). `name` and `created_at`
    (ISO 8601 UTC) are supplied by the caller; an empty name, or one longer than 256 bytes, returns `LOOMORA_ERR_INVALID_ITEM` and writes "name: <reason>" to msg (msg_cap bytes, NUL-terminated; msg may be NULL, in which case nothing is written). Returns the length without the NUL. With buf == NULL
    returns the length needed; LOOMORA_ERR_CAPACITY when cap is too small. */
 int64_t loomora_path_job_result_json(const loomora_path_job *job, const char *name,

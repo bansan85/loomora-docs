@@ -19,10 +19,10 @@ Every generation takes the same input and then follows one of the four placement
 flowchart TD
     A["Generate nails button"] --> B{"Parameters valid?<br/>(FR-002, data-model section 1)"}
     B -- "no" --> E1["Message naming the field<br/>no computation, no layout"]
-    B -- "yes" --> C["Input: outline, exclusions,<br/>adjusted picture as luminance, parameters"]
+    B -- "yes" --> C["Input: outline, exclusions,<br/>adjusted image as luminance, parameters"]
     C --> D{"Placement?"}
     D -- "outline" --> O["Nails evenly spaced around the outline<br/>section 3"]
-    D -- "edge" --> G["Strong edges of the picture<br/>section 4"]
+    D -- "edge" --> G["Strong edges of the image<br/>section 4"]
     D -- "density" --> Dn["Denser where darker<br/>section 5"]
     D -- "mesh" --> M{"Structure?"}
     M -- "adaptive_grid" --> MA["Adaptive grid<br/>section 6"]
@@ -75,7 +75,7 @@ sequenceDiagram
 
 ## 3. Option "Nails evenly spaced around the outline"
 
-Placement without a picture. Nails are at equal distance along the outline, and along the exclusion contours when that box is ticked. Reference: R5.
+Placement without an image. Nails are at equal distance along the outline, and along the exclusion contours when that box is ticked. Reference: R5.
 
 ```mermaid
 flowchart TD
@@ -97,11 +97,11 @@ flowchart TD
 
 ## 4. Option "Along the strong edges of the image"
 
-Edges are detected on the adjusted picture. Nails sit on the contour, with more of them where strong edges reach the contour. Reference: R6. No random draw: the seed is not used.
+Edges are detected on the adjusted image. Nails sit on the contour, with more of them where strong edges reach the contour. Reference: R6. No random draw: the seed is not used.
 
 ```mermaid
 flowchart TD
-    A["Adjusted picture<br/>8-bit luminance"] --> B["Separable Gaussian blur<br/>[1 4 6 4 1], shift 8"]
+    A["Adjusted image<br/>8-bit luminance"] --> B["Separable Gaussian blur<br/>[1 4 6 4 1], shift 8"]
     B --> C["Sobel gradients gx, gy"]
     C --> D["Edge strength m = min(255, (abs(gx) + abs(gy)) >> 2)"]
     D --> E{"Detector?"}
@@ -122,16 +122,16 @@ flowchart TD
 
 ---
 
-## 5. Option "Nails denser where the picture is dark"
+## 5. Option "Nails denser where the image is dark"
 
 ### 5a. Density field shared by the three methods
 
 ```mermaid
 flowchart TD
-    A["Adjusted picture"] --> B["Darkness d = 1 − Y/255"]
+    A["Adjusted image"] --> B["Darkness d = 1 − Y/255"]
     B --> C["Working grid ≤ 1024 px<br/>(box filter)"]
     C --> D["ρ(p) = (1 − s) + s · d(p)<br/>s = density / 100, floor 0.02"]
-    D --> E{"ρ zero everywhere?<br/>(white picture at 100 %)"}
+    D --> E{"ρ zero everywhere?<br/>(white image at 100 %)"}
     E -- "yes" --> F["ρ = 1 everywhere<br/>reason: no_detail"]
     E -- "no" --> G["Field kept"]
     F --> H{"Method?"}
@@ -166,7 +166,7 @@ flowchart LR
     A["Selected contour"] --> B["Quantiles of ρ along the contour<br/>(same method as edges)"]
     B --> C["Contour nails"]
     D["Selected interior"] --> E["Interior nails (5b)"]
-    C --> F["Share of n between zones<br/>by mass: ∫ρ ds or Σ ρ · area,<br/>largest remainder"]
+    C --> F["Share of n between nailing areas<br/>by mass: ∫ρ ds or Σ ρ · area,<br/>largest remainder"]
     E --> F
 ```
 
@@ -227,14 +227,14 @@ Triangle link: the size callback and the error path must be checked before the c
 
 ## 8. Share and caps (common rule)
 
-Rule used for every zone and every contour. Reference: R5, R7.
+Rule used for every nailing area and every contour. Reference: R5, R7.
 
 ```mermaid
 flowchart LR
-    A["Mass of each zone<br/>contour: ∫ρ ds (or length if ρ = 1)<br/>interior: Σ ρ · area"] --> B["Quota = n × mass / total mass"]
+    A["Mass of each nailing area<br/>contour: ∫ρ ds (or length if ρ = 1)<br/>interior: Σ ρ · area"] --> B["Quota = n × mass / total mass"]
     B --> C["Integer part, then the remainders<br/>in decreasing order, ties by index"]
-    C --> D["Cap per zone:<br/>floor(L / d_min) for a contour<br/>interior: no numeric cap, stop rule gives no_room<br/>leftover nails not moved to another zone"]
-    D --> E["Number of nails per zone"]
+    C --> D["Cap per nailing area:<br/>floor(L / d_min) for a contour<br/>interior: no numeric cap, stop rule gives no_room<br/>leftover nails not moved to another nailing area"]
+    D --> E["Number of nails per nailing area"]
 ```
 
 ---
@@ -245,7 +245,7 @@ flowchart LR
 flowchart TD
     A["Nails in millimetres"] --> B["Rounded to 0.001 mm<br/>before any distance check"]
     B --> C["loomora_nail records<br/>id from 1 to N, kind 1, 2 or 3, flags 0"]
-    C --> D["JSON report<br/>requested, placed, reason,<br/>effective_spacing_mm, placed_per_zone"]
+    C --> D["JSON report<br/>requested, placed, reason,<br/>effective_spacing_mm, placed_per_nailing_area"]
     D --> E["Layout created:<br/>name = computed_name, same frame"]
     E --> F["min_distance_mm and nail_diameter_mm copied<br/>into the layouts entry of compute.json for the new layout"]
     F --> G["Project modified; written on save"]
@@ -255,9 +255,9 @@ flowchart TD
 
 ## 10. Summary table of the options
 
-| Option | Picture required | Random (seed) | Allowed zones | Possible reasons | Reference |
+| Option | Image required | Random (seed) | Allowed nailing areas | Possible reasons | Reference |
 |---|---|---|---|---|---|
-| Nails evenly spaced around the outline | no | no | Outer, exclusions | `no_zone`, `min_distance` | R5, section 3 |
+| Nails evenly spaced around the outline | no | no | Outer, exclusions | `no_nailing_area`, `min_distance` | R5, section 3 |
 | Along the strong edges | yes | no | Outer, exclusions | `no_edge`, `min_distance` | R6, section 4 |
 | Denser where darker, blue noise | yes | yes | Outer, exclusions, interior | `no_detail`, `no_room`, `min_distance` | R7, sections 5a, 5b, 5c |
 | Denser where darker, Poisson | yes | yes | Outer, exclusions, interior | `no_detail`, `no_room`, `min_distance` | R7, sections 5a, 5b, 5c |
@@ -275,4 +275,4 @@ flowchart TD
 2. **Minimum angle of the refinement** (section 7): 20° (research R8). To confirm at the spike (T002), because the value is the usual one of Triangle's `-q` option, not yet checked in its source.
 3. **Minimum distance between nails** (section 7): settled by FR-011 ("No two nails are closer than the grid spacing"), checked against the kept nails. A candidate that would break it is dropped and counted with reason `min_distance`.
 4. **Exact name of Triangle's size callback** and behaviour of its error path: to verify in the spike (T002, T003).
-5. **Cap per zone in the density placement** (section 8): settled. A contour is capped at `floor(L / d_min)`; the interior has no numeric cap and ends with reason `no_room`; nails left over by a zone are not moved to another zone (research R7).
+5. **Cap per nailing area in the density placement** (section 8): settled. A contour is capped at `floor(L / d_min)`; the interior has no numeric cap and ends with reason `no_room`; nails left over by a nailing area are not moved to another nailing area (research R7).

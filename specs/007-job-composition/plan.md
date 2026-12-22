@@ -11,7 +11,7 @@ A new **Composition** tab (WinUI 3 only) combines a support, a nail layout, its 
 Technical approach, from research.md:
 - Rules stay in the backend (constitution II): the containment check (FR-011, FR-024), the validation of compositions (`core/src/jobs`), the adjustments and geometry pixels (`loomora_image_*`), the offset applied to the path and placement inputs.
 - The layout nails keep their current convention (relative to the support centre). The offset of the layout is applied rigidly when the nails are shown, when a path is computed, and when a placement is checked.
-- ADR 0035 (proposed) records the three exceptions to the accepted ADRs: the fit and centring stored (amends ADR 0025 rule 7), and the composition kept rather than pruned when it points to a missing item (exception to ADR 0026).
+- ADR 0035 (proposed) records an exception to an accepted ADR: a composition that points to a missing item is kept rather than pruned (exception to ADR 0026).
 
 ## Technical Context
 
@@ -55,7 +55,6 @@ Technical approach, from research.md:
 | X. Host tools | PASS | Python 3.8+ standard library only, if a tool is added. |
 
 **Exceptions (each needs an ADR, not a violation)**:
-- Stored fit and centring of a composition: an amendment of ADR 0025 rule 7 (ADR 0035).
 - A composition that points to a missing item is kept and marked incomplete, not pruned: an exception to ADR 0026 (ADR 0035).
 
 **Result**: no unjustified violation. Gate IV is satisfied by ordering the tasks (tests first).
@@ -131,5 +130,4 @@ docs/requirements-specification.md            §2.3 postponed entries for the ot
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
 | None unjustified | | |
-| Exception to ADR 0025 rule 7 (fit and centring stored) | Spec FR-013, FR-019: the fit is part of the composition | Keeping it in the UI loses it on reopen, which FR-003 forbids |
 | Exception to ADR 0026 pruning (compositions kept) | Spec FR-035: an incomplete composition is kept and shown | Pruning deletes user work silently |

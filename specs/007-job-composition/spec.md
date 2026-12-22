@@ -36,7 +36,7 @@ The person opens the Composition tab, placed in the Computation group between Ne
 
 1. **Given** a project with one nail layout and one image, **When** the person opens the Composition tab, **Then** only the nail layout selector is enabled; the image selector is disabled until a nail layout is chosen, and the tab shows the support of the layout.
 2. **Given** a nail layout with no offset set, **When** the person chooses it, **Then** its x and y show 0.0 mm (the centre of the support) and the preview shows the layout there.
-3. **Given** a nail layout is chosen, **When** the person chooses an image, **Then** the image appears in the preview with the default fit (rectangular), and the imported image is unchanged.
+3. **Given** a nail layout is chosen, **When** the person chooses an image, **Then** the image appears in the preview, and the imported image is unchanged.
 4. **Given** a complete composition, **When** the person saves it with a name, **Then** it appears in the list of compositions of the project and survives closing and reopening the project with every value unchanged.
 5. **Given** a project with no image, **When** the person opens the Composition tab, **Then** the tab says that an image must be imported first, and no composition can be saved.
 
@@ -62,25 +62,24 @@ The person places the nail layout on the support. The default is the centre of t
 
 ### User Story 3 - Edit the image and its adjustments in the Composition tab (Priority: P1)
 
-The person edits the image in the Composition tab, with the same controls and the same behaviour as the Compute path edit window: rotation by quarter turns and by slider, mirror (horizontal and vertical), zoom, move, free or square crop, circular or rectangular fit, and the image adjustments (brightness, contrast, gamma, blur, threshold, grayscale, invert). Every geometry change can be made by input and by mouse in the large preview. The imported image never changes.
+The person edits the image in the Composition tab, with the same controls and the same behaviour as the Compute path edit window: rotation by quarter turns and by slider, mirror (horizontal and vertical), zoom, move, free or square crop, and the image adjustments (brightness, contrast, gamma, blur, threshold, grayscale, invert). Every geometry change can be made by input and by mouse in the large preview. The imported image never changes.
 
 **Why this priority**: The image is one of the three parts of the composition, and its geometry and adjustments are stored for the first time.
 
-**Independent Test**: On a composition with an image, zoom to 150 %, rotate 90°, move the picture by 30 px to the right by drag, crop to a 200 × 120 px frame, set brightness to 10; save; reopen; check that the values and the preview are the same, and that the source image file is byte-identical.
+**Independent Test**: On a composition with an image, zoom to 150 %, rotate 90°, move the image by 30 px to the right by drag, crop to a 200 × 120 px frame, set brightness to 10; save; reopen; check that the values and the preview are the same, and that the source image file is byte-identical.
 
 **Acceptance Scenarios**:
 
-1. **Given** an image is chosen, **When** the person drags the picture in the preview, **Then** the picture moves with the pointer and the pan values update.
+1. **Given** an image is chosen, **When** the person drags the image in the preview, **Then** the image moves with the pointer and the pan values update.
 2. **Given** an image is chosen, **When** the person drags a corner or an edge of the crop frame, **Then** the frame resizes, keeps a minimum size, and the width and height fields update.
-3. **Given** the fit is set to circular, **When** the preview is shown, **Then** the crop frame is drawn as a circle and the saved crop is the circle's bounding square.
-4. **Given** any change in the tab, **When** the person opens the Images page, **Then** the imported image is unchanged.
-5. **Given** the person zooms out so that the picture no longer covers the crop frame, **When** the change is made, **Then** the uncovered area is shown clearly and the composition is still saved.
+3. **Given** any change in the tab, **When** the person opens the Images page, **Then** the imported image is unchanged.
+4. **Given** the person zooms out so that the image no longer covers the crop frame, **When** the change is made, **Then** the uncovered area is shown clearly and the composition is still saved.
 
 ---
 
 ### User Story 4 - Compute nails from a composition (Priority: P2)
 
-Compute nails takes one composition as its input. Its own image, support and nail layout selectors are replaced by one composition selector. The nails it generates replace the nails of the composition's nail layout, computed on the composition's support, at the composition's position, with the composition's image as edited. Its placement method, its parameters and its target zones are unchanged. The number of nails, the zone and the minimum distance of the layout are still set on the Nail layouts page.
+Compute nails takes one composition as its input. Its own image, support and nail layout selectors are replaced by one composition selector. The nails it generates replace the nails of the composition's nail layout, computed on the composition's support, at the composition's position, with the composition's image as edited. Its placement method, its parameters and its target nailing areas are unchanged. The number of nails, the nailing area and the minimum distance of the layout are still set on the Nail layouts page.
 
 **Why this priority**: It connects the composition to the nail generation. It can follow User Stories 1 to 3.
 
@@ -133,8 +132,8 @@ When the person adds a support, the shape selected by default is a rectangle, no
 - A support is changed after a composition used it (its size or shape): the composition keeps its values, is marked as needing a check when its layout no longer fits, and Compute path and Compute nails refuse it until the person fixes it. It is never moved silently.
 - The layout, the image or the support of a composition is deleted: the composition stays in the project, marked as incomplete; it cannot be used for computation until the person chooses the missing item again.
 - A composition is deleted while a result uses it: the results computed from it are listed and deleted only after confirmation.
-- The crop frame is larger than the picture after a zoom out: the frame is limited to the picture area, or the uncovered area is shown; the saved values match what is drawn.
-- Rotation of 90° with a non-square crop: the frame keeps its size on the support; the picture rotates under it.
+- The crop frame is larger than the image after a zoom out: the frame is limited to the image area, or the uncovered area is shown; the saved values match what is drawn.
+- Rotation of 90° with a non-square crop: the frame keeps its size on the support; the image rotates under it.
 - A position typed with more than one decimal: rounded to 0.1 mm, and the displayed value is updated.
 - A layout with a very large number of nails: the preview stays responsive; nails too small to see are drawn as simple markers.
 - A project saved before this change, with no composition: it opens unchanged; Compute path and Compute nails show their composition selector empty, and no value is invented.
@@ -168,16 +167,16 @@ When the person adds a support, the shape selected by default is a rectangle, no
 
 **Image edit and adjustments**
 
-- **FR-013**: The image MUST be editable in the Composition tab with the same controls and behaviour as the Compute path edit window: rotation by quarter turns and by slider, mirror horizontal and vertical, zoom, move, free or square crop, and circular or rectangular fit. The quarter-turn and mirror controls are icon buttons on one row above the rotation slider. The picture position is set in millimetres as Image x (mm) and Image y (mm), from the centre of the crop frame. The size of the picture (the Size slider) goes from 5 % to 2000 %, on a logarithmic scale: the handle moves by equal ratios, the thumb tooltip and the automation value give the percent, and the wheel and the + and - keys change the size by a ratio of 1.05 per step.
+- **FR-013**: The image MUST be editable in the Composition tab with the same controls and behaviour as the Compute path edit window: rotation by quarter turns and by slider, mirror horizontal and vertical, zoom, move, free or square crop. The quarter-turn and mirror controls are icon buttons on one row above the rotation slider. The image position is set in millimetres as Image x (mm) and Image y (mm), from the centre of the crop frame. The size of the image (the Size slider) goes from 5 % to 2000 %, on a logarithmic scale: the handle moves by equal ratios, the thumb tooltip and the automation value give the percent, and the wheel and the + and - keys change the size by a ratio of 1.05 per step.
 - **FR-014**: The image adjustments (brightness, contrast, gamma, blur, threshold, grayscale, invert) MUST be editable in the Composition tab, and belong to the composition (§4.2 of the requirements).
-- **FR-015**: Every geometry change and adjustment MUST be possible by input and by mouse in the large preview (dragging the picture, dragging the crop frame and its corners).
+- **FR-015**: Every geometry change and adjustment MUST be possible by input and by mouse in the large preview (dragging the image, dragging the crop frame and its corners).
 - **FR-016**: The imported image MUST NOT change through any edit in the tab (§4.1 and §4.2).
-- **FR-017**: The picture type (solid shapes or photograph, §4.1) stays on the Images page, per image; it is not part of the composition.
+- **FR-017**: The image type (solid shapes or photograph, §4.1) stays on the Images page, per image; it is not part of the composition.
 
 **Composition as a project item**
 
 - **FR-018**: The person MUST be able to save the current choices as a named composition. The name box starts with "Composition". Several compositions MAY exist in one project. A name is required and must be unique in the project.
-- **FR-019**: A composition MUST keep: its nail layout (and so its support), the image, the image geometry (rotation, mirror, zoom, pan, crop frame, fit) and the image adjustments.
+- **FR-019**: A composition MUST keep: its nail layout (and so its support), the image, the image geometry (rotation, mirror, zoom, pan, crop frame) and the image adjustments.
 - **FR-020**: The person MUST be able to reopen, rename, edit and delete a composition from the tab.
 - **FR-021**: Identifiers of compositions MUST be stable and never reused within a project, as required for all project items (§9.1).
 
@@ -186,7 +185,7 @@ When the person adds a support, the shape selected by default is a rectangle, no
 - **FR-022**: The Compute nails page MUST take one composition as its input, in place of its own image, support and nail layout selectors.
 - **FR-023**: The nails generated MUST replace the nails of the composition's nail layout, and MUST be computed on the support of the composition's nail layout, at the position (x, y) of that layout, with the composition's image as edited (geometry and adjustments).
 - **FR-024**: A generated nail that would fall outside the support MUST refuse the run, with the reason shown; the layout keeps its previous nails.
-- **FR-025**: The placement method, its parameters and the target zones of Compute nails keep their meaning. The number of nails, the zone and the minimum distance of a layout are still set on the Nail layouts page.
+- **FR-025**: The placement method, its parameters and the target nailing areas of Compute nails keep their meaning. The number of nails, the nailing area and the minimum distance of a layout are still set on the Nail layouts page.
 - **FR-026**: Replacing the nails of a layout used by results MUST ask the person to confirm the deletion of those results first (§9.1).
 
 **Compute path**
@@ -210,8 +209,8 @@ When the person adds a support, the shape selected by default is a rectangle, no
 
 **Presentation and interaction**
 
-- **FR-037**: The large preview MUST draw the support at its real dimensions (mm), with millimetre rulers on its top and left edges and the outline of the support. It draws no coloured board under the picture: the stage surface is the backdrop, and the picture is drawn over it. A board that keeps the size of the support would stay visible when the picture is zoomed out, and would hide nothing.
-- **FR-038**: Every drag MUST have a keyboard equivalent: arrow keys move the layout by 0.1 mm and Shift + arrow by 1 mm; the picture and the crop frame can be nudged the same way. The preview is reachable with Tab, in the order of the steps.
+- **FR-037**: The large preview MUST draw the support at its real dimensions (mm), with millimetre rulers on its top and left edges and the outline of the support. It draws no coloured board under the image: the stage surface is the backdrop, and the image is drawn over it. A board that keeps the size of the support would stay visible when the image is zoomed out, and would hide nothing.
+- **FR-038**: Every drag MUST have a keyboard equivalent: arrow keys move the layout by 0.1 mm and Shift + arrow by 1 mm; the image and the crop frame can be nudged the same way. The preview is reachable with Tab, in the order of the steps.
 - **FR-039**: The controls MUST follow the order of the choices (support, nail layout with its position, image with its geometry, adjustments, save). Each step is numbered, because the order is a real sequence. A later step is not offered before the one it needs.
 - **FR-040**: The layout MUST adapt to the width of the page (the window less the navigation pane): the preview and the controls side by side from 960 px; stacked below it, in two columns from 720 px and in one column below 720 px. The preview never shrinks below 480 px, and no horizontal scrolling appears.
 - **FR-041**: The only animated moment is the move of the layout to the centre when a nail layout is chosen. It is skipped when Windows animation effects are off. Direct manipulation (drag, nudge) is never eased.
@@ -221,15 +220,15 @@ When the person adds a support, the shape selected by default is a rectangle, no
 
 - **Support**: an existing item (§3). Its shape default changes only for new supports.
 - **Nail layout**: an existing item (§3.4, §9.1). Its nails are expressed in the coordinates of its support, origin at the centre of the support's bounding box, in millimetres. Compute nails replaces its nails.
-- **Image**: an existing item (§4.1). Imported pictures are never modified. Its picture type stays on the Images page.
+- **Image**: an existing item (§4.1). Imported images are never modified. Its image type stays on the Images page.
 - **Composition** (new): a named, reusable item of the project. It refers to one nail layout (whose support it uses) and one image, and holds the image geometry and the image adjustments. The position (x, y) of its nail layout is the offset of that layout (FR-008). It has a stable identifier. It is the input of Compute nails and of Compute path.
 - **Result** (existing, §9.1): now also records the composition it was computed from.
 
 ## Interface direction (design plan, reviewed against the brief)
 
-**Subject and audience**: a string-art workshop. The person pins nails into a physical board and winds thread between them. The screen must read as that board, not as a chart. Primary job: place the nails and the picture on the board so the result is right before it is cut or drilled.
+**Subject and audience**: a string-art workshop. The person pins nails into a physical board and winds thread between them. The screen must read as that board, not as a chart. Primary job: place the nails and the image on the board so the result is right before it is cut or drilled.
 
-**Concept**: the stage is the board. The preview is drawn at the real scale of the support, with millimetre rulers on its edges. Nails are drawn as pins with a small shadow; the layout is a dashed outline; the picture is drawn in full, under the support and its nails, with no dimmed surround and no crop window (the crop is the whole picture). This is the one memorable element. Everything around it stays quiet.
+**Concept**: the stage is the board. The preview is drawn at the real scale of the support, with millimetre rulers on its edges. Nails are drawn as pins with a small shadow; the layout is a dashed outline; the image is drawn in full, under the support and its nails, with no dimmed surround and no crop window (the crop is the whole image). This is the one memorable element. Everything around it stays quiet.
 
 **Colour** (the shell already follows the Windows light or dark theme):
 
@@ -311,7 +310,7 @@ The stage takes the larger share of the width; the rail is fixed at about 320 px
 - The default rectangle keeps the current default dimensions (200 mm × 200 mm, a square, which is a rectangle in §3.2). The owner may change this value later.
 - Zones keep their current circular default (FR-002).
 - The format addition follows the precedent of the compute members added by ADR 0029 and 0033 and the minor-version rule of §9.1. The architecture decision required by FR-034 records it.
-- Image adjustments already stored per image (brightness, contrast, gamma, blur, threshold, grayscale, invert, under the image's entry of compute.json) are not lost: they are the starting values of a composition created from that image. The picture type stays per image (FR-017). The exact storage is decided in the plan.
+- Image adjustments already stored per image (brightness, contrast, gamma, blur, threshold, grayscale, invert, under the image's entry of compute.json) are not lost: they are the starting values of a composition created from that image. The image type stays per image (FR-017). The exact storage is decided in the plan.
 - Compute nails keeps its placement methods and parameters; only its inputs change (FR-022 to FR-025).
 - The Composition tab uses the existing navigation of the Computation group; Network is unchanged.
 - Other UIs (Legacy, the other Modern platforms) are out of this specification (FR-036).

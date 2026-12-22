@@ -7,7 +7,6 @@
     "name",
     "created_at",
     "frame",
-    "layout",
     "images",
     "spools",
     "steps",
@@ -36,7 +35,449 @@
     "layout": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 4294967295
+      "maximum": 4294967295,
+      "description": "The fixed nail set of the run (spec 002 section 4.3). Exactly one of layout and nails is present."
+    },
+    "string": {
+      "description": "Snapshot of the String at compute time (ADR 0046). Never changed after the save.",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "placement",
+        "geometry",
+        "adjustments"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "placement": {
+          "description": "Zoom, pan and crop of the image on the support (ADR 0035 point 5, ADR 0046).",
+          "type": "object",
+          "required": [
+            "zoom",
+            "pan",
+            "crop"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "zoom": {
+              "type": "number",
+              "minimum": 5,
+              "maximum": 2000
+            },
+            "pan": {
+              "type": "object",
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              }
+            },
+            "crop": {
+              "type": "object",
+              "required": [
+                "left",
+                "top",
+                "width",
+                "height"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "left": {
+                  "type": "number",
+                  "minimum": -10,
+                  "maximum": 10
+                },
+                "top": {
+                  "type": "number",
+                  "minimum": -10,
+                  "maximum": 10
+                },
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                }
+              }
+            }
+          }
+        },
+        "geometry": {
+          "description": "Rotation and flips of the image (ADR 0046). An absent member takes its default: 0, false, false.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rotation": {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 360
+            },
+            "flip_horizontal": {
+              "type": "boolean"
+            },
+            "flip_vertical": {
+              "type": "boolean"
+            }
+          }
+        },
+        "adjustments": {
+          "type": "object",
+          "properties": {
+            "brightness": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "contrast": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "gamma": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 3
+            },
+            "blur": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "threshold": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "grayscale": {
+              "type": "boolean"
+            },
+            "invert": {
+              "type": "boolean"
+            },
+            "invert_mode": {
+              "enum": [
+                "auto",
+                "manual"
+              ]
+            },
+            "type": {
+              "enum": [
+                "solid_shapes",
+                "photograph"
+              ]
+            },
+            "mode": {
+              "enum": [
+                "gray",
+                "color"
+              ]
+            }
+          }
+        },
+        "anchored": {
+          "description": "Anchored rules of the image (ADR 0046). The fill places the nails of a String on its support. A photograph allows edge and density, solid shapes allow all four. An anchored mesh always follows the contours. The reader checks the placement against the image type.",
+          "type": "object",
+          "required": [
+            "placement",
+            "max_nails",
+            "seed",
+            "min_distance_mm",
+            "nail_diameter_mm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "placement": {
+              "enum": [
+                "edge",
+                "density",
+                "mesh",
+                "motif"
+              ]
+            },
+            "max_nails": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 100000
+            },
+            "seed": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{16}$"
+            },
+            "min_distance_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000
+            },
+            "nail_diameter_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100
+            },
+            "edge": {
+              "type": "object",
+              "required": [
+                "detector",
+                "low_threshold",
+                "high_threshold"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "detector": {
+                  "enum": [
+                    "canny",
+                    "sobel"
+                  ]
+                },
+                "low_threshold": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 255
+                },
+                "high_threshold": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 255
+                },
+                "black_white_threshold": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 255
+                }
+              }
+            },
+            "density": {
+              "type": "object",
+              "required": [
+                "method",
+                "percent"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "method": {
+                  "enum": [
+                    "blue_noise",
+                    "voronoi_halftoning",
+                    "poisson_disk_sampling"
+                  ]
+                },
+                "percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              }
+            },
+            "mesh": {
+              "type": "object",
+              "required": [
+                "method",
+                "grid_spacing_mm"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "method": {
+                  "enum": [
+                    "adaptive_grid",
+                    "delaunay_triangulation"
+                  ]
+                },
+                "grid_spacing_mm": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              }
+            },
+            "motif": {
+              "type": "object",
+              "description": "The motif object of the motif placement (spec 010). Its members are checked by the placement parser."
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "placement"
+                ],
+                "properties": {
+                  "placement": {
+                    "const": "edge"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "edge"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "density"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "mesh"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "motif"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "placement"
+                ],
+                "properties": {
+                  "placement": {
+                    "const": "density"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "density"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "edge"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "mesh"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "motif"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "placement"
+                ],
+                "properties": {
+                  "placement": {
+                    "const": "mesh"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "mesh"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "edge"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "density"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "motif"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "placement"
+                ],
+                "properties": {
+                  "placement": {
+                    "const": "motif"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "motif"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "edge"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "density"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "mesh"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "nails": {
+      "description": "Nails of an anchored run (ADR 0046). The entry has the form of a layout nails.json (spec 002 section 4.3).",
+      "type": "object",
+      "required": [
+        "entry"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "entry": {
+          "type": "string",
+          "maxLength": 512
+        }
+      }
     },
     "images": {
       "type": "array",
@@ -238,5 +679,21 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "oneOf": [
+        {
+          "required": [
+            "layout"
+          ]
+        },
+        {
+          "required": [
+            "nails"
+          ]
+        }
+      ]
+    }
+  ]
 }

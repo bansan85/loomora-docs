@@ -6,7 +6,7 @@
 
 > **Storage superseded by ADR 0029 (2026-11-25).** The entry is the official `compute.json`, not `x-loomora/jobs.json`; the member rules of this record remain in force.
 
-> **Point 1 superseded by ADR 0036 (2026-11-28).** The `targets` member is removed from `compute_nails`: the zones of a placement are fixed by its type. The other members of point 1 remain in force.
+> **Point 1 superseded by ADR 0036 (2026-11-28).** The `targets` member is removed from `compute_nails`: the nailing areas of a placement are fixed by its type. The other members of point 1 remain in force.
 
 ## Context
 
@@ -26,7 +26,7 @@ Notation: `NAILS` = `ui/modern/windows-winui3/Prototype/Pages/ComputeNailsPage.x
 
 | Member | Type, closed list or range | Required | Control (default) |
 | --- | --- | --- | --- |
-| `targets` | closed object with exactly `outer`, `exclusions`, `interior`, each a required boolean | yes | the "Target zone" check boxes |
+| `targets` | closed object with exactly `outer`, `exclusions`, `interior`, each a required boolean | yes | the "Target nailing area" check boxes |
 | `targets.outer` | boolean | yes | `NAILS` 169, "Outer edge" (checked) |
 | `targets.exclusions` | boolean | yes | `NAILS` 172, "Inner edges (exclusion zones)" (unchecked) |
 | `targets.interior` | boolean; `true` is refused unless `placement` is `density` or `mesh` | yes | `NAILS` 177, "Interior" (unchecked; the control is enabled for `density` and `mesh` only) |
@@ -37,7 +37,7 @@ Notes:
 - The names `outer`, `exclusions`, `interior` and `computed_name` are those of spec 005 (`specs/005-nail-generation/data-model.md`, section 1). The other spec 005 names (`edge.low`, `density.method` values, `mesh.structure`, `count`, `seed`) differ from ADR 0025; ADR 0025 and this record win, and spec 005 is aligned to them.
 - The text box of `computed_name` has no length limit today: the page must refuse an empty text and a text over 256 bytes (it is "not saved", like the other refused values).
 - The page keeps `targets.interior` `false` while the control is disabled (placement `outline` or `edge`), so that what is stored is what is used.
-- Not checked when the file is saved, because they depend on the choice of the computation, not on the file: the rules of spec 005 (at least one zone for `outline`, `edge` and `density`; `mesh` needs `interior` and no contour) and the uniqueness of `computed_name` among the layouts of the frame. They are checked when "Generate nails" runs (spec 005, FR-002).
+- Not checked when the file is saved, because they depend on the choice of the computation, not on the file: the rules of spec 005 (at least one nailing area for `outline`, `edge` and `density`; `mesh` needs `interior` and no contour) and the uniqueness of `computed_name` among the layouts of the frame. They are checked when "Generate nails" runs (spec 005, FR-002).
 - The nail count (`NAILS` 188 and 193, 5 to 100000) is not stored: it is the chosen layout's count (ADR 0026 point 1). The members `edge`, `density`, `mesh` are unchanged.
 
 ### 2. New members of `compute_path`
@@ -67,7 +67,7 @@ Notes:
 Rules, in the way ADR 0026 point 4 and ADR 0025 decision 6 already state for `compute_nails`:
 
 - The object named like the `fill_pattern` token (`hatching`, `polygonal_patterns`) is required for that pattern and refused for any other; `triangulation`, `eulerian_path` and `none` take none (their controls only show a hint). The object named like the `algorithm` token (`least_squares`, `metaheuristic`) is required for that algorithm and refused for any other; `greedy` takes none (`PATH` 418: "Greedy has no extra parameter"). A value out of its range, a missing member or an unknown member of these closed objects is refused with code `jobs.unknown` or `LOOMORA_ERR_INVALID_ITEM` and the field name (`compute_path.hatching.step_mm`, and so on).
-- Check of the controls (`PATH`, branch `feat/winui3-functional-ui`): `compare_strategies` has the check box `CompareCheck` (`PATH` 546, automation id `compute.compare-check`), so it is kept. `seed` has the number box `SeedBox` (`PATH` 443, automation id `compute.seed-number`) in the "Algorithm parameters" expander, visible for a photograph and collapsed for a solid picture (`PATH` 416, `ComputePage.xaml.cs` line 376), so it is kept; the page writes the box value (default 42) also when the expander is hidden.
+- Check of the controls (`PATH`, branch `feat/winui3-functional-ui`): `compare_strategies` has the check box `CompareCheck` (`PATH` 546, automation id `compute.compare-check`), so it is kept. `seed` has the number box `SeedBox` (`PATH` 443, automation id `compute.seed-number`) in the "Algorithm parameters" expander, visible for a photograph and collapsed for a solid image (`PATH` 416, `ComputePage.xaml.cs` line 376), so it is kept; the page writes the box value (default 42) also when the expander is hidden.
 - `compare_strategies` is only enabled with at least two chosen spools (`ComputePage.xaml.cs` line 330); the page saves `false` otherwise. No cross-field rule is added to the file check.
 - `seed` applies to every algorithm (the box sits under the three parameter groups). It is not the 16-hex-digit seed of spec 005 (`compute_nails`), which has no control on the page and is not added here.
 - The page decides which of the two pattern or two algorithm objects it writes from the chosen radio button or list item, and removes the other, as `JobsEntry.SetComputeNailsAsync` does for `edge`, `density` and `mesh`. The values typed for a pattern or algorithm that is not chosen are not kept.
@@ -97,3 +97,14 @@ This record replaces point 6 of ADR 0026 and decision 7 of ADR 0025 for the Comp
 - `Session/JobsEntry.cs`, the two Compute pages and the field matrix are aligned: `ComputeNailsParams` and `ComputePathParams` gain the members, the pages read them back, and the "not saved" texts go. Per-control validation in the pages uses the ranges above.
 - Spec 005 (`data-model.md`, section 1) and spec 006 are aligned to these member names; the spec 005 seed stays a later decision.
 - ADR 0026 keeps its text; a note at its point 6 points here, and its point 2 is replaced for `compute_path` by point 3 above.
+
+## Amendment (2026-12-17): defaults of the Compute path page
+
+When the Compute path page opens, it fills each field below that the project does not hold. A field the project holds keeps its value.
+
+1. **Composition**: the only composition of the project, when the project has exactly one.
+2. **Spool**: the first spool of the project.
+3. **Maximum string length** (`max_length_m`): the length of that spool, in metres.
+4. **Number of lines** (`line_count`): the length of that spool divided by the smaller of the width and the height of the extent of the nails of the layout, rounded to the nearest integer, with a minimum of 1. The field is empty when the layout has no nail, when its nails have no extent, or when there is no spool length.
+
+Known limit: when the composition is chosen before the spool, the static defaults still apply, a line count of 3000 and a maximum string length of 300 (spec 006, `data-model.md`). The limit comes from `SetComputePathCompositionAsync`.

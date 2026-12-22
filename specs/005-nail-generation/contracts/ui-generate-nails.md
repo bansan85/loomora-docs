@@ -10,12 +10,12 @@ Superseded by spec 011 (ADR 0044) for the nail pages.
 | Support | always | the layout list is filtered to the frame |
 | Nail layout | always | the min distance and the diameter shown are the layout's |
 | Placement (4 radio buttons) | always | shows the panel of the placement; enables Image for edge, density, mesh with contours |
-| Image | edge, density, mesh with contours | the picture used; not required for outline or for the grid (mesh without contours, ADR 0044). With no picture for edge, density or mesh with contours, Generate nails is disabled and the refusal of `loomora_placement_validate` is shown beside it: `image: is required for edge, density and mesh`, with this control marked (field `image`) |
+| Image | edge, density, mesh with contours | the image used; not required for outline or for the grid (mesh without contours, ADR 0044). With no image for edge, density or mesh with contours, Generate nails is disabled and the refusal of `loomora_placement_validate` is shown beside it: `image: is required for edge, density and mesh`, with this control marked (field `image`) |
 | Edge detector, Low threshold, High threshold | edge | Canny: both thresholds enabled; Sobel: thresholds disabled, with the reason, their values kept and valid (high not below low, either detector) |
 | Density method, Density (%) | density | |
 | Mesh, Grid spacing (mm) | mesh | |
 | Outer edge | outline, edge, density | disabled for mesh, with the reason |
-| Inner edges (exclusion zones) | outline, edge, density | disabled for mesh, with the reason; the page has no rule on the zones. With no exclusion zone the run reports reason `no_zone`, and its text is shown (Running, step 5) |
+| Inner edges (exclusion zones) | outline, edge, density | disabled for mesh, with the reason; the page has no rule on the nailing areas. With no exclusion zone the run reports reason `no_nailing_area`, and its text is shown (Running, step 5) |
 | Interior | density, mesh | checked and enabled for mesh (required); off for the others |
 | Number of nails (slider and value) | always | 5 to 100000, logarithmic slider |
 | Computed nails | always | the new layout's name |
@@ -23,7 +23,7 @@ Superseded by spec 011 (ADR 0044) for the nail pages.
 
 ## Checks: all in the backend
 
-The page holds no rule. `loomora_placement_check` (contracts/c-api-placement.md, section Check) covers the count, the thresholds, the density, the spacing, the minimum distance, the target zones, the picture of image-based placements and the name (empty or used in the frame). `loomora_placement_run` repeats them before computing.
+The page holds no rule. `loomora_placement_check` (contracts/c-api-placement.md, section Check) covers the count, the thresholds, the density, the spacing, the minimum distance, the target nailing areas, the image of image-based placements and the name (empty or used in the frame). `loomora_placement_run` repeats them before computing.
 
 The page only:
 
@@ -35,7 +35,7 @@ A refusal shows the message and changes nothing.
 
 ## Running
 
-1. The page builds `loomora_placement_input` from the controls, the resolved outline and exclusions (spec 004 shape module), and the adjusted picture as luminance (spec 004 image module). It writes the seed into `compute.json` once (R12; plan open point 5).
+1. The page builds `loomora_placement_input` from the controls, the resolved outline and exclusions (spec 004 shape module), and the adjusted image as luminance (spec 004 image module). It writes the seed into `compute.json` once (R12; plan open point 5).
 2. The call (`loomora_placement_run`, with the editor for the name rule) runs on a worker thread. The window stays responsive (FR-014, SC-005).
 3. While running: a progress bar with "done of requested", the button becomes "Stop". Stop sets a flag read by the progress callback (non-zero return).
 4. On `LOOMORA_ERR_CANCELLED`: no layout is written; the page says "Stopped. No nails were created."
@@ -46,7 +46,7 @@ A refusal shows the message and changes nothing.
 | `placed == requested`, `none` | "N nails created in "name"." |
 | `placed < requested` | "M of N nails created: <reason text>." |
 
-Reason texts: `no_room` "there is no room left at the minimum distance"; `min_distance` "some nails would have been closer than the minimum distance"; `no_edge` "the picture has no edge in the chosen zones"; `no_detail` "the picture has no detail, the nails are spread evenly"; `no_zone` "the chosen zones are empty".
+Reason texts: `no_room` "there is no room left at the minimum distance"; `min_distance` "some nails would have been closer than the minimum distance"; `no_edge` "the image has no edge in the chosen nailing areas"; `no_detail` "the image has no detail, the nails are spread evenly"; `no_nailing_area` "the chosen nailing areas are empty".
 
 6. The project becomes dirty; the usual save writes it (spec 002 atomic save).
 
@@ -58,7 +58,7 @@ Every change of a control is written to the compute block when the person leaves
 
 - `tests/ui/` scenario `nails-outline-200`: select the circle support and a layout, set 200 nails, Generate nails; the new layout appears with 200 nails and the report line "200 nails created". Result line per check, as in spec 004 (`tools/run_ui_tests.py`).
 - `tests/ui/` scenario `nails-stop`: start a 100,000-nail run, press Stop; no layout is added, the page shows the stop text.
-- `tests/ui/` scenario `nails-disabled-states`: Sobel disables the thresholds; mesh disables Outer and Inner edges; a placement with no picture disables Generate nails, and the reason shown is the message of `loomora_placement_validate`.
+- `tests/ui/` scenario `nails-disabled-states`: Sobel disables the thresholds; mesh disables Outer and Inner edges; a placement with no image disables Generate nails, and the reason shown is the message of `loomora_placement_validate`.
 - `tests/ui/` scenario `nails-reopen`: the parameters, the seed and the placement are the same after the project is closed and reopened (FR-017).
 - `tests/ui/` scenario `nails-report-texts`: one step per reason of the list above, checking the text shown for it.
 - `tools/check_ui_logic.py` (spec 004) stays green. It checks the greeting rule only; the absence of rules in the page is checked by reading (quickstart.md, section 5).

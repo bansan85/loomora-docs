@@ -56,11 +56,11 @@ python tools/verify.py all
 python tools/verify.py ui-full
 ```
 
-`ui-full` runs only the long scenarios, on a Windows host with an interactive desktop: `ui-test-large-project` (`--timeout 1800`) and `ui-test-lossy-double` (it first builds the test-double build with `python tools/build.py windows modern --ui-test-double`, then runs with `--double-exe build/windows-modern-testdouble/net10-x64/Loomora.WinUI.exe`); it takes over an hour. When `ui-test-large-project` needs the regular executable and it is missing, the mode first builds it with `python tools/build.py windows modern` (own line, time and exit code; a failed build makes the step `FAIL`). Like `all` and `full`, it runs only when the owner asks for it.
+`ui-full` runs only the long scenarios, on a Windows host with an interactive desktop: `ui-test-large-project` (`--timeout 1800`) and `ui-test-lossy-double` (it first builds the test-double build with `python tools/build.py windows modern --ui-test-double`, then runs with `--double-exe build/windows-modern-testdouble/net11-x64/Loomora.WinUI.exe`); it takes over an hour. When `ui-test-large-project` needs the regular executable and it is missing, the mode first builds it with `python tools/build.py windows modern` (own line, time and exit code; a failed build makes the step `FAIL`). Like `all` and `full`, it runs only when the owner asks for it.
 
 ## 5. Manual checks (not covered by the scenarios)
 
-1. Create a project, import a picture, choose a support, add nails by hand and by a CSV file, add three spools, save, close the application, double-click the `.loomora` file: the application opens it with everything in place (User Story 1, FR-014).
+1. Create a project, import an image, choose a support, add nails by hand and by a CSV file, add three spools, save, close the application, double-click the `.loomora` file: the application opens it with everything in place (User Story 1, FR-014).
 2. Open a reference project with results; open the workshop, go to a late step, close the application, reopen: it resumes; the file's modification time did not change (User Story 5).
 3. Print the PDF template to a real printer and to "Microsoft Print to PDF" (research D7); a machine with no PDF handler shows the message.
 4. Visit Network, Compute nails, Compute path, Nail positioning, Transfer, Supports (3D), Workshop (Voice mode) and Settings (Voice, Language): the nine features are disabled with their reason, by keyboard; Settings lists them (User Story 6). A manual Narrator pass is not required in this feature.
