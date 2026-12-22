@@ -1,5 +1,7 @@
 # Feature Specification: Nails wizard (nailing areas, compositions and fills)
 
+> **Note (2026-12-22).** The Nails page of this spec is replaced by the String tab of spec 014 (`specs/014-string-tab/` in the main repository, ADR 0046). The compositions become Strings, and the fills of an image become its anchored rules. The text below is kept as it was.
+
 **Feature Branch**: `feat/nails-wizard` (worktree `../loomora-nails-wizard`, created at implementation time)
 
 **Created**: 2026-12-10
