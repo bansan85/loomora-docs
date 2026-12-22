@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "loomora compute.json",
-  "description": "Compute parameters of the project (ADR 0029; members, closed lists and ranges of ADR 0025, 0026, 0028, 0033, 0035, 0036, 0038, 0039, 0042 and 0044). The reader also checks what a schema cannot express: high_threshold not below low_threshold; the identifiers, which name items of the project and are pruned with a warning, except the references of a composition, which are kept with the warning jobs.composition_incomplete (ADR 0035); the byte length of computed_name, result_name and the composition name (UTF-8 bytes, as the other names); the value of each identifier key of layouts, images and compositions (at most 4294967295). A schema maxLength counts characters and only bounds the byte length.",
+  "description": "Compute parameters of the project (ADR 0029). Members, closed lists and ranges come from ADR 0025, 0026, 0028, 0033, 0036, 0038, 0039, 0042, 0044 and 0046. The reader checks what a schema cannot express. It refuses a high_threshold below low_threshold, and it checks the nail source of each String (ADR 0046), that start_nail is null with anchored nails, and the byte length of computed_name, result_name and the String name (UTF-8 bytes, as the other names). Identifiers name items of the project and are pruned with a warning, except the references of a String, which are kept with the warning jobs.string_incomplete (ADR 0046). The value of each identifier key of layouts, images and strings is at most 4294967295. A schema maxLength counts characters and only bounds the byte length.",
   "type": "object",
   "required": [
     "version"
@@ -114,199 +114,46 @@
                 ]
               }
             }
-          }
-        }
-      }
-    },
-    "next_composition_id": {
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 18446744073709551615
-    },
-    "compositions": {
-      "type": "object",
-      "propertyNames": {
-        "pattern": "^(0|[1-9][0-9]*)$",
-        "maxLength": 10
-      },
-      "additionalProperties": {
-        "type": "object",
-        "required": [
-          "name",
-          "frame",
-          "layout",
-          "image",
-          "geometry",
-          "adjustments"
-        ],
-        "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 256
-          },
-          "frame": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
-          },
-          "layout": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
-          },
-          "image": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 4294967295
           },
           "geometry": {
+            "description": "Rotation and flips of the image (ADR 0046). An absent member takes its default: 0, false, false.",
             "type": "object",
-            "required": [
-              "rotation",
-              "flip_horizontal",
-              "flip_vertical",
-              "zoom",
-              "pan",
-              "crop"
-            ],
             "additionalProperties": false,
             "properties": {
               "rotation": {
-                "type": "number"
+                "type": "number",
+                "minimum": 0,
+                "exclusiveMaximum": 360
               },
               "flip_horizontal": {
                 "type": "boolean"
               },
               "flip_vertical": {
                 "type": "boolean"
-              },
-              "zoom": {
-                "type": "number",
-                "minimum": 5,
-                "maximum": 2000
-              },
-              "pan": {
-                "type": "object",
-                "required": [
-                  "x",
-                  "y"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "x": {
-                    "type": "number"
-                  },
-                  "y": {
-                    "type": "number"
-                  }
-                }
-              },
-              "crop": {
-                "type": "object",
-                "required": [
-                  "left",
-                  "top",
-                  "width",
-                  "height"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "left": {
-                    "type": "number",
-                    "minimum": -10,
-                    "maximum": 10
-                  },
-                  "top": {
-                    "type": "number",
-                    "minimum": -10,
-                    "maximum": 10
-                  },
-                  "width": {
-                    "type": "number",
-                    "exclusiveMinimum": 0,
-                    "maximum": 10
-                  },
-                  "height": {
-                    "type": "number",
-                    "exclusiveMinimum": 0,
-                    "maximum": 10
-                  }
-                }
               }
             }
           },
-          "adjustments": {
-            "type": "object",
-            "required": [
-              "brightness",
-              "contrast",
-              "gamma",
-              "blur",
-              "grayscale",
-              "invert",
-              "invert_mode"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "brightness": {
-                "type": "number",
-                "minimum": -100,
-                "maximum": 100
-              },
-              "contrast": {
-                "type": "number",
-                "minimum": -100,
-                "maximum": 100
-              },
-              "gamma": {
-                "type": "number",
-                "minimum": 0.1,
-                "maximum": 3
-              },
-              "blur": {
-                "type": "number",
-                "minimum": 0,
-                "maximum": 100
-              },
-              "threshold": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 255
-              },
-              "grayscale": {
-                "type": "boolean"
-              },
-              "invert": {
-                "type": "boolean"
-              },
-              "invert_mode": {
-                "enum": [
-                  "auto",
-                  "manual"
-                ]
-              }
-            }
-          },
-          "fill": {
-            "description": "The fill of a composition (ADR 0044): the placement, its count and seed, and the object of the placement. A fill that reads the image is a dependent fill. A fill never stores a nail list.",
+          "anchored": {
+            "description": "Anchored rules of the image (ADR 0046). The fill places the nails of a String on its support. A photograph allows edge and density, solid shapes allow all four. An anchored mesh always follows the contours. The reader checks the placement against the image type.",
             "type": "object",
             "required": [
               "placement",
-              "count",
-              "seed"
+              "max_nails",
+              "seed",
+              "min_distance_mm",
+              "nail_diameter_mm"
             ],
+            "additionalProperties": false,
             "properties": {
               "placement": {
                 "enum": [
-                  "outline",
                   "edge",
                   "density",
                   "mesh",
                   "motif"
                 ]
               },
-              "count": {
+              "max_nails": {
                 "type": "integer",
                 "minimum": 5,
                 "maximum": 100000
@@ -314,6 +161,16 @@
               "seed": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{16}$"
+              },
+              "min_distance_mm": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1000
+              },
+              "nail_diameter_mm": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 100
               },
               "edge": {
                 "type": "object",
@@ -387,60 +244,15 @@
                     "type": "number",
                     "minimum": 1,
                     "maximum": 100
-                  },
-                  "contours": {
-                    "type": "boolean"
                   }
                 }
               },
               "motif": {
                 "type": "object",
                 "description": "The motif object of the motif placement (spec 010). Its members are checked by the placement parser."
-              },
-              "nails": {
-                "not": {},
-                "description": "Not allowed on any fill (ADR 0044, point 5)."
               }
             },
             "allOf": [
-              {
-                "if": {
-                  "required": [
-                    "placement"
-                  ],
-                  "properties": {
-                    "placement": {
-                      "const": "outline"
-                    }
-                  }
-                },
-                "then": {
-                  "not": {
-                    "anyOf": [
-                      {
-                        "required": [
-                          "edge"
-                        ]
-                      },
-                      {
-                        "required": [
-                          "density"
-                        ]
-                      },
-                      {
-                        "required": [
-                          "mesh"
-                        ]
-                      },
-                      {
-                        "required": [
-                          "motif"
-                        ]
-                      }
-                    ]
-                  }
-                }
-              },
               {
                 "if": {
                   "required": [
@@ -584,453 +396,522 @@
                     ]
                   }
                 }
-              },
-              {
-                "description": "A dependent fill (ADR 0044) reads the image of its composition, so its seed fixes its nails (ADR 0034).",
-                "if": {
-                  "anyOf": [
-                    {
-                      "required": [
-                        "placement"
-                      ],
-                      "properties": {
-                        "placement": {
-                          "enum": [
-                            "edge",
-                            "density",
-                            "motif"
-                          ]
-                        }
-                      }
-                    },
-                    {
-                      "required": [
-                        "placement",
-                        "mesh"
-                      ],
-                      "properties": {
-                        "placement": {
-                          "const": "mesh"
-                        },
-                        "mesh": {
-                          "required": [
-                            "contours"
-                          ],
-                          "properties": {
-                            "contours": {
-                              "const": true
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                },
-                "then": {
-                  "required": [
-                    "seed"
-                  ]
-                }
               }
             ]
           }
         }
       }
     },
-    "compute_path": {
+    "next_string_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967296
+    },
+    "strings": {
       "type": "object",
-      "required": [
-        "mode",
-        "fill_pattern",
-        "line_count",
-        "resolution",
-        "engine",
-        "strategy",
-        "algorithm",
-        "max_length_m",
-        "error_threshold_pct",
-        "start_nail",
-        "seed",
-        "compare_strategies"
-      ],
-      "properties": {
-        "mode": {
-          "enum": [
-            "photo",
-            "vector"
-          ]
-        },
-        "fill_pattern": {
-          "enum": [
-            "none",
-            "hatching",
-            "triangulation",
-            "polygonal_patterns",
-            "eulerian_path"
-          ]
-        },
-        "line_count": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 100000
-        },
-        "string_diameter_mm": {
-          "type": "number",
-          "description": "Accepted and ignored since ADR 0039: the string diameter of each step is the diameter of its spool. Not required.",
-          "exclusiveMinimum": 0,
-          "maximum": 100
-        },
-        "contrast": {
-          "type": "number",
-          "description": "Accepted and ignored since ADR 0039: the Compute path page does not offer it and the computation does not use it. Not required.",
-          "minimum": -100,
-          "maximum": 100
-        },
-        "resolution": {
-          "enum": [
-            "standard",
-            "high_quality",
-            "low_memory"
-          ]
-        },
-        "engine": {
-          "enum": [
-            "auto",
-            "cpu",
-            "gpu"
-          ]
-        },
-        "strategy": {
-          "enum": [
-            "sequential",
-            "interleaved"
-          ]
-        },
-        "algorithm": {
-          "enum": [
-            "greedy",
-            "least_squares",
-            "metaheuristic"
-          ]
-        },
-        "max_length_m": {
-          "type": "number",
-          "exclusiveMinimum": 0,
-          "maximum": 100000
-        },
-        "error_threshold_pct": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 100
-        },
-        "start_nail": {
-          "anyOf": [
-            {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 4294967295
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "seed": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 2147483647
-        },
-        "compare_strategies": {
-          "type": "boolean"
-        },
-        "pairing": {
-          "enum": [
-            "greedy_local",
-            "exact"
-          ],
-          "default": "greedy_local",
-          "description": "Pairing of the doubled strings of a vector run (spec 010, FR-021, research R-09). Allowed for triangulation and polygonal_patterns only. exact uses LEMON. Absent: greedy_local."
-        },
-        "triangulation": {
-          "type": "object",
-          "description": "Parameters of the triangulation pattern (spec 010). Allowed only when fill_pattern is triangulation. Absent: the default of each member.",
-          "additionalProperties": false,
-          "properties": {
-            "spacing_mm": {
-              "type": "number",
-              "minimum": 1,
-              "maximum": 100,
-              "default": 10
-            }
-          }
-        },
-        "hatching": {
-          "type": "object",
-          "required": [
-            "angle_deg",
-            "step_mm"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "angle_deg": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 180
-            },
-            "step_mm": {
-              "type": "number",
-              "minimum": 1,
-              "maximum": 100
-            }
-          }
-        },
-        "polygonal_patterns": {
-          "type": "object",
-          "required": [
-            "shape",
-            "cell_size_mm"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "shape": {
-              "enum": [
-                "squares",
-                "diamonds",
-                "honeycomb"
-              ]
-            },
-            "cell_size_mm": {
-              "type": "number",
-              "minimum": 1,
-              "maximum": 100
-            }
-          }
-        },
-        "least_squares": {
-          "type": "object",
-          "required": [
-            "regularisation_lambda",
-            "non_negative"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "regularisation_lambda": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 1000
-            },
-            "non_negative": {
-              "type": "boolean"
-            }
-          }
-        },
-        "metaheuristic": {
-          "type": "object",
-          "required": [
-            "variant",
-            "iterations"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "variant": {
-              "enum": [
-                "genetic_algorithm",
-                "simulated_annealing"
-              ]
-            },
-            "iterations": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 1000000
-            }
-          }
-        },
-        "frame": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 4294967295
-        },
-        "layout": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 4294967295
-        },
-        "image": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 4294967295
-        },
-        "composition": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 4294967295
-        },
-        "spools": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
+      "propertyNames": {
+        "pattern": "^(0|[1-9][0-9]*)$",
+        "maxLength": 10
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "name",
+          "frame",
+          "image",
+          "placement",
+          "spools",
+          "compute"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "frame": {
             "type": "integer",
             "minimum": 0,
             "maximum": 4294967295
-          }
-        },
-        "result_name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 256
-        }
-      },
-      "allOf": [
-        {
-          "if": {
+          },
+          "layout": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "image": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "placement": {
+            "description": "Zoom, pan and crop of the image on the support (ADR 0035 point 5, ADR 0046).",
+            "type": "object",
             "required": [
-              "fill_pattern"
+              "zoom",
+              "pan",
+              "crop"
             ],
+            "additionalProperties": false,
             "properties": {
-              "fill_pattern": {
-                "const": "hatching"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "hatching"
-            ]
-          },
-          "else": {
-            "not": {
-              "required": [
-                "hatching"
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "fill_pattern"
-            ],
-            "properties": {
-              "fill_pattern": {
-                "const": "polygonal_patterns"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "polygonal_patterns"
-            ]
-          },
-          "else": {
-            "not": {
-              "required": [
-                "polygonal_patterns"
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "algorithm"
-            ],
-            "properties": {
-              "algorithm": {
-                "const": "least_squares"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "least_squares"
-            ]
-          },
-          "else": {
-            "not": {
-              "required": [
-                "least_squares"
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "algorithm"
-            ],
-            "properties": {
-              "algorithm": {
-                "const": "metaheuristic"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "metaheuristic"
-            ]
-          },
-          "else": {
-            "not": {
-              "required": [
-                "metaheuristic"
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "fill_pattern"
-            ],
-            "properties": {
-              "fill_pattern": {
-                "not": {
-                  "const": "triangulation"
+              "zoom": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 2000
+              },
+              "pan": {
+                "type": "object",
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  }
+                }
+              },
+              "crop": {
+                "type": "object",
+                "required": [
+                  "left",
+                  "top",
+                  "width",
+                  "height"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "left": {
+                    "type": "number",
+                    "minimum": -10,
+                    "maximum": 10
+                  },
+                  "top": {
+                    "type": "number",
+                    "minimum": -10,
+                    "maximum": 10
+                  },
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 10
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 10
+                  }
                 }
               }
             }
           },
-          "then": {
-            "not": {
-              "required": [
-                "triangulation"
-              ]
+          "spools": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
             }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "pairing"
-            ]
           },
-          "then": {
+          "compute": {
+            "type": "object",
             "required": [
-              "fill_pattern"
+              "mode",
+              "fill_pattern",
+              "line_count",
+              "resolution",
+              "engine",
+              "strategy",
+              "algorithm",
+              "max_length_m",
+              "error_threshold_pct",
+              "start_nail",
+              "seed",
+              "compare_strategies"
             ],
             "properties": {
+              "mode": {
+                "enum": [
+                  "photo",
+                  "vector"
+                ]
+              },
               "fill_pattern": {
                 "enum": [
+                  "none",
+                  "hatching",
                   "triangulation",
-                  "polygonal_patterns"
+                  "polygonal_patterns",
+                  "eulerian_path"
                 ]
+              },
+              "line_count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              "string_diameter_mm": {
+                "type": "number",
+                "description": "Accepted and ignored since ADR 0039: the string diameter of each step is the diameter of its spool. Not required.",
+                "exclusiveMinimum": 0,
+                "maximum": 100
+              },
+              "contrast": {
+                "type": "number",
+                "description": "Accepted and ignored since ADR 0039: the Compute path page does not offer it and the computation does not use it. Not required.",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "resolution": {
+                "enum": [
+                  "standard",
+                  "high_quality",
+                  "low_memory"
+                ]
+              },
+              "engine": {
+                "enum": [
+                  "auto",
+                  "cpu",
+                  "gpu"
+                ]
+              },
+              "strategy": {
+                "enum": [
+                  "sequential",
+                  "interleaved"
+                ]
+              },
+              "algorithm": {
+                "enum": [
+                  "greedy",
+                  "least_squares",
+                  "metaheuristic"
+                ]
+              },
+              "max_length_m": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 100000
+              },
+              "error_threshold_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "start_nail": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "compare_strategies": {
+                "type": "boolean"
+              },
+              "pairing": {
+                "enum": [
+                  "greedy_local",
+                  "exact"
+                ],
+                "default": "greedy_local",
+                "description": "Pairing of the doubled strings of a vector run (spec 010, FR-021, research R-09). Allowed for triangulation and polygonal_patterns only. exact uses LEMON. Absent: greedy_local."
+              },
+              "triangulation": {
+                "type": "object",
+                "description": "Parameters of the triangulation pattern (spec 010). Allowed only when fill_pattern is triangulation. Absent: the default of each member.",
+                "additionalProperties": false,
+                "properties": {
+                  "spacing_mm": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "default": 10
+                  }
+                }
+              },
+              "hatching": {
+                "type": "object",
+                "required": [
+                  "angle_deg",
+                  "step_mm"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "angle_deg": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 180
+                  },
+                  "step_mm": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  }
+                }
+              },
+              "polygonal_patterns": {
+                "type": "object",
+                "required": [
+                  "shape",
+                  "cell_size_mm"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "shape": {
+                    "enum": [
+                      "squares",
+                      "diamonds",
+                      "honeycomb"
+                    ]
+                  },
+                  "cell_size_mm": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100
+                  }
+                }
+              },
+              "least_squares": {
+                "type": "object",
+                "required": [
+                  "regularisation_lambda",
+                  "non_negative"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "regularisation_lambda": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "non_negative": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "metaheuristic": {
+                "type": "object",
+                "required": [
+                  "variant",
+                  "iterations"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "variant": {
+                    "enum": [
+                      "genetic_algorithm",
+                      "simulated_annealing"
+                    ]
+                  },
+                  "iterations": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000
+                  }
+                }
+              },
+              "result_name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
               }
-            }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "required": [
+                    "fill_pattern"
+                  ],
+                  "properties": {
+                    "fill_pattern": {
+                      "const": "hatching"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "hatching"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "required": [
+                      "hatching"
+                    ]
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "fill_pattern"
+                  ],
+                  "properties": {
+                    "fill_pattern": {
+                      "const": "polygonal_patterns"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "polygonal_patterns"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "required": [
+                      "polygonal_patterns"
+                    ]
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "algorithm"
+                  ],
+                  "properties": {
+                    "algorithm": {
+                      "const": "least_squares"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "least_squares"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "required": [
+                      "least_squares"
+                    ]
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "algorithm"
+                  ],
+                  "properties": {
+                    "algorithm": {
+                      "const": "metaheuristic"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "metaheuristic"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "required": [
+                      "metaheuristic"
+                    ]
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "fill_pattern"
+                  ],
+                  "properties": {
+                    "fill_pattern": {
+                      "not": {
+                        "const": "triangulation"
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "not": {
+                    "required": [
+                      "triangulation"
+                    ]
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "pairing"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "fill_pattern"
+                  ],
+                  "properties": {
+                    "fill_pattern": {
+                      "enum": [
+                        "triangulation",
+                        "polygonal_patterns"
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "frame"
+                  ]
+                },
+                {
+                  "required": [
+                    "layout"
+                  ]
+                },
+                {
+                  "required": [
+                    "image"
+                  ]
+                },
+                {
+                  "required": [
+                    "spools"
+                  ]
+                }
+              ]
+            },
+            "description": "The path members of ADR 0025, 0026, 0028, 0037, 0039, 0040 and 0042, held by each String (ADR 0046). The String holds frame, layout, image and spools itself, so these members are refused here."
           }
         }
-      ]
+      }
     }
   },
   "allOf": [
     {
       "if": {
         "required": [
-          "compositions"
+          "strings"
         ]
       },
       "then": {
         "required": [
-          "next_composition_id"
+          "next_string_id"
         ]
       }
     }
