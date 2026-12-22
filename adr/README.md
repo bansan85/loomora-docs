@@ -90,3 +90,4 @@ The complete rules are in `CLAUDE.md` at the root of the repository. Building an
 | 0043 | motif corner nails: optional nail member `corner` in `nails.json`, never paired by a vector run, amends 0042 point 2 and 0028 (accepted) |
 | 0044 | nailing areas shared, image-dependent nails per composition and recomputed on use, one Nails page, amends 0033 points 1 to 3 and 6 and 0035 points 1 and 4, format stays 1.0, files saved before are not converted (accepted) |
 | 0045 | path strings drawn as tangents between the effective circles, nails in the preview, thumbnails and real-size drawing, new function `loomora_path_job_segments` (proposed, pending owner validation) |
+| 0046 | Strings with their own compute parameters, fixed and anchored nails: compositions become Strings, anchored rules on the image, exclusive nail sources, results store their nails, amends 0029, 0035 points 1, 3 and 6 and 0044 points 1, 3 and 5 (proposed, pending owner validation) |
