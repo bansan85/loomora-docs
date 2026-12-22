@@ -37,6 +37,7 @@ images/<iid>/source.<ext>                   full profile only (ext: png, jpg, we
 images/<iid>/target.png                     full profile only, optional
 images/<iid>/thumb.png
 results/<rid>/result.json
+results/<rid>/nails.json                    optional, anchored runs (§4.5)
 results/<rid>/sequence.bin
 results/<rid>/thumb.png
 results/<rid>/settings.json                 full profile only
@@ -132,6 +133,10 @@ A mesh has at least 3 `vertices` and at least 1 `triangles`. `source.name` is at
   "settings": { "entry": "results/1/settings.json" } }
 ```
 
+`layout` names the fixed nail set of the run. A run of an anchored String has no `layout`: its nails are in the entry `nails`, `{ "entry": "results/<rid>/nails.json" }`. That entry has the form of a layout `nails.json` (§4.3). A result has exactly one of `layout` and `nails`, and a result with both or neither is refused.
+
+The optional `string` member is the snapshot of the String at compute time: its `id`, `name`, `placement` (§4.7), `geometry` and `adjustments` of the image, and `anchored` when the run used anchored rules. It never changes after the save (ADR 0046).
+
 On a 3D frame an `images` element carries `"view": { "position": [x,y,z], "target": [x,y,z], "up": [x,y,z], "projection": "orthographic", "size": 400, "weight": 1.0 }` (`"projection": "perspective"` uses `"fov_deg"` instead of `"size"`). `settings` is absent in a `light` project.
 
 ### 4.6 `settings.json`
@@ -140,7 +145,9 @@ A free JSON object; the format recommends `algorithm`, `seed`, `resolution`, `pr
 
 ### 4.7 `compute.json`
 
-The compute parameters of the project (ADR 0029, which replaces the extension entry `x-loomora/jobs.json` of ADR 0025). It is a UTF-8 JSON object at the root of the archive, kept in the `full` and `light` profiles, and its official JSON schema is [schemas/compute.schema.json](schemas/compute.schema.json). Its top-level members are `version` (the integer `1`, required) and the optional `network`, `layouts`, `images`, `compute_nails` and `compute_path`. The members of each of them, their closed token lists, their ranges and their validation rules are those of ADR 0025, 0026 and 0028, which are not repeated here. Inside an object each member is required unless one of these ADRs says it is optional. A new member of ADR 0028 that is absent from an object written before it takes its page default in the validated output (ADR 0028, point 4). The reader supplies those defaults, checks the document against the schema, then checks the rules a schema cannot express (for example `high_threshold` not below `low_threshold`, and the object that each placement or pattern requires). A value that fails is refused and the refusal wins over any pruning. An identifier that names no item of the project (a key of `layouts` or `images`, one of the identifiers of `compute_nails` or `compute_path`, an entry of `spools`) is pruned with a warning, never an error; a `compute_nails` object is dropped as a whole when one of its three identifiers is dangling (ADR 0026, point 2; ADR 0028, point 3). Changing `compute.json` removes no result.
+The compute parameters of the project (ADR 0029, which replaces the extension entry `x-loomora/jobs.json` of ADR 0025). It is a UTF-8 JSON object at the root of the archive, kept in the `full` and `light` profiles, and its official JSON schema is [schemas/compute.schema.json](schemas/compute.schema.json). Its top-level members are `version` (the integer `1`, required) and the optional `network`, `layouts`, `images`, `strings` and `next_string_id` (ADR 0046). `strings` and `next_string_id` are present together. The members of each of them, their closed token lists, their ranges and their validation rules are those of ADR 0025, 0026, 0028 and 0046, which are not repeated here.
+
+A String (`strings.<id>`) holds `name`, `frame`, `image`, `placement` (`zoom`, `pan` and `crop`), `spools` (at least one id) and `compute`. `layout` is present only when the support has layouts. `compute` holds the path parameters that `compute_path` held (ADR 0025, 0026 and 0028 with their amendments), without `frame`, `layout`, `image` and `spools`. `images.<id>` keeps `adjustments` and may hold `geometry` (`rotation` in [0, 360), `flip_horizontal`, `flip_vertical`, an absent member taking 0 or false) and `anchored`, the rules of the nails that the image places on a support: `placement`, `max_nails` (5 to 100,000), `seed`, `min_distance_mm`, `nail_diameter_mm` and the object of the placement. A String takes its nails from one source: the fixed nail set of its support or the anchored rules of its image, never both (ADR 0046). Inside an object each member is required unless one of these ADRs says it is optional. A new member of ADR 0028 that is absent from an object written before it takes its page default in the validated output (ADR 0028, point 4). The reader supplies those defaults, checks the document against the schema, then checks the rules a schema cannot express (for example `high_threshold` not below `low_threshold`, and the object that each placement or pattern requires). A value that fails is refused and the refusal wins over any pruning. A key of `layouts` or `images` that names no item is pruned with a warning, never an error. A String whose frame, layout or image names no item is kept with the warning `jobs.string_incomplete` (ADR 0046, ADR 0035, point 3). The members `compositions`, `next_composition_id` and `compute_path` of earlier files are not read (ADR 0046). Changing `compute.json` removes no result.
 
 ## 5. Binary entries
 
@@ -195,6 +202,7 @@ The counts MUST match `frame.json` (`vertices`, `triangles`), and the flags MUST
 | `images/*/source.*`, `target.png` | yes | no |
 | `images/*/thumb.png`, `results/*/thumb.png` | yes | yes |
 | `results/*/settings.json` | yes | no |
+| `results/*/nails.json` (§4.5, anchored runs) | yes | yes (selected results only) |
 | `editable` | true | false |
 | `compute.json` (§4.7) | yes | yes |
 | `x-<namespace>/…` entries of third-party namespaces | yes | no |

@@ -8,7 +8,7 @@ An addition to the C API of spec 001 ([../../001-loomora-cross-platform/contract
 
 - **Size queries.** Functions that return variable-size data return `int64_t`: the **total length needed** (≥ 0), or a negative error. They write only when `cap` is at least that length (nothing is written otherwise), so `cap = 0, buf = NULL` asks for the size. No NUL is written.
 - **Ranges.** Bulk data is read as `first` (index of the first element) and `count` into an array of `count` elements; the function returns the number of elements written (it can be less than `count` at the end of the data) or an error.
-- **Identifiers** are `uint32_t`; kinds: `LOOMORA_KIND_FRAME 1`, `LAYOUT 2`, `IMAGE 3`, `SPOOL 4`, `RESULT 5`.
+- **Identifiers** are `uint32_t`. Kinds: `LOOMORA_KIND_FRAME 1`, `LAYOUT 2`, `IMAGE 3`, `SPOOL 4`, `RESULT 5`, and `STRING 6` (ADR 0046), which only the dependents and the reports use.
 - **Thread safety.** A handle may be used from one thread at a time; two handles are independent. Read-only `loomora_project` handles may be shared by several threads for read calls.
 - **Time** values are UTF-8 `YYYY-MM-DDTHH:MM:SSZ` strings supplied by the caller; the library reads no clock.
 - **Progress callback**: `typedef int32_t (*loomora_progress_fn)(void *user, uint64_t done, uint64_t total);` called about every 4 MiB processed; a non-zero return cancels the operation with `LOOMORA_ERR_CANCELLED` and, for a save, leaves the previous file intact.
@@ -100,6 +100,10 @@ int64_t loomora_layout_nail_label(const loomora_project *p, uint32_t layout, uin
 int64_t loomora_result_step_count(const loomora_project *p, uint32_t result);
 int64_t loomora_result_read_steps(const loomora_project *p, uint32_t result, uint64_t first,
                                   size_t count, loomora_step *out);
+/* The nails of a result: the nails stored by an anchored run, else the nails of its layout (ADR 0046). */
+int64_t loomora_result_nail_count(const loomora_project *p, uint32_t result);
+int64_t loomora_result_read_nails(const loomora_project *p, uint32_t result, uint64_t first,
+                                  size_t count, loomora_nail *out);
 int32_t loomora_frame_mesh_info(const loomora_project *p, uint32_t frame, loomora_mesh_info *info);
 int64_t loomora_frame_read_vertices(const loomora_project *p, uint32_t frame, uint64_t first, size_t count, float *xyz);  /* 3 floats each */
 int64_t loomora_frame_read_triangles(const loomora_project *p, uint32_t frame, uint64_t first, size_t count, uint32_t *abc);
@@ -147,6 +151,8 @@ int32_t loomora_editor_frame_set_mesh(loomora_editor *e, uint32_t frame, const l
 int32_t loomora_editor_add_layout(loomora_editor *e, uint32_t frame, const char *json,
                                   const loomora_nail *nails, size_t count, uint32_t *id);
 /* json: the layout.json members; x_mm and y_mm are optional (default 0), as in replace_item */
+/* Refused with LOOMORA_ERR_INVALID_ITEM, report code jobs.fixed_nails_blocked, when a String uses the frame
+   with an image that has anchored rules. The message names those Strings (ADR 0046). */
 /* Optional extras of an existing item; they change nothing a result uses, so they have no
    dependents. replace_layout_nails keeps the labels of the nails whose identifier remains. */
 int32_t loomora_editor_layout_set_label(loomora_editor *e, uint32_t layout, uint32_t nail_id,
@@ -160,6 +166,9 @@ int32_t loomora_editor_add_image(loomora_editor *e, const char *json,
                                  const uint8_t *source, size_t source_len,   /* metadata is stripped */
                                  const uint8_t *target_png, size_t target_len,
                                  const uint8_t *thumb_png, size_t thumb_len, uint32_t *id);
+/* json: the result members. The nails of an anchored run are the array `nails`, stored in
+   results/<id>/nails.json. A result has exactly one of `layout` and `nails`. `string` is the optional
+   snapshot of the String (ADR 0046). */
 int32_t loomora_editor_add_result(loomora_editor *e, const char *json, const loomora_step *steps,
                                   size_t step_count, const uint8_t *thumb_png, size_t thumb_len,
                                   const char *settings_json_or_null, uint32_t *id);
@@ -184,10 +193,12 @@ int32_t loomora_editor_replace_image(loomora_editor *e, uint32_t image, const ch
 /* Thumbnail of an image or of a result: never has dependents. */
 int32_t loomora_editor_replace_thumbnail(loomora_editor *e, int32_t kind, uint32_t id,
                                          const uint8_t *png, size_t len);
+/* Removing a frame, a layout or an image also removes the Strings that use it, with the results listed
+   by loomora_editor_dependents (ADR 0046). */
 int32_t loomora_editor_remove_item(loomora_editor *e, int32_t kind, uint32_t id,
                                    int32_t confirm_dependents);
-/* Lists what an operation on an item would remove: ids written as pairs kind, id (layouts and
-   results). operation: LOOMORA_OP_REMOVE 1 (removal of the item), LOOMORA_OP_CHANGE 2 (a change
+/* Lists what an operation on an item would remove: ids written as pairs kind, id (layouts, Strings
+   and results, kind 6 is LOOMORA_KIND_STRING). operation: LOOMORA_OP_REMOVE 1 (removal of the item), LOOMORA_OP_CHANGE 2 (a change
    of the item that the data model says affects results: the same list the matching replace_*
    function would remove). Returns the number of pairs, or the number needed. */
 #define LOOMORA_OP_REMOVE 1
@@ -209,9 +220,46 @@ int32_t loomora_editor_save_stream(loomora_editor *e, const char *modified_at, u
 
 **Saving to a symbolic link** (FR-028): when `path` of `loomora_editor_save_path` or `loomora_project_export_path` is a symbolic link (or a chain of links), the save follows it: the file the link finally points to is replaced atomically, the temporary file is made in the directory of that file, and the link stays a link. A failed save leaves the old file intact, as for any path. On POSIX systems a link to a file that does not exist yet creates that file, and a loop of links, or a link that cannot be read, returns `LOOMORA_ERR_IO` and changes nothing. On Windows the link is followed with `GetFinalPathNameByHandleW` when the target exists, and by reading the link text (`FSCTL_GET_REPARSE_POINT`, relative or absolute, at most 40 links in a chain) when it is missing, so that a link to a missing file creates that file as on POSIX; both are found at run time, so only when the system has them (Windows Vista and later; Windows 2000 and XP have no symbolic links). A junction (mount point), a loop of links, a chain of more than 40 links or a link that cannot be read is not followed: the path is replaced by the new file, as any other path.
 
-Every `replace_*` and `remove_item` call with `confirm_dependents = 0` returns `LOOMORA_ERR_HAS_DEPENDENTS` when results or layouts would be removed, changes nothing, and `loomora_editor_dependents` (with the matching operation) lists them. With `confirm_dependents = 1` the item is changed and the dependents are removed in the same call.
+Every `replace_*` and `remove_item` call with `confirm_dependents = 0` returns `LOOMORA_ERR_HAS_DEPENDENTS` when results, layouts or Strings would be removed, changes nothing, and `loomora_editor_dependents` (with the matching operation) lists them. With `confirm_dependents = 1` the item is changed and the dependents are removed in the same call.
 
 **Which changes count** (the field table of the data model decides; summarized): a change to a field that affects results (frame outline, exclusions, dimensions, surface, body or mesh; layout nails; image pixels, color mode, shape or dimensions; spool color, opacity or diameter) removes the dependent results; a change to any other field (`name`, `background`, `available_length_mm`, `material`, `domain`, thumbnails) removes nothing. `replace_item` refuses with `LOOMORA_ERR_INVALID_ITEM` a change of the `frame` of a layout, of the `frame`, `layout`, `images` or `spools` of a result, or of the `kind` of a frame: those items are removed and added again instead. The only change allowed on a result is its `name`; a recomputed result is a new result with a new identifier.
+
+## Strings and nail sources (ADR 0046)
+
+```c
+#define LOOMORA_KIND_STRING 6 /* a String of compute.json: dependents and reports only */
+
+/* Nail source of each frame and image of the compute.json text. Writes the compact JSON below to buf when cap
+   is large enough. Returns its length, or a negative LOOMORA_ERR_* (LOOMORA_ERR_INVALID_ITEM when compute_json
+   is not valid JSON). Changes nothing. */
+int64_t loomora_jobs_nail_sources(const char *compute_json, const loomora_editor *e, uint8_t *buf, size_t cap);
+
+/* Default lines and length of one String object of compute.json that holds none of them (ADR 0046). Writes
+   {"max_length_m": number or null, "line_count": integer or null}. Changes nothing. */
+int64_t loomora_jobs_string_defaults(const char *string_json, const loomora_editor *e, uint8_t *buf, size_t cap);
+
+/* Sets images.<image>.adjustments.type. A placement that the new type forbids is reset to edge with the Edge
+   defaults, and *report (if not NULL) gets the warning jobs.fill_reset (free it with loomora_report_free). The
+   caller validates the new text with loomora_jobs_validate before it stores it. */
+int64_t loomora_jobs_set_image_type(const char *compute_json, uint32_t image, const char *type,
+                                    uint8_t *buf, size_t cap, loomora_report **report);
+```
+
+Output of `loomora_jobs_nail_sources`:
+
+```json
+{ "frames": { "1": { "fixed": true, "blocked_by": [] } },
+  "images": { "2": { "anchored": false, "blocked_by": [ { "string": 2, "name": "Bird outline" } ] } } }
+```
+
+- `frames.<fid>.fixed`: the frame has at least one layout. `frames.<fid>.blocked_by`: the Strings that use the
+  frame with an image that has anchored rules.
+- `images.<iid>.anchored`: the image has anchored rules. `images.<iid>.blocked_by`: the Strings that use the
+  image on a frame with layouts.
+
+Report codes of these rules: `string.nail_source_conflict` and `string.duplicate_name` are refusals of
+`loomora_jobs_validate`, `jobs.fixed_nails_blocked` is the refusal of `loomora_editor_add_layout`, and
+`jobs.string_incomplete` and `jobs.fill_reset` are warnings.
 
 ## Export (any profile, any result subset)
 
