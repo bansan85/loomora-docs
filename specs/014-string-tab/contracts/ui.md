@@ -102,4 +102,4 @@ The list has the id `dependents.results-list`. Its accessible name is "Items tha
 
 A question refused because another dialog is open shows the notice "Close the open dialog first, then save again." in the page's message area, so the person knows why the save did nothing.
 
-The support editor shows only this dialog. Its separate "Remove support?" dialog is deleted (research R9).
+A support is removed only from the menu of its row in the supports list, and that menu shows this dialog. The support editor has no removal, and its separate "Remove support?" dialog is deleted (research R9).
