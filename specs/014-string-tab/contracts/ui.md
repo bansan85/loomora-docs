@@ -17,25 +17,24 @@ The first-run flow opens the String list after the first spool (`FirstRunFlow.Se
 | Control | Automation id | Rule |
 |---|---|---|
 | SelectorBar | `supports.subtabs` | Shape, then Fixed nails |
-| SelectorBarItem Shape | `supports.tab-shape` | Today's editor controls, unchanged ids |
+| SelectorBarItem Shape | `supports.tab-shape` | Today's editor controls, unchanged ids, with the stage `supports.stage` in place of the preview `supports.support-preview-canvas`. Next (`supports.next-button`) replaces OK: it saves the support and opens Fixed nails, as that sub-tab does. Shape and Fixed nails share that one stage and its layout: the rail of fields beside it or under it on a narrow page. Shape draws the support alone, Fixed nails adds the nailing area and the nails of the chosen set |
 | SelectorBarItem Fixed nails | `supports.tab-fixed-nails` | Opening it on a new support saves the support first (spec FR-004) |
-| Fixed nail set list | `supports.fixed-set-list` | The layouts of the support, then New fixed nail set |
+| Fixed nail set dropdown, + and − | `supports.fixed-set-combo`, `supports.fixed-add-set-button`, `supports.fixed-remove-set-button` | The layouts of the support, then New fixed nail set while a new set is made. Empty when the support has no set: + is then the main action, and no field is shown until it starts a set. + starts a new set, − deletes the chosen set and runs the dependents dialog (section 5) |
 | Name | `supports.fixed-set-name-box` | Unique in the project |
 | Nailing area ComboBox | `supports.fixed-area-combo` | The eleven shapes, CSV disabled with its reason. Each item has the id `supports.fixed-shape-<shape>`, the shape name with `_` written as `-` (`supports.fixed-shape-free` for CSV coordinates) |
-| Shape panel, size, details, offset fields | `supports.fixed-area-shape-panel`, `supports.fixed-area-<field>` | The shape panel of the Nailing area tab of spec 012 with the prefix `supports.fixed-area-`. `<field>` is each of its fields |
+| Shape panel, size, details, offset fields | `supports.fixed-area-shape-panel`, `supports.fixed-area-<field>` | As the shape panel of the Nailing area tab of spec 012, with the prefix `supports.fixed-area-`. `<field>` is each of its fields. The pointer sets them too on the stage of an editable set: a press inside the box of the nailing area moves it, and the eight handles of the box resize it, as the image of the String tab |
 | Fill ComboBox | `supports.fixed-fill-combo` | Outline, Grid. Each item has the id `supports.fixed-fill-<fill>`, `<fill>` being `outline` or `grid` |
-| Number of nails, Nail diameter, Minimum distance | `supports.fixed-count-number`, `supports.fixed-diameter-number`, `supports.fixed-min-distance-number` | Ranges of data-model.md |
+| Maximum number of nails, Diameter, Minimum distance | `supports.fixed-count-number`, `supports.fixed-diameter-number`, `supports.fixed-min-distance-number` | Ranges of data-model.md |
 | Grid spacing | `supports.fixed-grid-spacing-number` | Shown for the Grid fill only |
-| Stage of the set | `supports.fixed-stage` | The stage of the set, with the nailing area and the nails of the set |
 | Generate | `supports.fixed-generate-button` | `loomora_placement_run`, then `loomora_editor_add_layout`. Disabled with the reason when `frames.<id>.blocked_by` is not empty (`loomora_jobs_nail_sources`) |
-| Rename, Delete | `supports.fixed-rename-button`, `supports.fixed-delete-button` | Delete runs the dependents dialog (section 5) |
+| OK | `supports.fixed-ok-button` | Stores what changed in the set shown, then returns to the supports: its name, its position, and its nails computed again when its shape, its sizes, its fill or its options changed. A set that a String uses can change its name only, and a new set that was not touched is not created |
 | Note of a stored set | `supports.fixed-set-note-text` | Names the Strings that use the set |
 | Fixed nails panel | `supports.fixed-nails-panel` | The content of the Fixed nails sub-tab |
 | Refusal | `supports.fixed-refusal-text` | Assertive live region: the reason of a refused value or of a refused Generate, beside the control that caused it |
 | Generate reason | `supports.fixed-generate-reason-text` | The reason Generate is disabled |
 | Generate report | `supports.fixed-report-text` | Polite live region: the nails placed and missing by Generate, with the reason |
 
-A stored set is read only. Its disabled controls show the reason "This set is stored, so it is read only."
+A stored set is read only while a String uses it, with a note naming those Strings. Its disabled controls show the reason "This set is stored, so it is read only." A set that no String uses stays editable.
 
 ## 3. Images tab: sub-tabs and the "+" flow
 
