@@ -37,5 +37,5 @@ On 2026-12-22 the owner decided the parameters of each String and the absence of
 
 - `compute.json`, `result.json` and the path request change shape. The JSON contracts that break are listed in spec 014 (`contracts/c-api.md` section 6). The C API adds functions and members only, and `LOOMORA_ABI_VERSION` stays 1.
 - The spec 002 contracts, `compute.schema.json`, `result.schema.json` and `tools/check_loomora.py` change with this record.
-- The prepare phase of an anchored path job grows by the placement. SC-009 (the first string within 2 seconds on the reference bench) is measured by a host benchmark, and its verdict needs a run on the bench machine, which the owner orders.
+- The prepare phase of an anchored path job grows by the placement. SC-009 (the first string within 2 seconds on the reference bench) is measured by a host benchmark, and its verdict needs a run on the bench machine, which the owner orders. The host indication is in `validation/results/014-string-tab/bench-string-anchored.md`.
 - The path job places the nails of an anchored fill on each run, as ADR 0044 already states for image-dependent fills. The placement now runs in the core, not in the UI.
