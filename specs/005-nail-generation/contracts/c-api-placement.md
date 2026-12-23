@@ -23,6 +23,9 @@ typedef struct {                  /* 16 bytes */
 typedef struct {
     const char *params_json;      /* UTF-8 JSON: the compute_nails block of data-model.md section 1, plus
                                      "min_distance_mm" and "nail_diameter_mm" of the chosen layout (section 2).
+                                     Optional "layout_offset": {"x_mm", "y_mm"}, the offset of the layout being
+                                     placed. When present it replaces the stored offset of the layout, so a new
+                                     set is placed at its offset before it is stored.
                                      NUL-terminated, at most 4096 bytes. */
     double width_mm;              /* frame bounding box, finite, > 0 */
     double height_mm;
