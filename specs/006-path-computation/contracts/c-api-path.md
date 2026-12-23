@@ -14,7 +14,7 @@ The functions of this file are additive, `loomora_path_api_version` included. Th
 
 ## Error codes used
 
-From spec 002 (`loomora_project.h`), no new codes: `LOOMORA_ERR_INVALID` (null pointer, invalid UTF-8), `LOOMORA_ERR_INVALID_ITEM` (a refused request, the message buffer holds the field name and the allowed range), `LOOMORA_ERR_NOT_FOUND` (unknown frame, layout, image, spool or nail), `LOOMORA_ERR_NO_MEMORY` (the fixed bytes of the canvas do not fit even at the lowest level, or a table of the run does not fit the budget at its step, see Memory budget), `LOOMORA_ERR_CANCELLED`, `LOOMORA_ERR_CAPACITY` (a buffer too small; the required size is returned), `LOOMORA_ERR_INTERNAL` (an unexpected exception, see Conventions).
+From spec 002 (`loomora_project.h`), no new codes: `LOOMORA_ERR_INVALID` (null pointer, invalid UTF-8), `LOOMORA_ERR_INVALID_ITEM` (a refused request, the message buffer holds the field name and the allowed range), `LOOMORA_ERR_NOT_FOUND` (unknown frame, layout, image, spool or nail), `LOOMORA_ERR_NO_MEMORY` (the fixed bytes of the canvas do not fit even at the lowest level, or a table of the run does not fit the budget at its step, see Memory budget), `LOOMORA_ERR_CANCELLED`, `LOOMORA_ERR_CAPACITY` (a buffer too small, the required size is returned), `LOOMORA_ERR_INTERNAL` (an unexpected exception, see Conventions).
 
 ## Version
 
