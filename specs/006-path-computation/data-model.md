@@ -129,7 +129,13 @@ Fields as in research D14. `seed` is `null`: the greedy algorithm is determinist
 
 ## Memory estimate (`loomora_path_canvas_bytes`)
 
-For a level with `k` pixels per string diameter: `Nx = ceil(W / (e/k))`, `Ny = ceil(H / (e/k))`. Bytes: `Nx × Ny × 8` (residual, one int64 per pixel) `+ Nx × Ny` (mask, 1 byte per pixel) `+ Nx × 4` (coverage scratch) `+` admissibility `N² × 4 / 8` `+` candidate heaps, upper bound `4 × N² × 80` bytes (built per visited state, so the actual use is lower). At 500 mm and 0.2 mm (standard): 2,500 × 2,500 pixels, about 56 MB for the residual (50 MB) and the mask (6 MB), before the admissibility and the heaps.
+For a level with `k` pixels per string diameter: `Nx = ceil(W / (e/k))`, `Ny = ceil(H / (e/k))`. `N` is the nail count of the job: the layout nails, or for an anchored String the smaller of `max_nails` and an upper bound of the nails that the frame box holds at the minimum distance (Oler's inequality, `Job::placeable_nails`).
+
+The fixed bytes, charged by `create` and `validate`: `Nx × Ny × 16` (two int64 layers per pixel, the residual and the target) `+ Nx × Ny` (mask, 1 byte per pixel) `+ Nx × 4` (grid base, 4 bytes per column).
+
+The estimate of `loomora_path_canvas_bytes` adds the nail terms: `N² × 4 / 8` (4 bits per ordered nail pair, the bit table of the GPU engine) `+ 4 × N² × 80` (candidate heaps, upper bound: 4 entries of 80 bytes per ordered pair). The CPU run builds no bit table. It charges the tables it builds against the budget (`contracts/c-api-path.md`, Memory budget). The nail terms are the worst case, kept in the estimate for API stability.
+
+At 500 mm and 0.2 mm (standard): 2,500 × 2,500 pixels, about 100 MB for the two layers and about 6 MB for the mask, before the nail terms.
 
 ## Validation rules (in the backend, before any work)
 

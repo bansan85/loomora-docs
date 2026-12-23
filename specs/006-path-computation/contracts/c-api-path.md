@@ -1,6 +1,6 @@
 # Contract: path computation C API (`loomora_path.h`)
 
-New functions, additive: 15 functions in total, counting `loomora_path_api_version`. They follow the rules of the existing project API (spec 002, `contracts/c-api-project.md`): valid as C89 and C++98, `extern "C"`, `LOOMORA_API`, no C++ type or exception across the boundary, UTF-8 strings, caller-supplied buffers, negative error codes, opaque handles (ADR 0023). `LOOMORA_ABI_VERSION` stays 1. The header is included at the end of `loomora.h`, after `loomora_project.h`. A caller checks `loomora_path_api_version()` before use.
+The functions of this file are additive, `loomora_path_api_version` included. They follow the rules of the existing project API (spec 002, `contracts/c-api-project.md`): valid as C89 and C++98, `extern "C"`, `LOOMORA_API`, no C++ type or exception across the boundary, UTF-8 strings, caller-supplied buffers, negative error codes, opaque handles (ADR 0023). `LOOMORA_ABI_VERSION` stays 1. The header is included at the end of `loomora.h`, after `loomora_project.h`. A caller checks `loomora_path_api_version()` before use.
 
 ## Conventions specific to this API
 
@@ -14,12 +14,12 @@ New functions, additive: 15 functions in total, counting `loomora_path_api_versi
 
 ## Error codes used
 
-From spec 002 (`loomora_project.h`), no new codes: `LOOMORA_ERR_INVALID` (null pointer, invalid UTF-8), `LOOMORA_ERR_INVALID_ITEM` (a refused request; the message buffer holds the field name and the allowed range), `LOOMORA_ERR_NOT_FOUND` (unknown frame, layout, image, spool or nail), `LOOMORA_ERR_NO_MEMORY` (the estimate of the canvas, the admissibility and the candidate heaps does not fit even at the lowest level), `LOOMORA_ERR_CANCELLED`, `LOOMORA_ERR_CAPACITY` (a buffer too small; the required size is returned), `LOOMORA_ERR_INTERNAL` (an unexpected exception, see Conventions).
+From spec 002 (`loomora_project.h`), no new codes: `LOOMORA_ERR_INVALID` (null pointer, invalid UTF-8), `LOOMORA_ERR_INVALID_ITEM` (a refused request, the message buffer holds the field name and the allowed range), `LOOMORA_ERR_NOT_FOUND` (unknown frame, layout, image, spool or nail), `LOOMORA_ERR_NO_MEMORY` (the fixed bytes of the canvas do not fit even at the lowest level, or a table of the run does not fit the budget at its step, see Memory budget), `LOOMORA_ERR_CANCELLED`, `LOOMORA_ERR_CAPACITY` (a buffer too small, the required size is returned), `LOOMORA_ERR_INTERNAL` (an unexpected exception, see Conventions).
 
 ## Version
 
 ```c
-uint32_t loomora_path_api_version(void);   /* 1 */
+uint32_t loomora_path_api_version(void);   /* 2 */
 ```
 
 ## Opaque handle
@@ -30,19 +30,21 @@ typedef struct loomora_path_job loomora_path_job;
 
 ## Request
 
-The request JSON names a String with the member `string` (ADR 0046). The frame, layout, image, spools and the path parameters come from the String. A member that the request also gives must agree with it, else the refusal names the field. A request with the earlier member `composition` is refused as an unknown member. Without `string`, the request keeps its explicit `nails` list. For an anchored String, `start_nail` must be null.
+The request JSON names a String with the member `string` (ADR 0046). The frame, layout, image, spools and the path parameters come from the String. A member that the request also gives must equal the String's, else the refusal names that member in its message. The earlier member `composition` is not read, so a request that names only it is refused for its missing `frame`. Without `string`, the request keeps its explicit `nails` list. For an anchored String, `start_nail` must be null.
 
 ## Estimate and validation
 
 ```c
-/* Canvas bytes needed at one resolution level (0 standard, 1 high_quality, 2 low_memory), for the frame and
-   layout of the request. Returns the byte count (>= 0) or a negative error. The count includes the admissibility bitset and the candidate heaps (upper bound, research D9). Used before create. */
+/* Worst-case bytes of the job at one resolution level (0 standard, 1 high_quality, 2 low_memory), for the frame and
+   the nails of the request: the layout nails, or the most an anchored String places. Returns the byte count (>= 0)
+   or a negative error. Used before create. The formula is in data-model.md (Memory estimate). The nail term is the
+   worst case, kept for API stability: the run charges only the tables it builds (Memory budget). */
 int64_t loomora_path_canvas_bytes(const loomora_project *p, const char *request_json, int32_t level);
 
 /* Checks the request against the project without building anything. Returns 0 when valid.
    On refusal returns LOOMORA_ERR_INVALID_ITEM and writes "<field>: <message>" to msg (cap bytes,
-   NUL-terminated). After the project checks, `available_bytes` (the same meaning as in loomora_path_job_create)
-   is compared with the estimate of the lowest level (2, low_memory): when that estimate does not fit, returns
+   NUL-terminated). After the project checks and the GPU check, `available_bytes` (the same meaning as in loomora_path_job_create)
+   is compared with the fixed bytes of the canvas at the lowest level (2, low_memory): when they do not fit, returns
    LOOMORA_ERR_NO_MEMORY. Used on every change of the page to enable or disable Start computation. */
 int32_t loomora_path_validate(const loomora_project *p, const char *request_json,
                               uint64_t available_bytes, char *msg, size_t cap);
@@ -53,7 +55,7 @@ int32_t loomora_path_validate(const loomora_project *p, const char *request_json
 ```c
 /* Creates a job from the request and the target raster, applying to the target the image adjustments of compute.json (research D2). `available_bytes` is the memory the
    caller can give to the canvas (read from the system); the job uses the highest resolution level
-   not above the requested one that fits (research D9). On success *job is freed with
+   not above the requested one whose fixed bytes fit (research D9, Memory budget). On success *job is freed with
    loomora_path_job_free. */
 int32_t loomora_path_job_create(const loomora_project *p, const char *request_json,
                                 const uint8_t *target_rgba, uint32_t target_w, uint32_t target_h,
@@ -61,7 +63,7 @@ int32_t loomora_path_job_create(const loomora_project *p, const char *request_js
 
 void loomora_path_job_free(loomora_path_job *job);
 
-/* Runs at most max_lines lines (and builds the admissibility in bounded chunks first). Returns 0
+/* Runs at most max_lines lines (and loads the nails into the admissibility grid in bounded chunks first). Returns 0
    on success: the job is then in phase run (more work is possible) or finished (a stop condition
    was reached; the progress gives the reason). Returns LOOMORA_ERR_CANCELLED when cb asked to
    stop; the job is then stopped and its lines are kept. Advancing a finished or stopped job
@@ -70,7 +72,9 @@ int32_t loomora_path_job_advance(loomora_path_job *job, uint32_t max_lines,
                                  loomora_progress_fn cb, void *user);
 ```
 
-**Anchored placement (phase 0).** For an anchored String, the first `advance` calls of phase 0 place the nails before the admissibility table. The placement uses the rules of `images.<id>.anchored`, puts the nails inside the frame outline and outside its exclusion zones, and places at most `max_nails` nails (ADR 0046). The progress callback receives (placed nails, `max_nails`) during that step. Fewer than 2 nails placed fails the job with `LOOMORA_ERR_INVALID_ITEM` on the field `string`. A stop during the placement ends the job in phase 3 with no nail.
+**Memory budget.** `create` charges the fixed bytes of the canvas against `available_bytes`, and `validate` compares them with it. The run charges the rest against the same budget as it builds it: the nail grid of the admissibility, then the search tables and the candidate heaps. A charge that does not fit stops the job at that step: the lines and steps of the earlier calls stay, no further line is drawn, `advance` returns `LOOMORA_ERR_NO_MEMORY`, and the job records `memory: <step> does not fit the budget of <n> bytes, <m> bytes are charged`.
+
+**Anchored placement (phase 0).** For an anchored String, the first `advance` calls of phase 0 place the nails before the admissibility table. The placement uses the rules of `images.<id>.anchored`, puts the nails inside the frame outline and outside its exclusion zones, and places at most `max_nails` nails (ADR 0046). The progress callback receives (placed nails, `max_nails`) during that step. Fewer than 2 nails placed fails the job: `advance` returns `LOOMORA_ERR_INVALID_ITEM`, and the job records `string: image <name>: <n> anchored nails placed, at least 2 are needed`. A stop during the placement ends the job in phase 3 with no nail.
 
 ## Progress and output
 

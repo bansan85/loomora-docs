@@ -234,7 +234,8 @@ Every `replace_*` and `remove_item` call with `confirm_dependents = 0` returns `
    is not valid JSON). Changes nothing. */
 int64_t loomora_jobs_nail_sources(const char *compute_json, const loomora_editor *e, uint8_t *buf, size_t cap);
 
-/* Default lines and length of one String object of compute.json that holds none of them (ADR 0046). Writes
+/* Default lines and length of one String object of compute.json, from its first spool, its frame and its layout
+   (ADR 0046). Its own lines and length are not read. Writes
    {"max_length_m": number or null, "line_count": integer or null}. Changes nothing. */
 int64_t loomora_jobs_string_defaults(const char *string_json, const loomora_editor *e, uint8_t *buf, size_t cap);
 
