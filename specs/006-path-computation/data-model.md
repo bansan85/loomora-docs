@@ -129,7 +129,7 @@ Fields as in research D14. `seed` is `null`: the greedy algorithm is determinist
 
 ## Memory estimate (`loomora_path_canvas_bytes`)
 
-For a level with `k` pixels per string diameter: `Nx = ceil(W / (e/k))`, `Ny = ceil(H / (e/k))`. `N` is the nail count of the job: the layout nails, or for an anchored String the smaller of `max_nails` and the nails that the frame holds at the minimum distance (`Job::placeable_nails`).
+For a level with `k` pixels per string diameter: `Nx = ceil(W / (e/k))`, `Ny = ceil(H / (e/k))`. `N` is the nail count of the job: the layout nails, or for an anchored String the smaller of `max_nails` and an upper bound of the nails that the frame box holds at the minimum distance (Oler's inequality, `Job::placeable_nails`).
 
 The fixed bytes, charged by `create` and `validate`: `Nx × Ny × 16` (two int64 layers per pixel, the residual and the target) `+ Nx × Ny` (mask, 1 byte per pixel) `+ Nx × 4` (grid base, 4 bytes per column).
 
