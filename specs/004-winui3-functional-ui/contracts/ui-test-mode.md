@@ -62,6 +62,11 @@ Paths of `pick`, `expect_file`, `expect_pdf_text`, `lock`, `unlock`, `launch`, `
 
 Automation ids are stable and documented per page in the scenario helper (`<page>.<control>`, for example `layouts.nail.label`). Every working control must have one and an accessible name (a missing one fails the scenario `a11y-names`).
 
+The driver `tools/run_ui_tests.py` reads two more keys of a scenario file. The application does not read them.
+
+- `requires`: the build option the scenario needs. `"gpu-engine"` runs the scenario only on a build that compiles the GPU engine, which the driver checks through `loomora_path_gpu_info` in the `loomora.dll` next to the executable. On another build the driver prints a SKIP line with the reason and does not start the scenario. Any other value is a FAIL line. Example: `tests/ui/scenarios/string-engine-gpu-usable.json`.
+- `timeout_s`: the seconds allowed to the whole scenario, a positive whole number. Without it the scenario gets the driver's `--timeout`, 120 s by default. Example: `tests/ui/scenarios/open-valid.json`.
+
 ## Scenarios that must exist
 
 | Scenario | Covers |
@@ -97,4 +102,5 @@ Automation ids are stable and documented per page in the scenario helper (`<page
 - `drop` first tries the real route: the OLE drop target that the main window registers (the data object is the one the shell makes for the file: a file drop list), no mouse moves. Observed with WinAppSDK 2.6.5: no window of the main window tree carries the `OleDropTargetInterface` property that `RegisterDragDrop` leaves, even when an element has `AllowDrop` and drop handlers (checked in a scratch run), so that route can fail with "the main window is not a drop target". In that case (and only that one) the step calls `ShellWindow.OpenDroppedAsync`, the method the `Drop` handler of the main window calls with the paths of the dropped items, and its PASS line says that no OLE target was reachable and the handler method was called directly. A window that registers a target which accepts no drop effect still fails. The step never awaits the open (like a real drop), so an unsaved-changes prompt is answered by a later `answer` step. What the runner cannot do: a real OLE drag from another process, and the `DragOver` caption and effect (only a person can check them).
 - When the runner copies a fixture it keeps the attributes of the source (`errors/readonly.loomora` stays read-only); `tools/run_ui_tests.py` also removes read-only files when it empties a work directory.
 - Timeouts are explicit per step and a timeout is a FAIL naming the step.
+- An empty value (`"value": ""`) clears a number box: the box holds no number, and its text is empty. A value that is not a number fails the step with the message `"<value>" is not a number`.
 - `tools/run_ui_tests.py` runs every scenario (or a chosen one), prints the lines, and returns the worst status; logs go under the build directory.
