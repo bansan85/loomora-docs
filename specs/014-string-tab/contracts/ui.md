@@ -56,7 +56,7 @@ A stored set is read only while a String uses it, with a note naming those Strin
 | Motif step, Grid spacing | `images.anchored-motif-step-number`, `images.anchored-grid-spacing-number` | Number boxes in millimetres: the Motif step and the Grid spacing |
 | Other fill options | `images.anchored-<option>` | The sub-options of spec 012 FR-020, as listed in tests/ui/automation-ids.md |
 | Nail diameter, Minimum distance, Maximum number of nails | `images.anchored-diameter-number`, `images.anchored-min-distance-number`, `images.anchored-max-number` | Maximum required, 5 to 100,000, default 500 |
-| Width of the image, Height | `images.anchored-width-number`, `images.anchored-height-text` | The width of the image in centimetres, 10 by default, stored on commit. A value that is not above 0, above 1000 or not a number is not stored, and its reason shows in `images.edit-problem-text`. The height is read only, from the pixel ratio of the image |
+| Width of the image, Height | `images.anchored-width-number`, `images.anchored-height-text` | The width of the image in centimetres, 10 by default, stored on commit. A value that is not above 0, above 1000 or not a number is not stored, and its reason shows in `images.edit-problem-text`. The height is read only, from the pixel ratio of the image as customised (turned and mirrored, as the preview shows it) |
 
 Leaving the editor stores the image record of compute.json through `loomora_jobs_validate`. A refusal keeps the editor open with the reason (requirements §12, rule 4).
 
