@@ -183,8 +183,8 @@ A person saves the project and opens it again. The supports with their fixed nai
 
 **Support tab**
 
-- **FR-003**: The support editor has two sub-tabs in this order: Shape and Fixed nails. Shape holds every control of today's support editor (name, colour, shape and its sizes, nesting, support type, nail side, exclusion zones, Next and Remove support), in the same order.
-- **FR-004**: Opening Fixed nails on a new support saves the support first. Next on Shape opens Fixed nails in the same way. A support that cannot be saved stays on Shape with the reason.
+- **FR-003**: The support editor has two sub-tabs in this order: Shape and Fixed nails. Shape holds every control of today's support editor (name, colour, shape and its sizes, nesting, support type, nail side, exclusion zones), in the same order.
+- **FR-004**: A new support is added at once when its tile is clicked in the picker. A value of Shape is stored when its field loses focus or Enter is pressed, and opening Fixed nails stores the changes first. A support that cannot be stored stays on Shape with the reason.
 - **FR-005**: Fixed nails lists the fixed nail sets of the support, then New fixed nail set. A support with no set shows no field until + starts one. A new set takes a name, one of the eleven nailing area shapes of the support picker (CSV coordinates disabled with today's reason), its sizes and details, and its offset in mm, as the Nailing area tab of spec 012 does (FR-007, FR-008, FR-008a).
 - **FR-006**: The Fill dropdown of Fixed nails lists Outline and Grid, the two fills stored in the nailing area. Grid shows its grid spacing. The Nails block holds the maximum number of nails (5 to 100,000, default 500), the nail diameter and the minimum distance.
 - **FR-007**: Generate on Fixed nails stores the set and its nails on the support. The nails lie inside the nailing area, and a nailing area that does not fit the support is refused with the reason, as today. Generate is also refused while a String uses the support with an image that has anchored rules, and the reason names those Strings (FR-020).
