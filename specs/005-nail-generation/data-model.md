@@ -40,7 +40,7 @@ Member of `compute.json` (`"version": 1`, ADR 0029). Its member rules are those 
 | `density.percent` | number 0 to 100 | Density (%) | `density` |
 | `mesh.method` | `adaptive_grid` \| `delaunay_triangulation` | Mesh | `mesh` |
 | `mesh.grid_spacing_mm` | number 1 to 100 | Grid spacing (mm): the node distance of the adaptive grid; for `delaunay_triangulation`, the minimum distance between two kept nails (research R8, FR-011) | `mesh` |
-| `outline` | bool, optional; `false` when absent | Combines the outline of the nailing area with the grid: the nails include the outline, placed by Delaunay triangulation. Needs `mesh` with `contours` false and `mesh.method` `delaunay_triangulation`; refused for another placement or method (spec 011, nailing area table) | top level, grid only |
+| `outline` | bool, optional; `false` when absent | Combines the outline of the nailing area with the interior fill: the nails include the outline, placed by Delaunay triangulation. Needs `mesh` with `contours` false and `mesh.method` `delaunay_triangulation`; refused for another placement or method (spec 011, nailing area table) | top level, interior fill only |
 | `count` | integer 5 to 100000, required (ADR 0033, amendment of ADR 0028; open point 5) | Number of nails | all |
 | `seed` | 16 lowercase hex digits, required (ADR 0033, amendment of ADR 0028; open point 5) | none (set once, FR-013) | `density`, `mesh` (the others ignore it) |
 

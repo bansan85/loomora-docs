@@ -109,7 +109,7 @@ LOOMORA_API void loomora_placement_free(loomora_placement *p);
 LOOMORA_API int loomora_fill_check(const char *image_type, const char *fill, char *reason, size_t reason_size);
 ```
 
-- Tells whether a fill is allowed on an image type, by the fill table of spec 011 (`contracts/nails-format.md`, section 2). The names are case-sensitive: `image_type` is `photograph`, `solid_shapes` or `none`, and `fill` is `outline`, `grid`, `edge`, `density`, `motif` or `mesh`.
+- Tells whether a fill is allowed on an image type, by the fill table of spec 011 (`contracts/nails-format.md`, section 2). The names are case-sensitive: `image_type` is `photograph`, `solid_shapes` or `none`, and `fill` is `outline`, `interior`, `edge`, `density`, `motif` or `mesh`.
 - Returns 1 when the fill is allowed and 0 when it is refused. A refusal writes its reason to `reason`, NUL-terminated and truncated to `reason_size`: `a fill needs an image` for the image `none`, `the image is not solid shapes` for the others. With `reason_size` 0, nothing is written. An allowed fill writes nothing.
 - Returns -1 for a NULL `image_type`, `fill` or `reason`, or for an unknown name, and writes nothing.
 - Allocates nothing and reads no state. It needs no editor, and no exception leaves it.

@@ -217,7 +217,7 @@
       ],
       "properties": {
         "nails": {
-          "description": "Nailing-area-only nails (ADR 0044): the nails of the layout nailing area, written by the outline and grid fills. An image-dependent fill stores no nails here, and a reader ignores any nails it finds for such a fill.",
+          "description": "Nailing-area-only nails (ADR 0044): the nails of the layout nailing area, written by the outline and interior fills. An image-dependent fill stores no nails here, and a reader ignores any nails it finds for such a fill.",
           "type": "array",
           "items": {
             "type": "object",
