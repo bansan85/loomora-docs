@@ -23,10 +23,10 @@
 | Image (`adjustments.type`) | Allowed fills |
 |---|---|
 | `photograph` | `outline`, `grid`, `edge`, `density` |
-| `solid_shapes` | `outline`, `grid`, `edge`, `density`, `mesh` with contours, `motif` |
+| `solid_shapes` | `outline`, `grid`, `edge`, `mesh` with contours, `motif` |
 | no image | `outline`, `grid` |
 
-A composition that asks for a fill outside its row is refused with the code `jobs.fill_not_allowed` and the reason "the image is not solid shapes" or "a fill needs an image", as the case requires. The refusal is produced by the core, read by the page (FR-007, FR-019).
+A composition that asks for a fill outside its row is refused with the code `jobs.fill_not_allowed` and the reason "needs solid shapes" (motif, mesh with contours on a photograph), "needs a photograph" (density on solid shapes) or "a fill needs an image" (no image), as the case requires. The refusal is produced by the core, read by the page (FR-007, FR-019).
 
 ## 3. Members changed
 
