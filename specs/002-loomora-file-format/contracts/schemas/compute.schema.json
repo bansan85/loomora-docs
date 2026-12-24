@@ -55,6 +55,18 @@
               "delaunay",
               "grid"
             ]
+          },
+          "fill": {
+            "type": "string",
+            "enum": [
+              "interior",
+              "outline"
+            ]
+          },
+          "grid_spacing_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
           }
         }
       }
