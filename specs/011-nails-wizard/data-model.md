@@ -16,6 +16,7 @@ Meaning: a shape on one support, the place of its nails, and its nails when the 
 | `min_distance_mm` | number | Greater than 0 and at most 1000 (ADR 0033 point 5). |
 | `max_nails` | integer 1 to 100000, optional | Existing member (count). |
 | `outline` | boolean, optional; `false` when absent | Combines the outline of the nailing area with the interior fill (`mesh` with `contours` false), with either `mesh.method`. `true` adds one nail every `mesh.grid_spacing_mm` along the outline, and the grid nodes on the outline give way to them. With `delaunay_triangulation` and `false`, the outline still constrains the triangulation but takes no nail. Refused for any other fill. |
+| `method` | string, optional, `delaunay` or `grid`, `grid` when absent | Placement of the interior of the nailing area, apart from `outline`: `delaunay` (Delaunay triangulation) or `grid` (adaptive grid). Absent adds no member on write. Another value is refused with the field `method`. |
 | `nails` | list in `nails.json` | **Nailing-area-only nails only** (ADR 0044). Written when a nailing-area-only fill is generated, or imported from a file. Empty for a nailing area that has no nailing-area-only fill. |
 | `nail_count` | integer | Equals the number of nails in `nails.json` (existing rule). |
 

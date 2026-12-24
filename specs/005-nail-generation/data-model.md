@@ -56,7 +56,7 @@ Rules (checked by the backend before any computation, FR-002; the error names th
 
 ## 2. Layout parameters copied on creation
 
-The chosen layout `layout` has its parameters in the `layouts` member of `compute.json` (ADR 0028): `min_distance_mm`, `nail_diameter_mm`, and the optional `outline` (boolean, `false` when absent). When a computation creates the new layout, the editor writes the same two values for the new layout id, so the next computation of that layout starts from the values in use.
+The chosen layout `layout` has its parameters in the `layouts` member of `compute.json` (ADR 0028): `min_distance_mm`, `nail_diameter_mm`, the optional `outline` (boolean, `false` when absent), and the optional `method` (`delaunay` or `grid`, `grid` when absent). When a computation creates the new layout, the editor writes the same two values for the new layout id, so the next computation of that layout starts from the values in use.
 
 Rules (checked by `loomora_placement_check` and by the run, never by the page): `min_distance_mm` is greater than 0 and at most 1000; `nail_diameter_mm` is greater than 0 and at most 100 (FR-002). A zero minimum distance is refused with `field = "min_distance_mm"`; the stored `layouts` entry refuses it too (ADR 0033).
 
