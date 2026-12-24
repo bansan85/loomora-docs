@@ -75,7 +75,7 @@ sequenceDiagram
 
 ## 3. Option "Nails evenly spaced around the outline"
 
-Placement without an image. Nails are at equal distance along the outline, and along the exclusion contours when that box is ticked. Reference: R5.
+Placement without an image. Nails are at equal distance along the outline, and along the exclusion contours when that box is ticked. A nail closer than the minimum distance to the edge of the support is dropped, with reason `min_distance`. Reference: R5.
 
 ```mermaid
 flowchart TD
@@ -97,7 +97,7 @@ flowchart TD
 
 ## 4. Option "Along the strong edges of the image"
 
-Edges are detected on the adjusted image. Nails sit on the contour, with more of them where strong edges reach the contour. Reference: R6. No random draw: the seed is not used.
+Edges are detected on the adjusted image. Nails sit on the contour, with more of them where strong edges reach the contour. A nail closer than the minimum distance to the edge of the support is dropped, with reason `min_distance`. Reference: R6. No random draw: the seed is not used.
 
 ```mermaid
 flowchart TD

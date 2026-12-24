@@ -32,4 +32,4 @@
 ## Notes
 
 - Method names (Canny, Sobel, Blue noise, Voronoi halftoning, Poisson disk sampling, Adaptive grid, Delaunay triangulation) are the choices shown on the Compute nails page and named by the requirements; they are not implementation choices.
-- Interpretations recorded in Assumptions, to confirm with the owner before planning: computed nails go into a new layout (FR-003); the edge placement stays on the outline (FR-009); the density percentage is the strength of the image's influence (FR-010).
+- Interpretations recorded in Assumptions, to confirm with the owner before planning: computed nails go into a new layout (FR-003); the edge placement stays on the outline, with each nail at least the minimum distance from the edge of the support (FR-004, FR-009); the density percentage is the strength of the image's influence (FR-010).

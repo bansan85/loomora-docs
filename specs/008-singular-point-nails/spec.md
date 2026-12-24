@@ -15,6 +15,7 @@
 ### Session 2026-12-25
 
 - Q: Must the nodes of the structured mesh keep a distance from the edge of the support? → A: Yes. Every node, outer contour nodes included, lies at least the minimum distance from the edge of the support, which is the support outline before its clip to the nail layout. A nail layout that shares an edge with the support places no node on that edge. Exclusion contours are not the support edge and keep their own rule (owner decision, 2026-12-25).
+- Note (owner decision, 2026-12-25): the rule covers every placement of the product, the mesh included. Each nail keeps at least the minimum distance from the edge of the support. No nail is exempt, including one on the contour of the layout, and a nail closer than that is not kept, with reason min distance (FR-004, FR-005, FR-007a, FR-012).
 
 ### Session 2026-12-24
 
@@ -83,7 +84,7 @@ The person has a Photograph (grey levels or colour). The nails go where the stro
 
 ### User Story 3 - Nails only inside the nail layout (Priority: P2)
 
-A singular point outside the nail layout, or inside one of its exclusion zones, is never used for a nail. A nail may lie on the contour of the layout or inside it.
+A singular point outside the nail layout, or inside one of its exclusion zones, is never used for a nail. A nail may lie on the contour of the layout or inside it, if it lies at least the minimum distance from the edge of the support (FR-004).
 
 **Why this priority**: The nails must stay on the support; a nail outside it cannot be placed.
 
@@ -130,11 +131,11 @@ The person no longer chooses the nailing areas on the Compute nails page: each p
   - **Photograph**: the corners and crossings of the strong edges, found from the edge detector chosen on the page (Canny with its two thresholds, or Sobel).
 - **FR-002b**: The background is the colour that covers the image border. The shape is the other region. The image border is not part of the shape. A shape outline cut by the image border is an open arc with both ends on the border. The arc is not closed along the border, so it gives no closed fill outline. Its nails lie on the arc only, with a margin of half the spacing between two consecutive nails at each end, so no nail lies on the image border. This applies to Solid shapes and to Photograph images after thresholding (FR-007a). Every other flat region is a shape. An image with more than two flat colours is handled the same way.
 - **FR-003**: The singular points MUST be found on the image as adjusted in the project, and located in the nail layout the same way the image is located there for the other image-based placements.
-- **FR-004**: A nail MUST lie inside the contour of the nail layout or on it. A nail MUST NOT lie inside an exclusion zone. A nail on the contour of an exclusion zone is allowed.
-- **FR-005**: The singular points MUST be used wherever they lie in the layout: on its outer contour, on the contour of its exclusion zones, or inside it. The Compute nails page MUST NOT state that this placement stays on the outline.
+- **FR-004**: A nail MUST lie inside the contour of the nail layout or on it, and at least the minimum distance of the layout from the edge of the support, measured on the support outline before its clip to the nail layout. No nail is exempt, including one on the contour of the layout: a nail closer than that is not kept, with reason min distance. A nail MUST NOT lie inside an exclusion zone. A nail on the contour of an exclusion zone is allowed.
+- **FR-005**: The singular points MUST be used wherever they lie in the layout: on its outer contour, on the contour of its exclusion zones, or inside it, except a singular point closer than the minimum distance to the edge of the support, which is not kept (FR-004). The Compute nails page MUST NOT state that this placement stays on the outline.
 - **FR-006**: Two kept nails MUST be at least the minimum distance of the layout apart. A candidate closer than that to a kept nail MUST be dropped, with the reason min distance; the stronger candidate is kept.
 - **FR-007**: Candidates MUST be ranked by strength: for Solid shapes, sharp corners rank above curvature extrema; within each class, the larger the turn, the sharper (the tips of a star rank above its inner corners); for a Photograph, the strength of the edge. When there are more candidates than requested nails, the strongest are kept. Ties are broken by position.
-- **FR-007a**: For Solid shapes and Photographs, when there are fewer singular points than requested nails, including none, the remaining nails MUST be spread along the outline of the shape, on the part inside the layout, between the singular points, by equal arc length, with the minimum distance of the layout (the outline placement rule). The shape outline is the outline of the shape in the image, not the contour of the nail layout. For a Photograph it comes from the image converted to black and white at `edge.black_white_threshold` (FR-011). The report counts these outline nails apart from the singular-point nails.
+- **FR-007a**: For Solid shapes and Photographs, when there are fewer singular points than requested nails, including none, the remaining nails MUST be spread along the outline of the shape, on the part inside the layout, between the singular points, by equal arc length, with the minimum distance of the layout to the other nails and to the edge of the support (FR-004), as the outline placement rule requires. The shape outline is the outline of the shape in the image, not the contour of the nail layout. For a Photograph it comes from the image converted to black and white at `edge.black_white_threshold` (FR-011). The report counts these outline nails apart from the singular-point nails.
 - **FR-008**: The placement MUST give the same nails for the same image, layout and parameters. It does not use the seed.
 - **FR-009**: The report MUST give the number of nails requested and the number placed, the number placed on singular points and the number placed on the shape outline (FR-007a), and, when fewer were placed, the reasons: no singular point found, outside nailing area, min distance, or no room.
 - **FR-010**: The placement MUST keep its name in the saved parameters and its automation id `nails.placement-edges-radio`; its label is "Along the contour of the shape". The saved parameters gain one member, `edge.black_white_threshold` (integer 0 to 255), written for this placement; when absent (older file), the automatic threshold of the image (computed by the core) is used. It is used only for Photographs (FR-011). No other member changes.
@@ -148,7 +149,7 @@ The person no longer chooses the nailing areas on the Compute nails page: each p
 | Nails denser where the image is dark | yes | yes | yes |
 | Nails on a regular grid across the shape | yes | yes | yes |
 
-A nail never lies inside an exclusion zone, whatever the placement. On the structured mesh, every node lies at least the minimum distance from the edge of the support, which is the support outline before its clip to the nail layout, and the nodes on the outer contour get no exemption (owner decision, 2026-12-25).
+A nail never lies inside an exclusion zone, whatever the placement. Every placement keeps each nail at least the minimum distance from the edge of the support, which is the support outline before its clip to the nail layout. No nail on the outer contour gets an exemption, and a nail closer than that is not kept (owner decision, 2026-12-25).
 
 - **FR-013**: The stored computation MUST NOT store the target nailing areas. A project file that holds them still opens: they are ignored and not written at the next save.
 
@@ -160,7 +161,7 @@ None new. The placement uses the image, the nail layout with its contour and exc
 
 ### Measurable Outcomes
 
-- **SC-001**: On Solid shapes images of a square and of a five-point star, every corner and tip inside the layout receives a nail when the requested count allows it. On a black cloud with 40 nails requested, no stretch of outline longer than one fifth of its perimeter is left without a nail.
+- **SC-001**: On Solid shapes images of a square and of a five-point star, every corner and tip inside the layout, and at least the minimum distance from the edge of the support, receives a nail when the requested count allows it. On a black cloud with 40 nails requested, no stretch of outline longer than one fifth of its perimeter is left without a nail.
 - **SC-002**: 0 nails placed by this placement lie outside the layout or inside an exclusion zone.
 - **SC-003**: On a Photograph, every nail placed on a singular point lies within 2% of the larger side of the layout from an edge corner of the image; outline fill nails (FR-007a) are excluded.
 - **SC-004**: A uniform image gives 0 nails and a report that names the reason, in every run.
