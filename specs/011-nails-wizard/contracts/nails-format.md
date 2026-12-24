@@ -36,6 +36,7 @@ A composition that asks for a fill outside its row is refused with the code `job
 | `compute.schema.json`, object `compute_nails` | `composition` | Required when `placement` is one of `edge`, `density`, `motif`, or `mesh` with `contours` true. |
 | `compute.schema.json`, object `compute_nails` | `nails` | Not allowed for those placements. |
 | `compute.schema.json`, object `layouts` entry | `outline` | Optional boolean, `false` when absent. `true` is for the interior fill (`mesh` with `contours` false), with either `mesh.method`: it adds one nail every `mesh.grid_spacing_mm` along the outline of the nailing area (data-model.md, nailing area table). The Supports editor sets it with the Combine with outline check box of the Interior fill (spec 014, contracts/ui.md). |
+| `compute.schema.json`, object `layouts` entry | `method` | Optional string, `delaunay` or `grid`, `grid` when absent. The placement of the interior of the nailing area, apart from `outline` (data-model.md, nailing area table). Absent adds no member on write. Another value is refused with the field `method`. |
 
 Both schemas are in `docs/implementation/specs/002-loomora-file-format/contracts/schemas/` (submodule). Their change goes on a docs branch with this contract as the reference (constitution VIII).
 

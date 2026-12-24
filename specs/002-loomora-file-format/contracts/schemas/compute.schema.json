@@ -48,6 +48,13 @@
           },
           "outline": {
             "type": "boolean"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "delaunay",
+              "grid"
+            ]
           }
         }
       }
