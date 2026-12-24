@@ -42,9 +42,8 @@ A stored set is read only while a String uses it, with a note naming those Strin
 |---|---|---|
 | SelectorBar | `images.subtabs` | Source, Customisation, Anchored nails |
 | SelectorBarItem Source | `images.tab-source` | Today's editor controls, unchanged ids |
-| Remove image (Source) | `images.remove-image-button` | `loomora_editor_remove_item` through the dependents dialog (section 5), then the list. Enabled unless the page is busy, also for a new image with no anchored choice |
 | Image type (Source) | existing id | `loomora_jobs_set_image_type`, then `loomora_jobs_validate`. A `jobs.fill_reset` warning shows "Fill set to Edge. [fill name] [reason]." on Anchored nails (spec FR-016). The notice is a text with no automation id yet (the code sets none), so a scenario cannot read it |
-| Title (page header) | `shell.page-title-button` | Returns to the list. For a new image with an anchored choice, it saves the image, as OK does (requirements §12, item 5). For an existing image, it stores nothing. It replaces the Back arrow of the editor |
+| Title (page header) | `shell.page-title-button` | Returns to the list. Each change was already stored when its control committed it (there is no OK). A new image with no anchored choice keeps the editor open. It replaces the Back arrow of the editor |
 | SelectorBarItem Customisation | `images.tab-customisation` | Groups Orientation, Tone, Filters, collapsed by default |
 | SelectorBarItem Anchored nails | `images.tab-anchored` | "+" opens the editor here (spec FR-010) |
 | Orientation, Tone, Filters groups | `images.orientation-section`, `images.tone-section`, `images.filters-section` | The controls of spec 012 FR-011 and FR-015, with the prefix `images.` (for example `images.rotate-left-button`, `images.brightness-slider`) |
@@ -59,7 +58,7 @@ A stored set is read only while a String uses it, with a note naming those Strin
 
 Leaving the editor stores the image record of compute.json through `loomora_jobs_validate`. A refusal keeps the editor open with the reason (requirements §12, rule 4).
 
-While a new image has no anchored choice, leaving the editor is refused with a reason that names the way out: a choice, or Remove image on Source. Saving the project does not consult the open editor, as today, so a project saved in that state stores the image with no anchored rules (spec FR-010).
+While a new image has no anchored choice, leaving the editor is refused with a reason that names the choice to make. Removing it is done from the row menu of the list, once the editor is closed. Saving the project does not consult the open editor, as today, so a project saved in that state stores the image with no anchored rules (spec FR-010).
 
 ## 4. String tab
 

@@ -21,7 +21,7 @@ A validation guide for the owner. The manual part runs the user stories of spec.
    - Import the photograph and choose "No anchored nails". Expect it saved with no rules.
    - On the photograph, open the fill list: expect Motif and Grid following the contours disabled with their reasons.
    - Import a second solid-shapes image, choose Motif, then set its type to photograph on Source. Expect the fill set to Edge with the notice "Fill set to Edge. Motif [reason]." and the maximum kept.
-   - Press "+", pick a file, then choose Remove image on Source before any choice. Expect the image gone and the editor closed.
+   - Press "+", pick a file, then choose No anchored nails, leave the editor, and remove the row from its "…" menu. Expect the image gone.
 3. **Customisation (User Story 4)**
    - On the solid-shapes image, Rotate left, Mirror horizontal, raise Brightness. Expect the preview to follow each change. Reset all edits: expect the defaults.
 4. **Strings (User Story 3)**
