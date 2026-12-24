@@ -90,7 +90,7 @@ The String tab replaces the Nails page and the Compute path tab.
 Nail set of a run, computed by the core:
 
 1. **Fixed nails.** The nails of the chosen fixed nail set, as stored.
-2. **Anchored nails.** The image rules are applied to the image, rotated and mirrored by its customisation, and placed at the position and size of the String. The nails stay inside the support outline. The tones and filters give the grey raster, as the placement run does today. At most the maximum number of nails is placed.
+2. **Anchored nails.** The image rules are applied to the image, rotated and mirrored by its customisation, and placed at the position and size of the String. The nails stay inside the support outline, at least the minimum distance of the rules from its edge. The tones and filters give the grey raster, as the placement run does today. At most the maximum number of nails is placed.
 3. **Merge.** The fixed nails come first, then the anchored nails, numbered from 0. The minimum distance applies across both sets. At compute, two nails closer than the larger minimum distance of their two sets make the run refuse, naming the two nail ids. Nothing is moved or dropped.
 4. **Path.** The merged list is the `nails` member of the path request. `start_nail` refers to the merged list.
 
@@ -128,7 +128,7 @@ Nail set of a run, computed by the core:
 ### 7.7 Tests, written first and not run
 
 - **Jobs.** A String with dangling ids is kept and reported. `images.<id>.anchored` refuses a fill that the image type does not allow, and refuses a missing `max_nails`. The rotation and the flips are checked.
-- **Placement.** Anchored nails never exceed `max_nails`, stop early when the fill has no room left, stay inside the outline, and repeat for the same inputs (ADR 0034).
+- **Placement.** Anchored nails never exceed `max_nails`, stop early when the fill has no room left, stay inside the outline and at least the minimum distance from its edge, and repeat for the same inputs (ADR 0034).
 - **Merge.** Fixed nails come first, the ids start at 0, and the minimum distance refusal names its field.
 - **Path.** A request with `string` gives the same result as the same request with the explicit merged `nails`.
 - **Format.** A file without strings keeps its bytes after a round trip. The schema accepts a valid String and refuses an invalid one.
@@ -145,7 +145,7 @@ Each one can be changed at review.
 
 1. Tones and filters belong to the image (Images > Customisation), not to the String.
 2. The crop window belongs to the String placement, because it depends on the support.
-3. The anchored nails are placed in the support outline with no offset. The placement of the image replaces the nailing area offset.
+3. The anchored nails are placed in the support outline with no offset, and at least the minimum distance of the rules from its edge. The placement of the image replaces the nailing area offset.
 4. The merged list puts the fixed nails first, then the anchored nails.
 5. The minimum distance also applies between the two sets. A conflict makes the run refuse, naming the two nail ids (7.3, item 3).
 6. The spools move to the String Data sub-tab.

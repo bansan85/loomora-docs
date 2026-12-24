@@ -116,7 +116,7 @@ A person opens the String tab and adds a String. On the Data sub-tab the person 
 1. **Given** a support with fixed nail sets, **When** the person opens the Fixed nail set dropdown, **Then** it lists the fixed nail sets of that support only.
 2. **Given** the chosen support has a fixed nail set, **When** the person opens the Image dropdown, **Then** every image with anchored rules is disabled, with the reason that the support has fixed nails.
 3. **Given** the chosen image has anchored rules, **When** the person opens the Support dropdown, **Then** every support with a fixed nail set is disabled, with the reason that the image has anchored nails.
-4. **Given** a support with no fixed nail and an image whose anchored maximum is 300, **When** the person starts the computation, **Then** at most 300 nails are placed inside the support outline and the live result uses them.
+4. **Given** a support with no fixed nail and an image whose anchored maximum is 300, **When** the person starts the computation, **Then** at most 300 nails are placed inside the support outline, at least the minimum distance from its edge, and the live result uses them.
 5. **Given** a support with fixed nail sets and no set chosen, **When** the person opens the Run sub-tab, **Then** Start is disabled and its reason names the missing set.
 6. **Given** a computation running, **When** the person chooses Stop, **Then** the run stops and the result so far stays on screen. Save computation keeps it in the project.
 7. **Given** the person drags the image on the Data stage or changes its size, **When** the drag ends, **Then** the position (mm from the centre of the support) and the size (percent) show the new values.
@@ -163,7 +163,7 @@ A person saves the project and opens it again. The supports with their fixed nai
 - The type of an image changes and its anchored fill is no longer allowed: the core sets the fill to Edge (allowed for every image type) and the editor says so (FR-016).
 - An anchored run finds fewer positions than the maximum: it places what fits, and the Run sub-tab shows the number placed over the maximum (FR-025).
 - An anchored run places fewer nails than a path needs: the run is refused with a reason that names the image and its rules.
-- The image is placed partly outside the support: anchored nails are placed only inside the support outline, and never in its exclusion zones.
+- The image is placed partly outside the support: anchored nails are placed only inside the support outline and at least the minimum distance from its edge, and never in its exclusion zones.
 - A new image whose anchored choice is still unset: the editor stays open until a choice is made. A project saved in that state stores the image with no anchored rules (FR-010).
 - A support, fixed nail set or image used by a String is deleted: the confirmation lists the linked items deleted with it, and Cancel deletes nothing (FR-043, FR-044).
 - A String name already used in the project is refused, as composition names are today.
@@ -218,7 +218,7 @@ A person saves the project and opens it again. The supports with their fixed nai
 
 **Anchored placement at compute**
 
-- **FR-028**: At each run of a String that uses anchored nails, the nails are placed from the image as customised, at the position and size of the String, with the anchored rules of the image. They lie inside the support outline and outside its exclusion zones. The count never exceeds the maximum, and the run places fewer nails when no further position respects the minimum distance.
+- **FR-028**: At each run of a String that uses anchored nails, the nails are placed from the image as customised, at the position and size of the String, with the anchored rules of the image. They lie inside the support outline, at least the minimum distance of the rules from its edge, and outside its exclusion zones. The count never exceeds the maximum, and the run places fewer nails when no further position respects the minimum distance.
 - **FR-029**: The same image, customisation, placement, rules and support give the same anchored nails at every run (ADR 0034).
 - **FR-030**: An anchored run that places too few nails for a path is refused with a reason naming the image.
 - **FR-031**: The placement of anchored nails, the exclusive rule, the default lines and length of a String (FR-024) and the reset of an anchored fill that a new image type forbids (FR-016) run in the shared core used by every interface. A UI holds none of these rules.
@@ -264,7 +264,7 @@ A person saves the project and opens it again. The supports with their fixed nai
 ### Measurable Outcomes
 
 - **SC-001**: A person builds the reference project (square support of 200 mm side, 200 fixed nails on a 150 mm circle at the centre, one image, one spool) and starts a computation by visiting the Support, Images and String tabs once each.
-- **SC-002**: In 100% of the anchored runs tested, the number of anchored nails is at most the maximum of the image, and every anchored nail lies inside the support outline and outside its exclusion zones.
+- **SC-002**: In 100% of the anchored runs tested, the number of anchored nails is at most the maximum of the image, and every anchored nail lies inside the support outline, at least the minimum distance from its edge, and outside its exclusion zones.
 - **SC-003**: In 100% of the repeated runs tested with the same inputs, the anchored nails are identical.
 - **SC-004**: In 100% of the cases tested, a support with fixed nails is never combined with an image with anchored rules: the UI offers no way to do it and validation refuses a file that does.
 - **SC-005**: In 100% of the projects tested, saving and reopening gives back every support, fixed nail set, image customisation, anchored rule and String unchanged.
@@ -277,7 +277,7 @@ A person saves the project and opens it again. The supports with their fixed nai
 
 - The sub-tabs are named Shape and Fixed nails (owner), Source, Customisation and Anchored nails (Anchored nails by the owner, the others chosen here), and Data, Parameters and Run (chosen here). The tab is named String (owner).
 - Every String needs an image, because the path needs a target. Compositions with no image existed only to generate nails, which Fixed nails now does.
-- The anchored nails are placed in the support outline with no nailing area offset. The image position and size of the String set where they fall.
+- The anchored nails are placed in the support outline with no nailing area offset, and at least the minimum distance from its edge. The image position and size of the String set where they fall.
 - The tones and filters belong to the image (Images > Customisation), because the user asked for the customisation settings of Nails > Image there. Only the position and size move to the String.
 - The crop window of today's composition moves to the String placement with no UI change.
 - Spools are chosen on the Data sub-tab, as Compute path chooses them today. The opacity of the first spool stays on Parameters.
