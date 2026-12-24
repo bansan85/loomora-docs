@@ -12,6 +12,10 @@
 
 ## Clarifications
 
+### Session 2026-12-24
+
+- Q: Is a shape cut by the image border filled? → A: No. The image border is not part of the shape. A shape outline cut by the image border is an open arc with both ends on the border. The arc is not closed along the border, so it gives no closed fill outline. Its nails lie on the arc only, with a margin of half the spacing between two consecutive nails at each end, so no nail lies on the image border (owner decision, 2026-12-24, supersedes the answer of 2026-11-29).
+
 ### Session 2026-12-01
 
 - Q: Are the four placements one list? → A: Yes: one list under Placement, with no sub-heading. The headings "On the contours" and "Inside" are removed: a singular point may lie on the contour or inside the layout, and the structured mesh keeps the contour nodes (FR-012) (owner decision, 2026-12-01).
@@ -20,7 +24,7 @@
 
 ### Session 2026-11-29
 
-- Q: Is a shape cut by the image border filled? → A: Yes; the image border is the continuation of the shape, so the outline is closed along the border, through the border pixels that belong to the shape. When the border walk between the two ends of the outline crosses background, the outline is not closed and gives no fill along the border (owner decision, 2026-11-29, rule of 2026-12-24).
+- Q: Is a shape cut by the image border filled? → A: Yes; the image border is the continuation of the shape, so the outline is closed along the border, through the border pixels that belong to the shape. When the border walk between the two ends of the outline crosses background, the outline is not closed and gives no fill along the border (owner decision, 2026-11-29, superseded on 2026-12-24, see the session above).
 
 ### Session 2026-11-28
 
@@ -120,7 +124,7 @@ The person no longer chooses the nailing areas on the Compute nails page: each p
 - **FR-002**: The image type MUST decide how the singular points are found:
   - **Solid shapes**: any 100 % opaque shape. Its singular points are the corners of its outline (convex and concave) where the shape outline turns by more than the corner angle (default 30 degrees, set by the plan), and the curvature extrema of its smooth parts (bumps, rounded tips). Holes are outlines too.
   - **Photograph**: the corners and crossings of the strong edges, found from the edge detector chosen on the page (Canny with its two thresholds, or Sobel).
-- **FR-002b**: The background is the colour that covers the image border; the shape is the other region. This applies to Solid shapes and to Photograph images after thresholding (FR-007a). Every other flat region is a shape; an image with more than two flat colours is handled the same way.
+- **FR-002b**: The background is the colour that covers the image border. The shape is the other region. The image border is not part of the shape. A shape outline cut by the image border is an open arc with both ends on the border. The arc is not closed along the border, so it gives no closed fill outline. Its nails lie on the arc only, with a margin of half the spacing between two consecutive nails at each end, so no nail lies on the image border. This applies to Solid shapes and to Photograph images after thresholding (FR-007a). Every other flat region is a shape. An image with more than two flat colours is handled the same way.
 - **FR-003**: The singular points MUST be found on the image as adjusted in the project, and located in the nail layout the same way the image is located there for the other image-based placements.
 - **FR-004**: A nail MUST lie inside the contour of the nail layout or on it. A nail MUST NOT lie inside an exclusion zone. A nail on the contour of an exclusion zone is allowed.
 - **FR-005**: The singular points MUST be used wherever they lie in the layout: on its outer contour, on the contour of its exclusion zones, or inside it. The Compute nails page MUST NOT state that this placement stays on the outline.
