@@ -65,7 +65,7 @@ Considered and rejected:
 The Support tab lists the supports of the project, as the Support page does today. The sub-tabs edit the selected support, and a String refers to one support by id.
 
 - **Shape sub-tab.** The shape panel of the selected support, moved from the Support page (`SupportShape`, `ShapeConfigPanel`). Its data is the frame: outline, dimensions and surface. No format change.
-- **Fixed nails sub-tab.** The fixed nail sets of the support, stored as layouts. The editor reuses the Nailing area of the Nails page: the nailing area shape with its sizes and offset, the number of nails, the diameter, the minimum distance, and the two fills "Stored in the nailing area" (Outline and Interior, the grid fill, which can combine the outline). The nails stay in the layout (`layout.json`, `nails.json`), as today.
+- **Fixed nails sub-tab.** The fixed nail sets of the support, stored as layouts. The editor reuses the Nailing area of the Nails page: the nailing area shape with its sizes and offset, the number of nails, the diameter, the minimum distance, and the two fills "Stored in the nailing area" (Outline and Interior, the interior fill, which can combine the outline). The nails stay in the layout (`layout.json`, `nails.json`), as today.
 - A fixed nail set used by a String is read only, as a stored nailing area is today.
 
 ### 7.2 Images tab

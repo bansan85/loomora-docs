@@ -9,7 +9,7 @@
 | Fill (`placement`) | Reads the image | Nails stored in | `compute_nails` member `composition` | `compute_nails` member `nails` |
 |---|---|---|---|---|
 | `outline` | no | the nailing area (`layouts`) | optional | not allowed |
-| `grid` (mesh without contours) | no | the nailing area; with `outline` true, the outline of the nailing area too | optional | not allowed |
+| `interior` (mesh without contours) | no | the nailing area; with `outline` true, the outline of the nailing area too | optional | not allowed |
 | file import (CSV, TSV, JSON, SVG, DXF) | no | the nailing area | not applicable | not applicable |
 | `edge` | yes (tones, black and white threshold for a photograph) | not stored | **required** | not allowed |
 | `density` | yes (tones) | not stored | **required** | not allowed |
@@ -22,9 +22,9 @@
 
 | Image (`adjustments.type`) | Allowed fills |
 |---|---|
-| `photograph` | `outline`, `grid`, `edge`, `density` |
-| `solid_shapes` | `outline`, `grid`, `edge`, `mesh` with contours, `motif` |
-| no image | `outline`, `grid` |
+| `photograph` | `outline`, `interior`, `edge`, `density` |
+| `solid_shapes` | `outline`, `interior`, `edge`, `mesh` with contours, `motif` |
+| no image | `outline`, `interior` |
 
 A composition that asks for a fill outside its row is refused with the code `jobs.fill_not_allowed` and the reason "needs solid shapes" (motif, mesh with contours on a photograph), "needs a photograph" (density on solid shapes) or "a fill needs an image" (no image), as the case requires. The refusal is produced by the core, read by the page (FR-007, FR-019).
 
@@ -35,7 +35,7 @@ A composition that asks for a fill outside its row is refused with the code `job
 | `layout.schema.json` | `nails` (list of nails) | Documented as nailing-area-only nails. Dependent placements never write it. |
 | `compute.schema.json`, object `compute_nails` | `composition` | Required when `placement` is one of `edge`, `density`, `motif`, or `mesh` with `contours` true. |
 | `compute.schema.json`, object `compute_nails` | `nails` | Not allowed for those placements. |
-| `compute.schema.json`, object `layouts` entry | `outline` | Optional boolean, `false` when absent. `true` needs the grid (`mesh` with `contours` false) with `mesh.method` `delaunay_triangulation` (data-model.md, nailing area table). The Supports editor sets it with the Combine with outline check box of the Interior fill (spec 014, contracts/ui.md). |
+| `compute.schema.json`, object `layouts` entry | `outline` | Optional boolean, `false` when absent. `true` needs the interior fill (`mesh` with `contours` false) with `mesh.method` `delaunay_triangulation` (data-model.md, nailing area table). The Supports editor sets it with the Combine with outline check box of the Interior fill (spec 014, contracts/ui.md). |
 
 Both schemas are in `docs/implementation/specs/002-loomora-file-format/contracts/schemas/` (submodule). Their change goes on a docs branch with this contract as the reference (constitution VIII).
 

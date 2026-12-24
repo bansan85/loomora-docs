@@ -15,7 +15,7 @@ Meaning: a shape on one support, the place of its nails, and its nails when the 
 | `offset_mm` | `[x, y]` | Existing offset (ADR 0038). Applied to every composition that uses the nailing area. |
 | `min_distance_mm` | number | Greater than 0 and at most 1000 (ADR 0033 point 5). |
 | `max_nails` | integer 1 to 100000, optional | Existing member (count). |
-| `outline` | boolean, optional; `false` when absent | Combines the outline of the nailing area with the grid fill (`mesh` with `contours` false). `true` needs `mesh.method` `delaunay_triangulation`, which keeps the outline as the constraint of the triangulation. Refused for any other fill. |
+| `outline` | boolean, optional; `false` when absent | Combines the outline of the nailing area with the interior fill (`mesh` with `contours` false). `true` needs `mesh.method` `delaunay_triangulation`, which keeps the outline as the constraint of the triangulation. Refused for any other fill. |
 | `nails` | list in `nails.json` | **Nailing-area-only nails only** (ADR 0044). Written when a nailing-area-only fill is generated, or imported from a file. Empty for a nailing area that has no nailing-area-only fill. |
 | `nail_count` | integer | Equals the number of nails in `nails.json` (existing rule). |
 
@@ -41,7 +41,7 @@ Meaning: the fill of one composition and its parameters. Stored with the composi
 | Field | Type | Rule |
 |---|---|---|
 | `composition` | id | Required for an image-dependent fill (ADR 0044). Optional for a nailing-area-only fill, which uses the nailing area nails. |
-| `placement` | token | One of `outline`, `motif`, `edge`, `density`, `mesh`. The grid fill is `mesh` with `contours` false (nailing area only), and `mesh` with `contours` true is the grid following the contours (ADR 0033 point 6). |
+| `placement` | token | One of `outline`, `motif`, `edge`, `density`, `mesh`. The interior fill is `mesh` with `contours` false (nailing area only), and `mesh` with `contours` true is the grid following the contours (ADR 0033 point 6). |
 | `count` | integer 5 to 100000 | Requested number of nails (ADR 0033 point 1). |
 | `seed` | 16 hexadecimal digits | Set once, not shown (FR-012, ADR 0033 point 2). |
 | `min_distance_mm`, `diameter_mm` | numbers | As today. |

@@ -33,7 +33,7 @@ The tabs are not numbered on the page.
 
 | Fill | Badge | Storage note shown on the Generate tab |
 |---|---|---|
-| outline, grid | **Stored in the nailing area** (shared) | The nails are stored in the nailing area and shared by every composition that uses it. |
+| outline, interior | **Stored in the nailing area** (shared) | The nails are stored in the nailing area and shared by every composition that uses it. |
 | edge, density, motif, mesh with contours | **Recomputed on use** | The nails are recomputed when needed. No nail is stored. The same inputs give the same nails. |
 
 ## 5. Behaviour rules
