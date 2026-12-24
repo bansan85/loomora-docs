@@ -27,7 +27,7 @@ Run these when the owner orders the tests. Nothing here is run during planning.
   - Same inputs twice: identical nails (SC-005).
 - `core/tests/placement/test_edges.cpp`: the equal-mass test (SC-007) is replaced by the Photograph tests above.
 - `core/tests/placement/test_params.cpp`: `targets` ignored on reading; nailing areas per placement (R6 table).
-- `core/tests/placement/test_mesh*.cpp`: nodes on the outer and exclusion contours are kept (R7).
+- `core/tests/placement/test_mesh*.cpp`: nodes on the exclusion contours are kept, and nodes on the outer contour are kept only at least the minimum distance from the support edge (R7).
 - `core/tests/jobs/test_jobs.cpp`: a file with `targets` opens; the member is not written back.
 
 ## 2. Generators and vectors

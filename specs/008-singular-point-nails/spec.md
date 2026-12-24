@@ -12,6 +12,10 @@
 
 ## Clarifications
 
+### Session 2026-12-25
+
+- Q: Must the nodes of the structured mesh keep a distance from the edge of the support? → A: Yes. Every node, outer contour nodes included, lies at least the minimum distance from the edge of the support, which is the support outline before its clip to the nail layout. A nail layout that shares an edge with the support places no node on that edge. Exclusion contours are not the support edge and keep their own rule (owner decision, 2026-12-25).
+
 ### Session 2026-12-24
 
 - Q: Is a shape cut by the image border filled? → A: No. The image border is not part of the shape. A shape outline cut by the image border is an open arc with both ends on the border. The arc is not closed along the border, so it gives no closed fill outline. Its nails lie on the arc only, with a margin of half the spacing between two consecutive nails at each end, so no nail lies on the image border (owner decision, 2026-12-24, supersedes the answer of 2026-11-29).
@@ -144,7 +148,7 @@ The person no longer chooses the nailing areas on the Compute nails page: each p
 | Nails denser where the image is dark | yes | yes | yes |
 | Nails on a regular grid across the shape | yes | yes | yes |
 
-A nail never lies inside an exclusion zone, whatever the placement.
+A nail never lies inside an exclusion zone, whatever the placement. On the structured mesh, every node lies at least the minimum distance from the edge of the support, which is the support outline before its clip to the nail layout, and the nodes on the outer contour get no exemption (owner decision, 2026-12-25).
 
 - **FR-013**: The stored computation MUST NOT store the target nailing areas. A project file that holds them still opens: they are ignored and not written at the next save.
 

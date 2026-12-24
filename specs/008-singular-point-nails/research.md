@@ -33,7 +33,7 @@
 
 ## R5 - Nailing areas and kinds of the nails
 
-- **Decision**: a candidate is kept when it lies inside the outer polygon or on it, and not inside an exclusion polygon (on its contour is allowed). The kind is `boundary` when it lies within half a raster pixel of the outer contour, `exclusion_boundary` when within that of an exclusion contour, `interior` otherwise. A mesh placement has no raster, so it measures the half pixel as half the grid spacing of the mesh. The position is not moved.
+- **Decision**: a candidate is kept when it lies inside the outer polygon or on it, and not inside an exclusion polygon (on its contour is allowed). On the mesh, it also keeps the minimum distance from the edge of the support (R7). The kind is `boundary` when it lies within half a raster pixel of the outer contour, `exclusion_boundary` when within that of an exclusion contour, `interior` otherwise. A mesh placement has no raster, so it measures the half pixel as half the grid spacing of the mesh. The position is not moved.
 - **Rationale**: spec FR-004, FR-005 and Assumptions ("never moved onto the outline").
 - **Alternatives**: snapping to the nearest contour (rejected by the spec).
 
@@ -45,8 +45,8 @@
 
 ## R7 - Mesh and contours
 
-- **Decision**: the mesh structure keeps the candidate nodes on the outer and exclusion contours, under the same spacing rule as the interior nodes. The nodes are kept when they are inside the support or on its contours, and outside the exclusion interiors.
-- **Rationale**: spec FR-012, owner's clarification 2026-11-28.
+- **Decision**: the mesh structure keeps the candidate nodes on the outer and exclusion contours, under the same spacing rule as the interior nodes. The nodes are kept when they are inside the support or on its contours, and outside the exclusion interiors. Every node also keeps the minimum distance from the edge of the support, which is the support outline before its clip to the nail layout, with no exemption for the nodes on the outer contour.
+- **Rationale**: spec FR-012, owner's clarification 2026-11-28, and the owner's edge rule of 2026-12-25.
 - **Alternatives**: none; the mesh code already tests the nailing area per node.
 
 ## R8 - Report reason for no candidate
