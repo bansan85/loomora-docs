@@ -45,6 +45,9 @@
             "type": "number",
             "exclusiveMinimum": 0,
             "maximum": 100
+          },
+          "outline": {
+            "type": "boolean"
           }
         }
       }

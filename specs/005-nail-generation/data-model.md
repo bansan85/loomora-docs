@@ -40,6 +40,7 @@ Member of `compute.json` (`"version": 1`, ADR 0029). Its member rules are those 
 | `density.percent` | number 0 to 100 | Density (%) | `density` |
 | `mesh.method` | `adaptive_grid` \| `delaunay_triangulation` | Mesh | `mesh` |
 | `mesh.grid_spacing_mm` | number 1 to 100 | Grid spacing (mm): the node distance of the adaptive grid; for `delaunay_triangulation`, the minimum distance between two kept nails (research R8, FR-011) | `mesh` |
+| `outline` | bool, optional; `false` when absent | Combines the outline of the nailing area with the grid: the nails include the outline, placed by Delaunay triangulation. Needs `mesh` with `contours` false and `mesh.method` `delaunay_triangulation`; refused for another placement or method (spec 011, nailing area table) | top level, grid only |
 | `count` | integer 5 to 100000, required (ADR 0033, amendment of ADR 0028; open point 5) | Number of nails | all |
 | `seed` | 16 lowercase hex digits, required (ADR 0033, amendment of ADR 0028; open point 5) | none (set once, FR-013) | `density`, `mesh` (the others ignore it) |
 
@@ -55,7 +56,7 @@ Rules (checked by the backend before any computation, FR-002; the error names th
 
 ## 2. Layout parameters copied on creation
 
-The chosen layout `layout` has its parameters in the `layouts` member of `compute.json` (ADR 0028): `min_distance_mm`, `nail_diameter_mm`. When a computation creates the new layout, the editor writes the same two values for the new layout id, so the next computation of that layout starts from the values in use.
+The chosen layout `layout` has its parameters in the `layouts` member of `compute.json` (ADR 0028): `min_distance_mm`, `nail_diameter_mm`, and the optional `outline` (boolean, `false` when absent). When a computation creates the new layout, the editor writes the same two values for the new layout id, so the next computation of that layout starts from the values in use.
 
 Rules (checked by `loomora_placement_check` and by the run, never by the page): `min_distance_mm` is greater than 0 and at most 1000; `nail_diameter_mm` is greater than 0 and at most 100 (FR-002). A zero minimum distance is refused with `field = "min_distance_mm"`; the stored `layouts` entry refuses it too (ADR 0033).
 
