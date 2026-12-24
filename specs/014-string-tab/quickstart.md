@@ -13,7 +13,7 @@ A validation guide for the owner. The manual part runs the user stories of spec.
 1. **Fixed nails (User Story 1)**
    - Add a square support of 200 mm. Open Fixed nails. Create a Circle nailing area of 150 mm at offset 0, fill Outline, 200 nails. The nails are computed as the values change.
    - Expect 200 nails on the circle, centred, and the set listed and read only.
-   - Open the Fill dropdown: expect Outline and Grid only.
+   - Open the Fill dropdown: expect Outline and Interior only. Choose Interior: the Combine with outline box is shown, checked.
 2. **Anchored rules (User Story 2)**
    - On Images, press "+" and pick the solid-shapes image. Expect the editor on Anchored nails with no fill chosen.
    - Try to leave the tab: expect the editor to stay open with the reason.
