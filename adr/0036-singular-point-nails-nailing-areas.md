@@ -27,6 +27,8 @@ Owner decisions of 2026-11-28, in force from the same day.
 
    The Nails page offers none of the three check boxes, for any placement. The stored computation holds no target nailing areas. A project file that still holds a `targets` member opens: the member is ignored and is not written at the next save (FR-013). It is not a refusal. This replaces point 1 of ADR 0028 as a whole, including the rule on `targets.interior`. The other members of its point 1 (`computed_name` and the rest of `compute_nails`) stay as they are.
 
+   **Amended 2026-12-25:** On the mesh placement (`mesh`), every node, outline nodes included, lies at least the minimum distance from the edge of the support. That edge is the support outline before its clip to the nailing area, so a nailing area that shares an edge with the support places no node on that edge. Nodes on the exclusion contours are not on the support edge and keep the rule of this record.
+
 2. **`edge.black_white_threshold` is added.** The object `edge` (required for the placement `edge`, refused for the others, as in ADR 0025) gets one optional member, `black_white_threshold`, an integer from 0 to 255, the range of the other thresholds of the file.
    - It is written by the singular-point placement.
    - It is used only for a Photograph, to convert the adjusted image to black and white for the shape outline (FR-007a, FR-011). The class that covers the image border is the background.

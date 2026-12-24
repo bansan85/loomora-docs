@@ -68,7 +68,7 @@ specs/008-singular-point-nails/
 ```text
 core/src/placement/
 ├── singular.hpp / singular.cpp   NEW: singular points of an image (Solid shapes: sharp corners and curvature extrema; Photograph: corners), ranked; the outline fill (FR-007a) reuses `place_on_contour` and `allocate_by_length` of outline.hpp; the Photograph fill outline comes from the threshold (R10)
-├── placement.cpp                 method_of: edge method replaced by singular; reason no_singular; mesh keeps contour nodes
+├── placement.cpp                 method_of: edge method replaced by singular; reason no_singular; mesh keeps contour nodes at least the minimum distance from the support edge
 ├── outline.cpp                   place_edge (equal mass along the outline) removed; place_outline unchanged
 ├── params.cpp / params.hpp       nailing areas derived from the placement; the targets member is no longer read
 └── edges.cpp                     unchanged: its edge map is the input of the Photograph detection
