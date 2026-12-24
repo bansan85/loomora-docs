@@ -26,13 +26,13 @@ The first-run flow opens the String list after the first spool (`FirstRunFlow.Se
 | Fill ComboBox | `supports.fixed-fill-combo` | Outline, Grid. Each item has the id `supports.fixed-fill-<fill>`, `<fill>` being `outline` or `grid` |
 | Maximum number of nails, Diameter, Minimum distance | `supports.fixed-count-number`, `supports.fixed-diameter-number`, `supports.fixed-min-distance-number` | Ranges of data-model.md |
 | Grid spacing | `supports.fixed-grid-spacing-number` | Shown for the Grid fill only |
-| Generate | `supports.fixed-generate-button` | `loomora_placement_run`, then `loomora_editor_add_layout`. Disabled with the reason when `frames.<id>.blocked_by` is not empty (`loomora_jobs_nail_sources`) |
-| OK | `supports.fixed-ok-button` | Stores what changed in the set shown, then returns to the supports: its name, its position, and its nails computed again when its shape, its sizes, its fill or its options changed. A set that a String uses can change its name only, and a new set that was not touched is not created |
+| Run (no control) | none, each change of a value | `loomora_placement_run` starts with each change of a value of the set shown (shape, offset, fill, count, grid spacing, diameter, minimum distance) and when a new set is made. A successful run stores the set and its nails (`loomora_editor_add_layout`). Not started while `frames.<id>.blocked_by` is not empty (`loomora_jobs_nail_sources`). Only the latest run is stored |
+| Name | `supports.fixed-set-name-box` | Stores the name of a stored set when the box loses focus or Enter is pressed. A set that a String uses can change its name only. A new set takes its name with its first run |
 | Note of a stored set | `supports.fixed-set-note-text` | Names the Strings that use the set |
 | Fixed nails panel | `supports.fixed-nails-panel` | The content of the Fixed nails sub-tab |
-| Refusal | `supports.fixed-refusal-text` | Assertive live region: the reason of a refused value or of a refused Generate, beside the control that caused it |
-| Generate reason | `supports.fixed-generate-reason-text` | The reason Generate is disabled |
-| Generate report | `supports.fixed-report-text` | Polite live region: the nails placed and missing by Generate, with the reason |
+| Refusal | `supports.fixed-refusal-text` | Assertive live region: the reason of a refused run or of a refused rename or deletion, under the rail |
+| Reason | `supports.fixed-reason-text` | The reason the nails are not computed: a String blocks the support, or a value is missing or refused |
+| Run report | `supports.fixed-report-text` | Polite live region: the nails placed and missing by the last successful run, with the reason |
 
 A stored set is read only while a String uses it, with a note naming those Strings. Its disabled controls show the reason "This set is stored, so it is read only." A set that no String uses stays editable.
 

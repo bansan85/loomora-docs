@@ -21,7 +21,7 @@ A layout entry (`layout.json`, `nails.json`) and its `compute.json` record `layo
 | nail diameter, minimum distance | `layouts.<id>.nail_diameter_mm`, `min_distance_mm` | Nails block | (0, 100] mm and (0, 1000] mm |
 | nails | `nails.json` | drawn on the stage | Inside the nailing area and the support outline (`loomora_composition_fit_check`) |
 
-**Lifecycle**: new (editor only) → stored by Generate → read only. Delete removes it with its Strings and results after one confirmation (spec FR-044). Generate is refused while a String uses the support with an image that has anchored rules (research R7, item 2).
+**Lifecycle**: new (editor only) → stored by its first successful run → read only while a String uses it. Delete removes it with its Strings and results after one confirmation (spec FR-044). The nails are not computed while a String uses the support with an image that has anchored rules (research R7, item 2).
 
 ## Image
 

@@ -11,7 +11,7 @@ A validation guide for the owner. The manual part runs the user stories of spec.
 ## Manual scenarios
 
 1. **Fixed nails (User Story 1)**
-   - Add a square support of 200 mm. Open Fixed nails. Create a Circle nailing area of 150 mm at offset 0, fill Outline, 200 nails. Generate.
+   - Add a square support of 200 mm. Open Fixed nails. Create a Circle nailing area of 150 mm at offset 0, fill Outline, 200 nails. The nails are computed as the values change.
    - Expect 200 nails on the circle, centred, and the set listed and read only.
    - Open the Fill dropdown: expect Outline and Grid only.
 2. **Anchored rules (User Story 2)**
@@ -29,7 +29,7 @@ A validation guide for the owner. The manual part runs the user stories of spec.
    - In that String, open the Image dropdown: expect the solid-shapes image disabled with the reason.
    - Add a circular support of 400 mm with no fixed nail and one exclusion zone. Add a String on it with the solid-shapes image. Start. Expect at most 300 nails inside the support and none in the exclusion zone, "Anchored nails placed: <n> of 300" on Run, then the live result.
    - In the second String, open the Support dropdown: expect the square support disabled with the reason.
-   - On the solid-shapes image, the anchored fills stay enabled. On Support > Fixed nails of the circular support, Generate is disabled with a reason naming the second String.
+   - On the solid-shapes image, the anchored fills stay enabled. On Support > Fixed nails of the circular support, no nails are computed, and the reason names the second String.
 5. **Results (FR-033)**
    - Save the second computation. Change the image maximum to 100. Open the result in the Workshop: expect the nails of the saved run, unchanged.
 6. **Deletion (FR-043, FR-044)**
