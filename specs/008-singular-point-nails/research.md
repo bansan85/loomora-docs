@@ -33,7 +33,7 @@
 
 ## R5 - Nailing areas and kinds of the nails
 
-- **Decision**: a candidate is kept when it lies inside the outer polygon or on it, and not inside an exclusion polygon (on its contour is allowed). The kind is `boundary` when it lies within half a raster pixel of the outer contour, `exclusion_boundary` when within that of an exclusion contour, `interior` otherwise. The position is not moved.
+- **Decision**: a candidate is kept when it lies inside the outer polygon or on it, and not inside an exclusion polygon (on its contour is allowed). The kind is `boundary` when it lies within half a raster pixel of the outer contour, `exclusion_boundary` when within that of an exclusion contour, `interior` otherwise. A mesh placement has no raster, so it measures the half pixel as half the grid spacing of the mesh. The position is not moved.
 - **Rationale**: spec FR-004, FR-005 and Assumptions ("never moved onto the outline").
 - **Alternatives**: snapping to the nearest contour (rejected by the spec).
 
