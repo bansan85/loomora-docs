@@ -85,7 +85,7 @@ A person opens a support. The Shape sub-tab holds the shape of the support, as t
 
 ### User Story 2 - Add an image with its anchored nail rules (Priority: P1)
 
-A person clicks "+" on the Images tab and picks a file. The image is imported and its editor opens on the Anchored nails sub-tab, with nothing chosen. The person picks one of the four fills that follow the image and sets its options, the nail diameter, the minimum distance and the maximum number of nails, or picks "No anchored nails". No nail is placed here. Leaving the editor saves the image with that choice.
+A person clicks "+" on the Images tab and picks a file. The image is imported and its editor opens on the Source sub-tab. Its Anchored nails sub-tab starts on "No anchored nails". The person picks one of the fills that the image type allows and sets its options, the nail diameter, the minimum distance and the maximum number of nails, or keeps "No anchored nails". The preview draws the nails in real time, and it stores nothing. Each change is stored as it is made.
 
 **Why this priority**: anchored nails are the second nail source. Without rules on the image, no String can use anchored nails.
 
@@ -93,8 +93,8 @@ A person clicks "+" on the Images tab and picks a file. The image is imported an
 
 **Acceptance Scenarios**:
 
-1. **Given** the Images tab, **When** the person clicks "+" and picks a file, **Then** the image is imported and its editor opens on the Anchored nails sub-tab with no fill chosen.
-2. **Given** a new image with no fill chosen, **When** the person leaves the editor, **Then** the editor stays open on Anchored nails with the reason, and the tab does not change.
+1. **Given** the Images tab, **When** the person clicks "+" and picks a file, **Then** the image is imported and its editor opens on the Source sub-tab.
+2. **Given** a fill chosen with missing or invalid numbers, **When** the person leaves the editor, **Then** the editor stays open on Anchored nails with the reason, and the tab does not change.
 3. **Given** a new image, **When** the person picks "No anchored nails" and leaves the editor, **Then** the image is saved with no anchored rules.
 4. **Given** a solid-shapes image, **When** the person opens the Fill dropdown of Anchored nails, **Then** it lists "No anchored nails", then Edge, Motif and Grid following the contours, all enabled. Density is not listed, as it is for photographs only.
 5. **Given** a photograph, **When** the person opens the Fill dropdown of Anchored nails, **Then** it lists "No anchored nails", then Edge and Density, both enabled. Motif and Grid following the contours are not listed, as they are for solid shapes only.
@@ -193,10 +193,10 @@ A person saves the project and opens it again. The supports with their fixed nai
 **Images tab**
 
 - **FR-009**: The image editor has three sub-tabs in this order: Source, Customisation and Anchored nails. Source holds the name, Replace image and the image type. Each change is stored when its control commits it, with no OK button. Removal is in the row menu of the list, after the confirmation of FR-044.
-- **FR-010**: "+" imports an image through the file picker, then opens its editor on the Anchored nails sub-tab, with no fill chosen. The editor can be left only once the person picks a fill or "No anchored nails" (FR-014). Leaving the editor before that keeps it open on Anchored nails with the reason (requirements §12, rule 4). The reason names the choice to make. The image file is added to the project at import, and saving the project does not consult the open editor, as for every editor today: a project saved in that state stores the image with no anchored rules. This replaces rule 5 of requirements §12, under which "+" opened no editor.
+- **FR-010**: "+" imports an image through the file picker, then opens its editor on the Source sub-tab. Anchored nails starts on "No anchored nails" (FR-014), so the editor closes with no anchored rules unless the person picks a fill. A fill with missing or invalid numbers keeps the editor open on Anchored nails with the reason (requirements §12, rule 4). The image file is added to the project at import, and saving the project does not consult the open editor, as for every editor today. This replaces rule 5 of requirements §12, under which "+" opened no editor.
 - **FR-011**: Customisation holds three groups, collapsed by default: Orientation (Rotate left, Rotate right, Mirror horizontal, Mirror vertical, Rotation from -180 to 180 degrees), Tone (Brightness, Contrast, Gamma) and Filters (Blur, Threshold, Grayscale, Invert). Ranges and defaults are those of spec 012 FR-011, FR-012 and FR-015. Reset all edits sits outside the groups and restores these settings only.
 - **FR-012**: Customisation shows a preview of the image as customised. Each control updates the preview while it is dragged.
-- **FR-013**: Anchored nails holds the anchored rules of the image: the fill, the options of that fill, the nail diameter, the minimum distance and the maximum number of nails. The rules are optional, and an image has anchored nails when it has rules. No nail is placed and no nail is stored on this sub-tab.
+- **FR-013**: Anchored nails holds the anchored rules of the image: the fill, the options of that fill, the nail diameter, the minimum distance and the maximum number of nails. The rules are optional, and an image has anchored nails when it has rules. The preview draws the nails in real time, but no nail is stored on this sub-tab.
 - **FR-014**: The Fill dropdown of Anchored nails lists "No anchored nails" first, then the fills that the image type allows, recomputed on use: Edge, Motif and Grid following the contours for solid shapes, and Edge and Density for a photograph. Density is for photographs only, and the core refuses it on solid shapes (`core/src/placement/fill_rules.cpp`). The image type limits the fills as ADR 0044 point 4 does. "No anchored nails" removes the rules of the image and hides the fields of FR-013. A disabled fill shows its reason. The options of each fill are those of the Nailing area tab of spec 012 (FR-020).
 - **FR-014a**: While a String uses the image on a support with a fixed nail set, the listed fills are disabled and the reason names those Strings. "No anchored nails" stays available (FR-020).
 - **FR-015**: The maximum number of nails is required in every set of anchored rules, from 5 to 100,000, default 500. Picking a fill fills its options, the diameter, the minimum distance and the maximum with their defaults.
