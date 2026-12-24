@@ -93,7 +93,7 @@ A person chooses the image type on the Images page. The Nails page offers only t
 **Acceptance Scenarios**:
 
 1. **Given** a photograph, **When** the fill list is shown, **Then** motif and grid following the contours are disabled, with the reason "the image is not solid shapes".
-2. **Given** solid shapes, **When** the fill list is shown, **Then** all six fills are enabled.
+2. **Given** solid shapes, **When** the fill list is shown, **Then** every fill but density is enabled.
 3. **Given** no image, **When** the fill list is shown, **Then** only outline and grid are enabled.
 4. **Given** solid shapes with the motif fill chosen, **When** the image is changed to a photograph, **Then** the fill goes back to outline and the page says so.
 
@@ -136,7 +136,7 @@ A person runs Compute path on a composition. For an image-dependent fill, the pa
 - **FR-004**: The Source tab chooses a support of the project and an image of the project or none. The Nailing area tab chooses a nailing area of that support (a stored nailing area or a new nailing area) from one dropdown: the stored nailing areas, then a separator, then the shapes. The image type comes from the Images page and is read only on the Nails page.
 - **FR-005**: A nailing area has a shape (rectangle, circle or a shape from a file), a size in millimetres, an offset x and y in millimetres (ADR 0038) and a minimum distance between nails. A new nailing area is stored by the first Generate nails of its composition.
 - **FR-006**: Six fills are defined: outline, grid, motif (hatching or triangulation), along the contour of the image, density, and grid following the contours.
-- **FR-007**: The availability of a fill follows the image type: outline and grid are always available; along the contour and density need an image; motif and grid following the contours need solid shapes. An unavailable fill is disabled and shows its reason.
+- **FR-007**: The availability of a fill follows the image type: outline and grid are always available; along the contour needs an image; density needs a photograph; motif and grid following the contours need solid shapes. An unavailable fill is disabled and shows its reason.
 - **FR-008**: A nailing-area-only fill (outline, grid) stores its nails in the nailing area when the nails are generated. Every composition that uses the nailing area shares them.
 - **FR-009**: An image-dependent fill (along the contour of the image, density, motif, grid following the contours) is computed from its composition: the image as edited, the nailing area offset, the fill settings and the seed. Its nails are not written to any stored nailing area.
 - **FR-010**: A change to the image or its adjustments changes the image-dependent nails of that composition only. Stored nailing areas cannot change their offset on the Nails page (FR-003), so their nails keep their position relative to the nailing area. New nailing areas get their offset in the wizard, before they are stored (FR-005).
