@@ -68,7 +68,7 @@ Each kind moves to the item it depends on. Fixed nails go to the support, anchor
 
 ### User Story 1 - Put fixed nails on a support (Priority: P1)
 
-A person opens a support. The Shape sub-tab holds the shape of the support, as the support editor does today. On the Fixed nails sub-tab the person creates a fixed nail set: a nailing area shape with its sizes and offset, the Outline or Grid fill, the number of nails, the nail diameter and the minimum distance. The nails are computed as the values change, and a successful run stores the set with its nails on the support.
+A person opens a support. The Shape sub-tab holds the shape of the support, as the support editor does today. On the Fixed nails sub-tab the person creates a fixed nail set: a nailing area shape with its sizes and offset, the Outline or Interior fill, the number of nails, the nail diameter and the minimum distance. The nails are computed as the values change, and a successful run stores the set with its nails on the support.
 
 **Why this priority**: most string art pieces use a ring or a frame of nails at known positions. Every String with fixed nails needs a set.
 
@@ -78,7 +78,7 @@ A person opens a support. The Shape sub-tab holds the shape of the support, as t
 
 1. **Given** a new support, **When** the person opens the editor, **Then** it shows the Shape and Fixed nails sub-tabs, and Shape holds every control of today's support editor.
 2. **Given** a square support of 200 mm side, **When** the person creates a Circle fixed nail set of 150 mm diameter, offset 0, Outline, 200 nails, **Then** the set is stored on the support with 200 nails on the circle, centred on the square.
-3. **Given** the Fixed nails sub-tab, **When** the person opens the Fill dropdown, **Then** it lists only Outline and Grid.
+3. **Given** the Fixed nails sub-tab, **When** the person opens the Fill dropdown, **Then** it lists only Outline and Interior.
 4. **Given** a stored fixed nail set, **When** the person selects it, **Then** its shape, sizes, offset and options are read only, and the tab shows the Strings that use it.
 
 ---
@@ -186,7 +186,7 @@ A person saves the project and opens it again. The supports with their fixed nai
 - **FR-003**: The support editor has two sub-tabs in this order: Shape and Fixed nails. Shape holds every control of today's support editor (name, colour, shape and its sizes, nesting, support type, nail side, exclusion zones), in the same order.
 - **FR-004**: A new support is added at once when its tile is clicked in the picker. A value of Shape is stored when its field loses focus or Enter is pressed, and opening Fixed nails stores the changes first. A support that cannot be stored stays on Shape with the reason.
 - **FR-005**: Fixed nails lists the fixed nail sets of the support, then New fixed nail set. A support with no set shows no field until + starts one. A new set takes a name, one of the eleven nailing area shapes of the support picker (CSV coordinates disabled with today's reason), its sizes and details, and its offset in mm, as the Nailing area tab of spec 012 does (FR-007, FR-008, FR-008a).
-- **FR-006**: The Fill dropdown of Fixed nails lists Outline and Grid, the two fills stored in the nailing area. Grid shows its grid spacing. The Nails block holds the maximum number of nails (5 to 100,000, default 500), the nail diameter and the minimum distance.
+- **FR-006**: The Fill dropdown of Fixed nails lists Outline and Interior, the two fills stored in the nailing area. Interior shows its grid spacing. The Nails block holds the maximum number of nails (5 to 100,000, default 500), the nail diameter and the minimum distance.
 - **FR-007**: The nails of a fixed nail set are computed in real time, as its values change, and a successful run stores the set and its nails on the support. The nails lie inside the nailing area, and a nailing area that does not fit the support is refused with the reason, as today. The nails are not computed while a String uses the support with an image that has anchored rules, and the reason names those Strings (FR-020).
 - **FR-008**: A stored fixed nail set is read only while a String uses it, and the tab then names those Strings. A set that no String uses stays editable, and its nails are computed again as its values change. Its name is stored when its box loses focus or Enter is pressed, and − deletes it. A fixed nail set name is unique in the project.
 
@@ -251,7 +251,7 @@ A person saves the project and opens it again. The supports with their fixed nai
 ### Key Entities *(include if feature involves data)*
 
 - **Support**: the board, with its shape. Unchanged, plus its fixed nail sets.
-- **Fixed nail set**: a stored nailing area of one support with its nails, made by the Outline or Grid fill. The core calls it a layout. It has a name unique in the project, a nailing area shape, sizes, offset, nail diameter and minimum distance.
+- **Fixed nail set**: a stored nailing area of one support with its nails, made by the Outline or Interior fill. The core calls it a layout. It has a name unique in the project, a nailing area shape, sizes, offset, nail diameter and minimum distance.
 - **Image**: an imported file with its name and type, plus its customisation and its optional anchored rules.
 - **Customisation**: the rotation, mirrors, tones and filters of an image. Shared by every String that uses the image.
 - **Anchored rules**: the fill (Edge, Density, Motif or Grid following the contours), its options, the nail diameter, the minimum distance, the maximum number of nails and the seed of an image. They hold no nail.
