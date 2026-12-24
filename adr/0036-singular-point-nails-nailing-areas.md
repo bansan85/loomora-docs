@@ -34,6 +34,8 @@ Owner decisions of 2026-11-28, in force from the same day.
    - When it is absent (a file saved before this record), the automatic threshold of the image is used: the Otsu default of the Context section, computed by the core.
    - The member is not required, so no migration is needed and the format version stays 1, as ADR 0029 and ADR 0033 kept it.
 
+   **Amended 2026-12-24:** The image border is not part of the shape. A shape outline cut by the image border is an open arc with both ends on the border. The arc is not closed along the border. Its nails lie on the arc only, with a margin of half a nail spacing at each end, so no nail lies on the image border. The contour mode uses the open arc the same way it uses a closed loop, with the arc's ends not joined. Spec 008, FR-002b, states the same rule.
+
 3. **Nothing else changes.** The detector and its thresholds (`low_threshold`, `high_threshold`) keep their meaning. The placement tokens and the other members of `compute_nails` are unchanged.
 
 ## Rejected alternatives
