@@ -27,6 +27,8 @@ Motif and grid following the contours are image dependent because the geometry o
    - Photograph: outline, grid, along the contour of the image, density.
    - Solid shapes: all six fills.
    - No image: outline and grid.
+
+   **Amended 2026-12-24:** solid shapes take every fill except density: outline, grid, edge, motif and mesh with contours. Density is for photographs only. The code refuses density on solid shapes (`core/src/placement/fill_rules.cpp`).
 5. **Format**: the layout entries keep only nailing-area-only nails. The `compute_nails` object of an image-dependent fill references its composition (ADR 0035 point 1) and holds no nail list. The format version stays 1.0, as ADR 0035 and ADR 0038 kept it. Files that do not follow these rules fail validation.
 6. **No conversion**: files saved before this change are neither converted nor guaranteed to open.
 
