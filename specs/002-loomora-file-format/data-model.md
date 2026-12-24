@@ -78,6 +78,7 @@ Application data (progress, bookmarks) is **not** part of the model; it refers t
 | `color_mode` | `bw`, `gray`, `color` | |
 | `shape` | `circle`, `landscape`, `portrait`, `square`, `free` | informational for the application |
 | `width_px`, `height_px` | integer ≥ 1 | of the source image |
+| `width_cm` | number, optional, > 0 and ≤ 1000 | the width of the image in centimetres, for its display and the preview of its nails only; absent when no size is stored (the UI owns the default); no placement reads it |
 | `source` | `{entry, format, size}` | **full only**; format `png`, `jpeg`, `webp`; metadata already stripped |
 | `target` | same, PNG | **full only**, optional (the processed image) |
 | `thumbnail` | `{entry}` | both profiles; PNG, within 256 × 256 px and 64 KiB |
@@ -131,7 +132,7 @@ Stored together in `spools.json` as a list. `{id, name, color, opacity, diameter
 |---|---|---|---|
 | Frame | `outline`, `exclusions`, `dimensions`, `surface`, `body`, the mesh (positions, indices, normals, UVs) | `name`, `background` | `kind` |
 | Layout | the nails (position, diameter, kind, 3D fields; adding or removing a nail) | `name`, a nail `label` | `frame` |
-| Image | the pixels of source or target, `color_mode`, `shape`, `width_px`, `height_px` | `name`, the thumbnail | |
+| Image | the pixels of source or target, `color_mode`, `shape`, `width_px`, `height_px` | `name`, the thumbnail, `width_cm` | |
 | Spool | `color`, `opacity`, `diameter_mm` | `name`, `available_length_mm`, `material`, `domain` | |
 | Result | none | `name` | `frame`, `layout`, `images`, `spools` (a result is removed and recomputed, which gives a new identifier) |
 

@@ -45,6 +45,12 @@
       "type": "integer",
       "minimum": 1
     },
+    "width_cm": {
+      "description": "Optional. The width of the image on the support, for its display and the preview of its nails only: no placement reads it. Absent when no size is stored.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000
+    },
     "source": {
       "description": "Required in a full project and absent in a light project (contract section 4.4). The profile is not in this file: the reader refuses a full project whose image has no source.",
       "type": "object",
