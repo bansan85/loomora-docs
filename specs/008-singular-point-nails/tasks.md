@@ -146,9 +146,9 @@ Paths below are relative to the docs repository root.
 
 ## Iteration 4 - Open chains closed along the image border (sub-agent O, branch `008-open-chain`)
 
-Owner decision (2026-11-29): a shape cut by the image border is filled; the image border continues the shape. Open outline chains are closed along the border before the fill. Fill only: no new singular points.
+Owner decision (2026-11-29): a shape cut by the image border is filled; the image border continues the shape. Open outline chains are closed along the border before the fill, only through border pixels of the shape (rule of 2026-12-24). Fill only: no new singular points.
 
-- [X] T-I4 Close the open outline chains whose two ends lie on the image border, along the shorter border walk (clockwise on a tie), in core/src/placement/singular.cpp (commit 14eb49c)
+- [X] T-I4 Close the open outline chains whose two ends lie on the image border along their border walk: the shorter walk (clockwise on a tie), kept only when every pixel of the walk belongs to the shape. A chain whose walk crosses background is dropped. In core/src/placement/singular.cpp (commit 14eb49c, shape check in commit bbfd4ee6)
 - [X] T-I4a Fill the closed chains with the FR-007a fill: `closed_fill_outlines` declared in core/src/placement/singular.hpp and used by `place_singular` in core/src/placement/placement.cpp, which no longer keeps only the closed outlines (commit 473972f)
 - [X] T-I4b Write the test of a disc cut by the image border (40 nails, at least one on the border) in core/tests/placement/test_singular.cpp (commit e6d699e); compiled, not run
 - [X] T-I4c Clarify in specs/008-singular-point-nails/spec.md that a shape cut by the image border is filled (commit 974774e)

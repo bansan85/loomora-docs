@@ -20,7 +20,7 @@
 
 ### Session 2026-11-29
 
-- Q: Is a shape cut by the image border filled? → A: Yes; the image border is the continuation of the shape, so the outline is closed along the border (owner decision, 2026-11-29).
+- Q: Is a shape cut by the image border filled? → A: Yes; the image border is the continuation of the shape, so the outline is closed along the border, through the border pixels that belong to the shape. When the border walk between the two ends of the outline crosses background, the outline is not closed and gives no fill along the border (owner decision, 2026-11-29, rule of 2026-12-24).
 
 ### Session 2026-11-28
 
