@@ -33,6 +33,7 @@ The first-run flow opens the String list after the first spool (`FirstRunFlow.Se
 | Name | `supports.fixed-set-combo` (text) | Stores the name of a stored set when the dropdown loses focus or Enter is pressed. A set that a String uses can change its name only. A new set takes its name with its first run |
 | Note of a stored set | `supports.fixed-set-note-text` | Names the Strings that use the set |
 | Fixed nails panel | `supports.fixed-nails-panel` | The content of the Fixed nails sub-tab |
+| View options under the stage | `supports.fixed-show-area-check`, `supports.fixed-show-nails-check` | Two check boxes under the stage, Show fixed nail area and Show nails, both checked by default. A box that is cleared stops the drawing of its own part: the nailing area (with its handles) or the nails. Shown on the Fixed nails sub-tab only: Shape draws the support alone whatever they hold. They are view options of the page, not stored: a change redraws the stage, and the set and its fields stay as they are |
 | Refusal | `supports.fixed-refusal-text` | Assertive live region: the reason of a refused run or of a refused rename or deletion, under the rail |
 | Reason | `supports.fixed-reason-text` | The reason the nails are not computed: a String blocks the support, or a value is missing or refused |
 | Run report | `supports.fixed-report-text` | Polite live region: the nails placed and missing by the last successful run, with the reason |
