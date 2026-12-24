@@ -158,6 +158,8 @@ int32_t loomora_editor_add_layout(loomora_editor *e, uint32_t frame, const char 
 int32_t loomora_editor_layout_set_label(loomora_editor *e, uint32_t layout, uint32_t nail_id,
                                         const char *label_or_null);   /* NULL removes the label */
 int32_t loomora_editor_layout_set_offset(loomora_editor *e, uint32_t layout, double x_mm, double y_mm);
+/* Stores the width of the image in centimetres (its width_cm member: finite, above 0, at most 1000); no result changes. */
+int32_t loomora_editor_image_set_width_cm(loomora_editor *e, uint32_t image, double width_cm);
 /* Stores the offset of the layout on its support, in millimetres (finite values); no nail changes. */
 int32_t loomora_editor_frame_set_attached_source(loomora_editor *e, uint32_t frame,
                                                  const char *name, const uint8_t *data,
