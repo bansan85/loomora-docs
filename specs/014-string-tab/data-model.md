@@ -16,7 +16,8 @@ A layout entry (`layout.json`, `nails.json`) and its `compute.json` record `layo
 | frame | `layout.json` `frame` | the support being edited | The support of the editor |
 | nailing area shape, sizes, details | `layouts.<id>.shape` | Nailing area dropdown and size fields | The eleven shapes, CSV disabled (spec 012 FR-007 to FR-008a) |
 | offset | `layout.json` `x_mm`, `y_mm` | X, Y (mm) | Core range (ADR 0038) |
-| fill | the placement that made the nails: outline, or mesh without contours (grid) | Fill dropdown: Outline, Grid | Only the two fills stored in the nailing area |
+| fill | the placement that made the nails: outline, or mesh without contours (grid) | Fill dropdown: Outline, Interior (grid) | Only the two fills stored in the nailing area |
+| combine with outline | `layouts.<id>.outline` (compute.json, optional boolean) | Combine with outline check box, shown for Interior | `false` when absent. `true` runs the Delaunay mesh with the outline (spec 011 nails-format.md) |
 | number of nails | `layout.json` `nail_count` | Maximum number of nails | 5 to 100,000, default 500 |
 | nail diameter, minimum distance | `layouts.<id>.nail_diameter_mm`, `min_distance_mm` | Nails block | (0, 100] mm and (0, 1000] mm |
 | nails | `nails.json` | drawn on the stage | Inside the nailing area and the support outline (`loomora_composition_fit_check`) |
