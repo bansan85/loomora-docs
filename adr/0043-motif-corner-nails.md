@@ -19,6 +19,8 @@ The outline of a solid shape must pass through every corner of the shape. Otherw
 
 3. **The run keeps corner nails out of the pairs.** The vector run never pairs a corner nail in a hatching part. The outline of the run keeps every nail, corners included.
 
+**Amended 2026-12-25:** Corner nails and motif nails closer than the minimum distance to the support edge are refused, as ADR 0036 requires for every placement. A motif whose support edge is the image outline has no nail, because every motif position lies on that edge.
+
 ## Amendments
 
 - **ADR 0042 point 2.** The nails of a motif layout include its corner nails, marked by `corner` (decisions 1 and 2). The member `motif` is unchanged.
