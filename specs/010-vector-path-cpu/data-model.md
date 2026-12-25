@@ -76,7 +76,7 @@ One step per string draw. The steps form one sequence (FR-009, SC-002).
 | `index` | Continues after the layout's last index. |
 | `x_um`, `y_um` | Integer µm. |
 
-Stored with the result only (FR-019 b, R-16). Written by a contour layout run only. A candidate nail that lies closer than the layout minimum distance to a layout nail is not added, and a string that needs it is left out and counted in `left_out_strings` (FR-008). A path contour candidate closer than the minimum distance to the support outline is refused and is not listed as a left-out string (ADR 0036).
+Stored with the result only (FR-019 b, R-16). Written by a contour layout run only. A candidate nail that lies closer than the layout minimum distance to a layout nail is not added, and a string that needs it is left out and counted in `left_out_strings` (FR-008). A path contour candidate closer than the minimum distance to the support outline is refused (ADR 0036). A string that needs it is left out and counted in `left_out_strings`.
 
 ### E-9 Vector run result
 
